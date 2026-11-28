@@ -6,6 +6,7 @@
   const maxBody = 262144;
   const maxUpload = 700 * 1024;
   const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  const taskMarker = /^((?:[ \t]*>[ \t]?)*[ \t]*(?:[-+*]|\d{1,9}[.)])[ \t]+\[)([ xX])(?=\][ \t]+)/;
   const byId = id => document.getElementById(id);
   const h = window.ui.h;
   const t = window.ui.t;
@@ -24,6 +25,7 @@
   let draft = null;
   let saved = '';
   let saveInFlight = false;
+  let readerSaveError = false;
   let actionInFlight = false;
   let imageInFlight = false;
   let conflict = false;
@@ -46,6 +48,13 @@
   let inputGroup = '';
   let beforeInput = null;
   let imageSelection = null;
+
+  const readerIssueText = h('p');
+  const readerRetry = h('button', { class: 'btn small', type: 'button', onclick: saveReadingTasks }, 'Retry');
+  const readerEdit = h('button', { class: 'btn small', type: 'button', onclick: openEditor }, 'Edit');
+  const readerIssue = h('div', { class: 'conflict reading-only', role: 'alert', hidden: true },
+    readerIssueText, h('div', { class: 'conflict-actions' }, readerRetry, readerEdit));
+  documentPane.querySelector('.document-body').before(readerIssue);
 
   function fields() {
     return {
@@ -71,9 +80,11 @@
 
   function syncActions() {
     const busy = saveInFlight || actionInFlight || imageInFlight;
-    byId('save').disabled = !draft || busy || conflict || Boolean(draft.id && !isDirty());
+    const dirty = isDirty();
+    byId('save').disabled = !draft || busy || conflict || Boolean(draft.id && !dirty);
     byId('read-document').hidden = !draft?.id;
     byId('read-document').disabled = busy;
+    byId('edit-document').disabled = readerEdit.disabled = isReading() && saveInFlight;
     byId('save-copy').disabled = busy;
     byId('reload').disabled = busy;
     byId('pin').disabled = !draft?.id || busy || conflict;
@@ -86,6 +97,13 @@
     byId('image').disabled = imageInFlight;
     byId('upload-status').hidden = !imageInFlight;
     byId('conflict').hidden = !conflict;
+    readerIssue.hidden = !dirty || !(readerSaveError || conflict);
+    if (!readerIssue.hidden) {
+      const message = t(conflict ? 'This document changed in another session. Save a copy to keep your draft.' : 'Could not save this document.');
+      if (readerIssueText.textContent !== message) readerIssueText.textContent = message;
+    }
+    readerRetry.hidden = conflict;
+    readerRetry.disabled = busy;
   }
 
   function documentStatus() {
@@ -121,6 +139,11 @@
     documentPane.dataset.mode = mode;
     if (mode === 'edit') activeView = 'edit';
     showView();
+  }
+
+  function openEditor() {
+    setDocumentMode('edit');
+    documentPane.querySelector('button[data-view="edit"]').focus();
   }
 
   function showDocument() {
@@ -159,6 +182,7 @@
     editor.scrollTop = 0;
     saved = signature(fields());
     conflict = false;
+    readerSaveError = false;
     pendingRemote = null;
     undo = [];
     redo = [];
@@ -327,10 +351,10 @@
     syncActions();
   }
 
-  async function saveDocument(copy = false) {
+  async function saveDocument({ copy = false, bodyOnly = false } = {}) {
     if (!draft || saveInFlight || actionInFlight || imageInFlight) return false;
-    const fieldValues = fields();
-    if (!fieldValues.title.trim()) {
+    const fieldValues = bodyOnly ? { body: editor.value } : fields();
+    if (!bodyOnly && !fieldValues.title.trim()) {
       status('Enter a title before saving.', 'error');
       title.focus();
       return false;
@@ -343,7 +367,7 @@
     if (!copy && conflict) return false;
     const editing = draft;
     const revision = edited;
-    const data = { ...fieldValues };
+    const data = fieldValues;
     if (copy) data.title = t('{} (copy)', fieldValues.title.slice(0, 140));
     else if (draft.id) Object.assign(data, { id: draft.id, rev: draft.rev });
     saveInFlight = true;
@@ -351,10 +375,12 @@
     let persisted = false;
     try {
       const result = await call('save', data);
-      if (!result?.id || draft !== editing) return false;
+      if (!result?.id) throw new Error('Missing saved document');
+      if (draft !== editing) return false;
       const changedWhileSaving = revision !== edited;
       draft = { ...result };
       conflict = false;
+      readerSaveError = false;
       saved = signature(result);
       if (!changedWhileSaving) {
         title.value = result.title;
@@ -380,9 +406,25 @@
     }
   }
 
+  // One write at a time. Taps made during a write remain in the draft and use its new revision.
+  async function saveReadingTasks() {
+    if (!draft?.id || !isReading() || saveInFlight || actionInFlight || imageInFlight || conflict) return;
+    const id = draft.id;
+    while (draft?.id === id && isReading() && isDirty() && !conflict) {
+      if (!await saveDocument({ bodyOnly: true })) {
+        if (draft?.id === id && isReading() && isDirty()) {
+          readerSaveError = true;
+          syncActions();
+          ui.toast(conflict ? 'Unsaved changes' : 'Could not save this document.');
+        }
+        return;
+      }
+    }
+  }
+
   async function setDocumentFlag(method, key) {
     if (!draft?.id || actionInFlight || saveInFlight || imageInFlight || conflict) return;
-    if (isDirty() && !await saveDocument()) return;
+    if (isDirty() && !await saveDocument({ bodyOnly: isReading() })) return;
     const editing = draft;
     const revision = edited;
     actionInFlight = true;
@@ -401,6 +443,7 @@
       actionInFlight = false;
       syncActions();
       checkPendingUpdate();
+      if (!readerSaveError) saveReadingTasks();
     }
   }
 
@@ -569,24 +612,39 @@
     };
   }
 
-  function taskChanged(markdown, line, checked) {
+  function taskChanged(markdown, line, checked, reading) {
     const original = markdown.split('\n')[line];
     if (!original) return;
     const current = editor.value.split('\n');
     let actual = line;
-    if (current[actual] !== original) {
+    if (reading) {
+      // Reader edits retain line numbers. Ignore only the marker so a second tap can use the same rendered task.
+      if (current[actual]?.replace(taskMarker, '$1 ') !== original.replace(taskMarker, '$1 ')) {
+        schedulePreview(0);
+        return;
+      }
+    } else if (current[actual] !== original) {
       actual = current.indexOf(original);
       if (actual < 0 || actual !== current.lastIndexOf(original)) {
         schedulePreview(0);
         return;
       }
     }
-    const match = /^(\s*(?:[-*+]|\d+[.)])\s+\[)([ xX])(\])/.exec(current[actual]);
+    const match = taskMarker.exec(current[actual] || '');
     if (!match) return;
+    const mark = checked ? 'x' : ' ';
+    if (match[2].toLowerCase() === mark) return;
     const position = current.slice(0, actual).reduce((length, text) => length + text.length + 1, 0) + match[1].length;
-    const selection = snapshot();
-    replaceText(checked ? 'x' : ' ', position, position + 1, 1, 1, false);
-    editor.setSelectionRange(selection.start, selection.end);
+    if (reading) {
+      editor.setRangeText(mark, position, position + 1, 'preserve');
+      edited++;
+      documentStatus();
+      saveReadingTasks();
+    } else {
+      const selection = snapshot();
+      replaceText(mark, position, position + 1, 1, 1, false);
+      editor.setSelectionRange(selection.start, selection.end);
+    }
   }
 
   function schedulePreview(delay = 110) {
@@ -599,6 +657,7 @@
       renderController?.abort();
       const text = editor.value;
       const owner = draft;
+      const reading = isReading();
       byId('preview-empty').hidden = Boolean(text.trim());
       article.hidden = !text.trim();
       if (!text.trim()) { article.replaceChildren(); return; }
@@ -614,9 +673,11 @@
         theme: getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light',
         diagramError: t('Could not render this Mermaid diagram.'),
       };
-      if (!isReading()) {
+      if (!reading || owner.id) {
         options.checkTask = (line, checked) => {
-          if (draft === owner && !isReading()) taskChanged(text, line, checked);
+          if (reading ? isReading() && draft?.id === owner.id : !isReading() && draft === owner) {
+            taskChanged(text, line, checked, reading);
+          }
         };
       }
       try {
@@ -769,12 +830,9 @@
     uploadImages(files, snapshot());
   });
   byId('save').onclick = () => saveDocument();
-  byId('edit-document').onclick = () => {
-    setDocumentMode('edit');
-    documentPane.querySelector('button[data-view="edit"]').focus();
-  };
+  byId('edit-document').onclick = openEditor;
   byId('read-document').onclick = () => openDocument(draft?.id, true);
-  byId('save-copy').onclick = () => saveDocument(true);
+  byId('save-copy').onclick = () => saveDocument({ copy: true });
   byId('reload').onclick = reloadCurrent;
   byId('archive').onclick = () => setDocumentFlag('archive', 'archived');
   byId('pin').onclick = () => setDocumentFlag('pin', 'pinned');

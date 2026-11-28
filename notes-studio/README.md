@@ -3,8 +3,8 @@
 English · [Русский](README.ru.md)
 
 Create a Markdown document for a note, plan or checklist. Saved documents open in reading
-mode. Choose **Edit** in the document menu to switch to the editor, where you can switch
-between source, preview and split view. Use the toolbar to format a selection and insert a task
+mode. Checking an item saves it immediately. Open a Mermaid diagram to zoom and pan it.
+Choose **Edit** in the document menu to switch between source, preview and split view. Use the toolbar to format a selection and insert a task
 list, pick or paste an image, or add a diagram with a fenced `mermaid` block.
 
 Create a draft using **Write with an agent** and choose one of your Axiko agents. The prompt

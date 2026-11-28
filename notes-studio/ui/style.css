@@ -365,6 +365,126 @@
 .markdown-preview figure { margin-inline: 0; }
 .notes-diagram { max-width: 100%; min-width: 0; overflow: auto; }
 .notes-diagram-image { display: block; margin-inline: auto; }
+.notes-diagram-open {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s, 8px);
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+.notes-diagram-open:is(:hover, :focus-visible) {
+  border-color: var(--line, #8886);
+  background: var(--notes-quiet, transparent);
+}
+.notes-diagram-expand-icon {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line, #8886);
+  border-radius: 8px;
+  color: var(--ink-2, inherit);
+  background: var(--surface, Canvas);
+}
+.notes-diagram-expand-icon svg { width: 15px; height: 15px; }
+.notes-diagram-viewer {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 980px);
+  height: min(calc(100dvh - 24px), 760px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--line, #8886);
+  border-radius: var(--radius, 14px);
+  background: var(--surface, Canvas);
+  color: var(--ink, CanvasText);
+  overflow: hidden;
+}
+.notes-diagram-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.notes-diagram-viewer::backdrop { background: rgb(0 0 0 / .6); }
+.notes-diagram-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  padding: 4px 8px 4px 12px;
+  border-bottom: 1px solid var(--line, #8886);
+}
+.notes-diagram-heading {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0;
+}
+.notes-diagram-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+.notes-diagram-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+.notes-diagram-controls button:not(:disabled):hover { background: var(--surface-2, #8882); }
+.notes-diagram-controls button:disabled { cursor: default; opacity: .4; }
+.notes-diagram-scale {
+  min-width: 5ch;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-2, inherit);
+  font-variant-numeric: tabular-nums;
+}
+.notes-diagram-viewport {
+  overflow: auto;
+  min-height: 0;
+  background: var(--notes-quiet, Canvas);
+  overscroll-behavior: contain;
+  touch-action: none;
+  cursor: grab;
+}
+.notes-diagram-viewport:focus-visible {
+  outline: 2px solid var(--accent, Highlight);
+  outline-offset: -2px;
+}
+.notes-diagram-viewport.is-panning { cursor: grabbing; }
+.notes-diagram-canvas {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+}
+.notes-diagram-expanded {
+  display: block;
+  width: 0;
+  height: 0;
+  max-width: none;
+  max-height: none;
+  user-select: none;
+}
 .markdown-preview table {
   display: block;
   max-width: 100%;
@@ -410,6 +530,12 @@
 .document[data-mode="read"] .document-body { min-height: 0; border: 0; background: transparent; }
 .document[data-mode="read"] .preview-scroll { padding: 0; background: transparent; }
 .document[data-mode="read"] .markdown-preview { max-width: none; font-size: 16px; }
+.document[data-mode="read"] .notes-task-check {
+  inline-size: 24px;
+  block-size: 24px;
+  vertical-align: middle;
+  cursor: pointer;
+}
 
 .menu { position: relative; min-width: 0; }
 .menu summary { cursor: pointer; list-style: none; }

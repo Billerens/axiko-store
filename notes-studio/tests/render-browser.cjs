@@ -30,7 +30,7 @@ const server = http.createServer(async (request, response) => {
       response.setHeader('Content-Type', 'text/html; charset=utf-8');
       response.end(`<!doctype html><html lang="en"><head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'">
-</head><body><main id="preview"></main><script src="/render.js"></script></body></html>`);
+<link rel="stylesheet" href="/style.css"></head><body><main class="markdown-preview" id="preview"></main><script src="/render.js"></script></body></html>`);
       return;
     }
     if (name === attachment) {
@@ -39,12 +39,12 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     const filename = path.resolve(root, '.' + name);
-    if (!filename.startsWith(root + path.sep) || !/\.(?:js|mjs)$/.test(filename)) {
+    if (!filename.startsWith(root + path.sep) || !/\.(?:js|mjs|css)$/.test(filename)) {
       response.writeHead(404).end();
       return;
     }
     const file = await fs.readFile(filename);
-    response.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+    response.setHeader('Content-Type', filename.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8');
     response.end(file);
   } catch {
     response.writeHead(404).end();
@@ -91,7 +91,7 @@ async function main() {
     assert.equal(await page.locator('img[alt="Remote photo"]').count(), 0);
     assert.equal(await page.locator('img[alt="Local diagram image"]').getAttribute('src'), attachment);
     assert.equal(await page.locator('a[href="https://mermaid.js.org/"]').count(), 1);
-    await page.locator('.notes-task-check').first().check();
+    await page.getByRole('checkbox', { name: 'Draft the note' }).check();
     assert.deepEqual(await page.evaluate(() => window.checkedTasks), [[4, true]]);
     const facts = await page.locator('figure.notes-diagram').evaluateAll(figures => figures.map(figure => ({
       image: Boolean(figure.querySelector('img')),
@@ -106,6 +106,57 @@ async function main() {
       const images = [...document.querySelectorAll('figure img')];
       return images.length === expected && images.every(image => image.complete && image.naturalWidth > 0);
     }, diagrams.length);
+    const opener = page.getByRole('button', { name: 'Open Mermaid diagram' }).first();
+    await opener.focus();
+    await page.keyboard.press('Enter');
+    const viewer = page.getByRole('dialog', { name: 'Mermaid diagram' });
+    const zoomIn = viewer.getByRole('button', { name: 'Zoom in' });
+    const zoomOut = viewer.getByRole('button', { name: 'Zoom out' });
+    const scale = viewer.locator('.notes-diagram-scale');
+    const expanded = viewer.locator('.notes-diagram-expanded');
+    const canvas = viewer.getByRole('region', { name: 'Diagram canvas' });
+    await zoomIn.click();
+    const originalWidth = await expanded.evaluate(image => image.getBoundingClientRect().width);
+    assert.equal(await scale.textContent(), '125%');
+    await canvas.press('+');
+    assert.equal(await scale.textContent(), '156%');
+    assert.ok(await expanded.evaluate(image => image.getBoundingClientRect().width) > originalWidth);
+    await zoomOut.click();
+    assert.equal(await scale.textContent(), '125%');
+    await viewer.getByRole('button', { name: 'Fit diagram' }).click();
+    assert.equal(await scale.textContent(), '100%');
+    await page.keyboard.press('Escape');
+    await viewer.waitFor({ state: 'detached' });
+    assert.ok(await opener.evaluate(button => button === document.activeElement));
+
+    await page.setViewportSize({ width: 375, height: 700 });
+    await opener.click();
+    const cdp = await page.context().newCDPSession(page);
+    const sendTouch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const viewport = await canvas.boundingBox();
+    const x = Math.round(viewport.x + viewport.width / 2);
+    const y = Math.round(viewport.y + viewport.height / 2);
+    const fingers = distance => [{ id: 0, x: x - distance, y }, { id: 1, x: x + distance, y }];
+    await sendTouch('touchStart', fingers(35));
+    await sendTouch('touchMove', fingers(90));
+    await sendTouch('touchEnd', []);
+    assert.ok(parseInt(await scale.textContent(), 10) > 200);
+    await zoomIn.click();
+    await zoomIn.click();
+    await zoomIn.click();
+    assert.ok(await canvas.evaluate(node => node.scrollHeight > node.clientHeight));
+    await canvas.evaluate(node => { node.scrollTop = 0; });
+    const beforePan = await canvas.evaluate(node => node.scrollTop);
+    await sendTouch('touchStart', [{ id: 0, x, y }]);
+    await sendTouch('touchMove', [{ id: 0, x, y: y - 70 }]);
+    await sendTouch('touchEnd', []);
+    assert.ok(await canvas.evaluate(node => node.scrollTop) > beforePan);
+    for (const button of await viewer.getByRole('button').all()) {
+      const bounds = await button.boundingBox();
+      assert.ok(bounds.width >= 44 && bounds.height >= 44 && bounds.x + bounds.width <= 375);
+    }
+    await viewer.getByRole('button', { name: 'Close' }).click();
+    await viewer.waitFor({ state: 'detached' });
     assert.deepEqual(external, []);
 
     await page.evaluate(async () => {
@@ -119,7 +170,7 @@ async function main() {
     assert.equal(await page.locator('h1').textContent(), 'Current draft');
     assert.equal(await page.locator('figure').count(), 0);
     console.log(JSON.stringify({ markdown: true, style: true, checklist: true, attachments: true,
-      nativeDiagrams: diagrams.map(diagram => diagram.split(/[\n ]/)[0]), noExternalRequests: true, draftRendering: true }));
+      diagramZoom: true, touchPinchAndPan: true, nativeDiagrams: diagrams.map(diagram => diagram.split(/[\n ]/)[0]), noExternalRequests: true, draftRendering: true }));
   } finally {
     await browser.close();
     server.close();

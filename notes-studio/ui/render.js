@@ -12,6 +12,7 @@
   const localImage = /^\/?data\/notes-studio\/images\/[a-z0-9_-]{1,72}\.(?:png|jpe?g|webp|gif|avif)$/i;
   let markdownPromise;
   let mermaidPromise;
+  let diagramViewer;
   let mermaidTheme;
   let diagramSerial = 0;
   let renderQueue = Promise.resolve();
@@ -92,8 +93,10 @@
     });
     md.renderer.rules.notes_task = (tokens, index, _, env) => {
       const { line, checked } = tokens[index].meta;
+      const text = md.renderer.renderInlineAsText(tokens.slice(index + 1), md.options, env);
+      const label = text.trim() || (window.ui?.t || (value => value))('Checklist item');
       return '<input type="checkbox" class="notes-task-check" data-notes-task="' + line + '"' +
-        (checked ? ' checked' : '') + (env.tasks ? '' : ' disabled') + '>';
+        ' aria-label="' + md.utils.escapeHtml(label) + '"' + (checked ? ' checked' : '') + (env.tasks ? '' : ' disabled') + '>';
     };
     md.renderer.rules.link_open = (tokens, index, options, _, self) => {
       const token = tokens[index];
@@ -135,11 +138,11 @@
       !/%%\s*\{|^\s*(?:click|links?)\s+|\b(?:img|icon)\s*:\s*|\b(?:href|src)\s*=|@import\b|\burl\s*\(|<\/?(?:img|image|iframe|script|style|link)\b|(?:https?|javascript|file):\/|data:(?:image|text)|\/\/[^/\s]/im.test(source);
   }
 
-  function imageForDiagram(svg, alt) {
+  function imageForDiagram(blob, alt) {
     const image = document.createElement('img');
     image.className = 'notes-diagram-image';
     image.alt = alt;
-    const uri = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const uri = URL.createObjectURL(blob);
     const release = () => URL.revokeObjectURL(uri);
     image.addEventListener('load', release, { once: true });
     image.addEventListener('error', release, { once: true });
@@ -175,7 +178,39 @@
       document.body.append(stage);
       try {
         const { svg } = await mermaid.render('notes-diagram-' + ++diagramSerial, source, stage);
-        if (active()) figure.replaceChildren(imageForDiagram(svg, translate('Mermaid diagram')));
+        if (!active()) return;
+        const blob = new Blob([svg], { type: 'image/svg+xml' });
+        const opener = document.createElement('button');
+        opener.type = 'button';
+        opener.className = 'notes-diagram-open';
+        const label = translate('Open Mermaid diagram');
+        opener.title = label;
+        opener.setAttribute('aria-label', label);
+        opener.setAttribute('aria-haspopup', 'dialog');
+        const cue = document.createElement('span');
+        cue.className = 'notes-diagram-expand-icon';
+        cue.setAttribute('aria-hidden', 'true');
+        const icon = window.ui?.icon?.('search');
+        if (icon) cue.append(icon);
+        else cue.textContent = '+';
+        opener.append(imageForDiagram(blob, ''), cue);
+        opener.addEventListener('click', async () => {
+          if (opener.disabled) return;
+          opener.disabled = true;
+          try {
+            diagramViewer ||= import('./diagram-viewer.mjs').catch(error => {
+              diagramViewer = null;
+              throw error;
+            });
+            const { openDiagram } = await diagramViewer;
+            if (opener.isConnected) openDiagram(blob, opener, translate);
+          } catch {
+            window.ui?.toast(options.diagramError || translate('Could not render the Mermaid diagram.'));
+          } finally {
+            opener.disabled = false;
+          }
+        });
+        figure.replaceChildren(opener);
       } finally {
         stage.remove();
       }

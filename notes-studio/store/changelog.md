@@ -1,5 +1,10 @@
 # Notes release notes
 
+## 1.0.2 — 2026-11-28
+
+- Check or uncheck tasks while reading a document. Notes saves the change immediately.
+- Open Mermaid diagrams in a viewer with zoom, pan and fit-to-window controls.
+
 ## 1.0.1 — 2026-11-28
 
 - Saved documents open in a reading view. Choose **Edit** from the document menu to make changes.
