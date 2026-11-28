@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Notes</title>
+  <link rel="stylesheet" href="/ui/kit/kit.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="agent.css">
+</head>
+<body>
+  <div class="notes-workspace" id="workspace" data-screen="library">
+    <header class="workspace-header">
+      <button class="icon-btn back-button" type="button" id="back" data-icon="back" aria-label="Back" title="Back"></button>
+      <h1>Notes</h1>
+    </header>
+
+    <aside class="library" id="library" aria-label="Documents">
+      <div class="library-head">
+        <div class="collection" role="group" aria-label="Collection">
+          <button class="collection-tab" type="button" data-collection="active" aria-pressed="true">Active</button>
+          <button class="collection-tab" type="button" data-collection="archive" aria-pressed="false">Archive</button>
+        </div>
+        <details class="menu new-menu" id="new-menu">
+          <summary class="btn primary small" data-icon="plus">New</summary>
+          <div class="menu-panel">
+            <button type="button" data-kind="document" data-icon="file">Document</button>
+            <button type="button" data-kind="note" data-icon="note">Note</button>
+            <button type="button" data-kind="plan" data-icon="calendar">Plan</button>
+            <button type="button" data-kind="checklist" data-icon="check">Checklist</button>
+            <button type="button" id="import" data-icon="download">Import Markdown</button>
+            <button type="button" data-action="agent" data-icon="bot">Write with an agent</button>
+          </div>
+        </details>
+      </div>
+      <form class="filters" id="filters" role="search">
+        <label class="search-field" data-icon="search">
+          <input class="input" id="search" type="search" placeholder="Search documents" aria-label="Search documents" autocomplete="off">
+        </label>
+        <div class="filter-row">
+          <select class="input" id="filter-kind" aria-label="Filter by type">
+            <option value="">All types</option>
+            <option value="document">Document</option>
+            <option value="note">Note</option>
+            <option value="plan">Plan</option>
+            <option value="checklist">Checklist</option>
+          </select>
+          <input class="input" id="filter-tag" type="search" placeholder="Filter by tag" aria-label="Filter by tag" autocomplete="off">
+        </div>
+      </form>
+      <div class="library-scroll" id="library-scroll">
+        <p class="library-count" id="library-count" role="status"></p>
+        <p class="library-feedback" id="library-feedback" role="status">Loading documents…</p>
+        <button class="btn small" type="button" id="retry-list" data-icon="refresh" hidden>Retry</button>
+        <ul class="document-list" id="document-list"></ul>
+        <button class="btn small load-more" type="button" id="load-more" hidden>Load more</button>
+      </div>
+    </aside>
+
+    <main class="studio" id="studio" aria-label="Document workspace">
+      <div class="studio-empty" id="studio-empty">
+        <span class="empty-icon" data-icon="note" aria-hidden="true"></span>
+        <h2 id="studio-empty-title">Choose a document</h2>
+        <p id="studio-empty-text">Open a document from the library or create one to start writing.</p>
+        <div class="empty-actions">
+          <button class="btn primary" type="button" id="create-first" data-icon="plus">New document</button>
+          <button class="btn" type="button" data-action="agent" data-icon="bot">Write with an agent</button>
+        </div>
+      </div>
+
+      <section class="document" id="document" data-view="split" hidden>
+        <div class="document-header">
+          <div class="document-heading">
+            <label class="visually-hidden" for="title">Title</label>
+            <input class="document-title" id="title" placeholder="Untitled document" maxlength="160" autocomplete="off">
+            <div class="document-meta">
+              <select class="input" id="kind" aria-label="Document type">
+                <option value="document">Document</option>
+                <option value="note">Note</option>
+                <option value="plan">Plan</option>
+                <option value="checklist">Checklist</option>
+              </select>
+              <label class="tag-field" data-icon="tag">
+                <input class="input" id="tags" type="text" placeholder="Tags, separated by commas" aria-label="Tags, separated by commas" maxlength="320" autocomplete="off">
+              </label>
+            </div>
+          </div>
+          <div class="document-actions">
+            <button class="btn primary" type="button" id="save" data-icon="check" title="Save (Ctrl+S)">Save</button>
+            <details class="menu actions-menu" id="actions-menu">
+              <summary class="icon-btn" data-icon="more" aria-label="Document actions" title="Document actions"></summary>
+              <div class="menu-panel">
+                <button type="button" id="pin" data-icon="pin"><span id="pin-label">Pin</span></button>
+                <button type="button" id="archive" data-icon="folder"><span id="archive-label">Move to archive</span></button>
+                <button type="button" id="copy" data-icon="copy">Copy Markdown</button>
+                <button type="button" data-action="agent" data-icon="bot">Write with an agent</button>
+                <button type="button" id="agent-thread" data-icon="message" hidden>Agent conversation</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <span class="document-status" id="document-status" role="status"></span>
+          <div class="view-tabs" role="group" aria-label="Editor view">
+            <button type="button" data-view="edit" aria-pressed="false">Write</button>
+            <button type="button" data-view="split" aria-pressed="true">Split</button>
+            <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+          </div>
+        </div>
+        <div class="conflict" id="conflict" role="alert" hidden>
+          <p>This document changed in another session. Save a copy to keep your draft.</p>
+          <div class="conflict-actions">
+            <button class="btn small" type="button" id="save-copy">Save as copy</button>
+            <button class="btn small" type="button" id="reload">Load latest</button>
+          </div>
+        </div>
+        <div class="document-body">
+          <section class="compose" aria-label="Markdown source">
+            <div class="pane-title">
+              <span>Markdown</span>
+              <p class="upload-status" id="upload-status" role="status" hidden>Adding image…</p>
+            </div>
+            <div class="format-tools" aria-label="Format">
+              <select id="heading-style" aria-label="Heading" title="Heading">
+                <option value="">Heading</option>
+                <option value="1">Heading 1</option>
+                <option value="2">Heading 2</option>
+                <option value="3">Heading 3</option>
+                <option value="paragraph">Paragraph</option>
+              </select>
+              <button class="format-button letter-button bold-button" type="button" data-format="bold" aria-label="Bold" title="Bold (Ctrl+B)">B</button>
+              <button class="format-button letter-button italic-button" type="button" data-format="italic" aria-label="Italic" title="Italic (Ctrl+I)">I</button>
+              <button class="format-button letter-button strike-button" type="button" data-format="strike" aria-label="Strikethrough" title="Strikethrough">S</button>
+              <select id="font-color" aria-label="Text color" title="Text color">
+                <option value="">Color</option>
+                <option value="#DF646E">Red</option>
+                <option value="#B87919">Amber</option>
+                <option value="#329C75">Green</option>
+                <option value="#4C87DC">Blue</option>
+                <option value="#9766D9">Purple</option>
+              </select>
+              <select id="font-size" aria-label="Text size" title="Text size">
+                <option value="">Size</option>
+                <option value="small">Small</option>
+                <option value="normal">Normal</option>
+                <option value="large">Large</option>
+                <option value="x-large">Extra large</option>
+              </select>
+              <select id="font-family" aria-label="Font" title="Font">
+                <option value="">Font</option>
+                <option value="serif">Serif</option>
+                <option value="sans">Sans serif</option>
+                <option value="mono">Monospace</option>
+              </select>
+              <button class="format-button" type="button" data-format="list" data-icon="list" aria-label="List" title="List"></button>
+              <button class="format-button letter-button" type="button" data-format="ordered" aria-label="Numbered list" title="Numbered list">1.</button>
+              <button class="format-button" type="button" data-format="task" data-icon="check" aria-label="Task list" title="Task list"></button>
+              <button class="format-button" type="button" data-format="link" data-icon="link" aria-label="Link" title="Link (Ctrl+K)"></button>
+              <button class="format-button" type="button" data-format="table" data-icon="grid" aria-label="Table" title="Table"></button>
+              <button class="format-button" type="button" data-format="code" data-icon="code" aria-label="Code block" title="Code block"></button>
+              <button class="format-button" type="button" id="image" data-icon="image" aria-label="Add image" title="Add image"></button>
+              <button class="format-button diagram-button" type="button" data-format="diagram" data-icon="chart" aria-label="Insert Mermaid diagram" title="Insert Mermaid diagram"><span>Diagram</span></button>
+              <button class="format-button" type="button" id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled></button>
+              <button class="format-button redo-button" type="button" id="redo" data-icon="undo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled></button>
+            </div>
+            <textarea id="body" class="markdown-input" placeholder="Write in Markdown…" aria-label="Markdown source" maxlength="262144" spellcheck="false"></textarea>
+          </section>
+          <section class="preview" aria-label="Preview">
+            <div class="pane-title">Preview</div>
+            <div class="preview-scroll">
+              <p class="preview-empty" id="preview-empty">Your formatted document will appear here.</p>
+              <article id="markdown" class="markdown-preview" data-raw hidden></article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <input type="file" id="markdown-file" accept=".md,.markdown,text/markdown" hidden>
+  <input type="file" id="image-file" accept="image/*" multiple hidden>
+  <script src="/ui/kit/kit.js"></script>
+  <script src="render.js"></script>
+  <script src="agent.js"></script>
+  <script src="notes.js"></script>
+</body>
+</html>

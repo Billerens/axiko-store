@@ -1,0 +1,6 @@
+{
+  "id": "notes-studio",
+  "title": "Notes",
+  "description": "Documents, plans, notes and checklists in Markdown.",
+  "entry": "ui/index.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "notes-studio",
+  "kind": "module",
+  "version": "1.0.0",
+  "title": "Notes",
+  "summary": "Write Markdown documents with images and Mermaid diagrams. Draft notes, plans, or checklists with your Axiko agent and edit the result.",
+  "tags": ["productivity", "markdown", "notes"],
+  "locales": {
+    "ru": {
+      "title": "Заметки и документы",
+      "summary": "Пишите Markdown-документы с изображениями и диаграммами Mermaid. Поручайте агенту составлять заметки, планы и списки, а затем редактируйте результат.",
+      "tags": ["продуктивность", "markdown", "заметки"]
+    }
+  },
+  "target": "modules/notes-studio",
+  "requires": [],
+  "shell": []
+}
