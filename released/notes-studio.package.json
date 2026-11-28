@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "c5ecf046a7700862ac8ed81e140fde02854d68e267dde21699372e2ebad52f04",
-      "size": 2187
+      "sha256": "fbe355eb00065818247f95c2c1b311ff87d001ada3cf65ae84f3ec59a3242f55",
+      "size": 2373
     },
     {
       "path": "code/README.ru.md",
-      "sha256": "9b61fe8d6ef03256aca71399d3b2b0fb56f47e924fd558ca45d8e055503f11ea",
-      "size": 3350
+      "sha256": "c6b58a9c893d94ff309540b4425c599a91026d9ff0f1f0e91d0e8e81534e75b5",
+      "size": 3664
     },
     {
       "path": "code/checks.js",
@@ -48,8 +48,8 @@
     },
     {
       "path": "code/module.json",
-      "sha256": "01ff795d8cee015379a1987f12cf9b92adc73638388ea3803a5bc95003052a4d",
-      "size": 147
+      "sha256": "55931787bd3f86c28255773deff87a370769d202d0ed515fd573f0610c9d8e2d",
+      "size": 761
     },
     {
       "path": "code/ui/agent.css",
@@ -687,5 +687,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "1.0.2"
+  "version": "1.0.3"
 }
