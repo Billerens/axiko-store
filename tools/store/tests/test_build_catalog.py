@@ -114,6 +114,23 @@ class CatalogBuildTests(unittest.TestCase):
             self.assertFalse(any('/tests/' in name or '/data/' in name for name in names))
         self.assertEqual('add-runtime-id', report['packages'][0]['transforms'][0]['kind'])
 
+    def test_module_with_only_chat_commands_uses_its_descriptor_as_archive_entry(self):
+        self.package('references')
+        (self.store / 'references/main.js').unlink()
+        (self.store / 'references/ui/index.html').unlink()
+        commands = [{'name': 'references', 'description': 'List reference books', 'action': 'prompt',
+                     'prompt': 'List reference books about {{input}}.'}]
+        self.write('references/module.json', json.dumps({'id': 'references', 'chatCommands': commands}))
+
+        self.build()
+
+        with zipfile.ZipFile(self.out / 'references-0.1.0.zip') as archive:
+            manifest = json.loads(archive.read('package.json'))
+            descriptor = json.loads(archive.read('code/module.json'))
+            self.assertEqual('code/module.json', manifest['entry'])
+            self.assertNotIn('entry', descriptor)
+            self.assertEqual(commands, descriptor['chatCommands'])
+
     def test_runtime_id_alias_maps_dependencies_and_preserves_save_version(self):
         self.package('life-rpg', 'rpg', version='0.3.2')
         self.package('puzzle', kind='game', requires=['life-rpg'], version='1.4.0')

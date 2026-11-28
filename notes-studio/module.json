@@ -2,5 +2,20 @@
   "id": "notes-studio",
   "title": "Notes",
   "description": "Documents, plans, notes and checklists in Markdown.",
-  "entry": "ui/index.html"
+  "entry": "ui/index.html",
+  "chatCommands": [
+    {
+      "name": "notes",
+      "description": "Open the Notes workspace",
+      "action": "open",
+      "path": "ui/index.html"
+    },
+    {
+      "name": "note-draft",
+      "description": "Draft a Markdown document with the current agent",
+      "action": "prompt",
+      "argument": "[topic]",
+      "prompt": "Research {{input}} when appropriate and draft a useful Markdown document in my language. Ask me to clarify if needed, then use chat_present with type note to show the draft and let me save it in Notes. If no topic was provided, ask what the document should cover."
+    }
+  ]
 }

@@ -415,7 +415,14 @@ def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str,
                        'archiveSha256': listed['archive']['sha256'], 'listing': shown_report,
                        'language': language_report, 'excludedSourcePaths': excluded, 'audit': audit}
     declared_entry = descriptor.get('entry')
-    runtime_entry = declared_entry or ('ui/index.html' if 'code/ui/index.html' in payload else 'main.js')
+    if declared_entry:
+        runtime_entry = declared_entry
+    elif 'code/ui/index.html' in payload:
+        runtime_entry = 'ui/index.html'
+    elif kind == 'module' and 'code/main.js' not in payload:
+        runtime_entry = prepared['spec']['descriptor']
+    else:
+        runtime_entry = 'main.js'
     if not mod and runtime_entry.startswith(expected_target + '/'):
         runtime_entry = runtime_entry[len(expected_target) + 1:]
     if not mod and 'code/' + runtime_entry not in payload:

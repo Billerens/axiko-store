@@ -9,6 +9,8 @@ python tools/store/validate_metadata.py --package docs/marketplace/examples/pack
 python -m unittest discover -s tools/store/tests -p 'test_*.py' -v
 ```
 
+Декларации команд чата и варианты пакетов без экрана описаны в [соглашениях Axiko для модулей](https://github.com/Billerens/axiko/blob/main/docs/modules.md#chat-commands-and-modules-without-a-launcher).
+
 ## Сборка
 
 `build_catalog.py` читает подпапки с `store.json`, собирает ZIP, внешние манифесты, `index.json` и `build-report.json`. Он не делает сетевых запросов, не публикует релиз, не устанавливает пакеты и не запускает их код. Выходная папка должна находиться вне исходного магазина.
@@ -76,6 +78,8 @@ python tools/store/versions.py record --store . --built ../axiko-store-dist
 В папке пакета нужны `store.json`, `README.md`, описатель своего вида и файлы реализации. `store.json.id` определяет ID, а не имя папки. Вид пакета (`kind`) — `module` с описателем `module.json` либо вид из `kinds.json` магазина: там для каждого вида названы модуль-хозяин, файл-описатель и, если у хозяина есть версии правил, их имя и версия (`{"game": {"host": "games", "descriptor": "game.json", "engine": "gamesEngine", "version": 1}}`). Сборщик своего списка видов не держит. `target` должен быть `modules/<id>` для модуля либо `modules/<хозяин>/<id>` для пакета другого вида. Сборщик отказывается переименовывать старые ID и пути сохранений. Отсутствующий `module.json.id` добавляется только в упакованную копию с записью преобразования в отчёт.
 
 Входной файл берётся из `entry` runtime-дескриптора, иначе используется существующий `ui/index.html`, затем `main.js`. `requires` в исходном `store.json` считается **необязательными интеграциями** и попадает в `optionalDependencies`. Обязательные зависимости общего формата описываются отдельно в `package.json.dependencies`; этот сборщик ориентирован на текущий исходный формат магазина.
+
+Если у модуля нет интерфейса и main.js, точкой входа в архиве становится code/module.json. В runtime-дескрипторе поле entry в этом случае опускается.
 
 Не включаются `store.json`, `tests/`, `data/`, скрытые файлы, `.git/`, `node_modules/` и папки сборок. `README.md` и `LICENSE` находятся в корне, реализация — в `code/`. Старые `_data/assets/` разрешены только как неизменяемые ресурсы и попадают в `assets/`, не в данные пользователя. Иная `_data/` блокирует сборку. Символьные ссылки, исполняемые бинарники, `.min.js/.min.css` и внешние исполняемые скрипты блокируются.
 

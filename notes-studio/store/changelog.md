@@ -1,5 +1,9 @@
 # Notes release notes
 
+## 1.0.3 — 2026-11-28
+
+- Open Notes from either Axiko chat with /notes, or ask the current agent to draft a document with /note-draft [topic].
+
 ## 1.0.2 — 2026-11-28
 
 - Check or uncheck tasks while reading a document. Notes saves the change immediately.

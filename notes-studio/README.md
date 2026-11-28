@@ -13,6 +13,8 @@ questions in that chat. It writes to the linked Notes document, which remains ed
 **Agent conversation** reopens the associated chat. Save revisions protect edits made in the
 editor while an agent is working.
 
+Use `/notes` to open the library or `/note-draft [topic]` to ask the current agent for a Markdown document from either Axiko chat. The draft opens as a card that can be saved to Notes.
+
 ## Data and agent API
 
 Notes uses `data/notes-studio.db` and `data/notes-studio/images/`. Other modules' note databases
