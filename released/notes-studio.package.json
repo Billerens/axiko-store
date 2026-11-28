@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "f3cc3ed6fd5df506e6e41624a9879fa6c0796a2bfa75e339dd79e1629c2f1825",
-      "size": 2114
+      "sha256": "d7065e145c65fa6e91010a425d8175a6f9e69944496841f0a281fbbbd3c61949",
+      "size": 2141
     },
     {
       "path": "code/README.ru.md",
-      "sha256": "0c19122053c11ae62dbadbb55bf77fe1b8a389809ae336accffc6ab1e3c507d7",
-      "size": 3035
+      "sha256": "e5c8fae36546897c027d6e5914d189ce950d64590397a8859f54ac374ec8de74",
+      "size": 3162
     },
     {
       "path": "code/checks.js",
@@ -28,8 +28,8 @@
     },
     {
       "path": "code/i18n-ru.json",
-      "sha256": "211689d7431d8d1c1dd829cdd53de1e9ef92db956fd0349e0e9ff2d848cf7deb",
-      "size": 8201
+      "sha256": "05f74bbd539faa5ac33d0962654e15fa1f106543ad1a57ad8c32a9614ba9f90f",
+      "size": 8075
     },
     {
       "path": "code/icon.svg",
@@ -58,18 +58,18 @@
     },
     {
       "path": "code/ui/agent.js",
-      "sha256": "721fa661682a1b99f8c9810feea0815567d0c75c7a59bff3a153da0597bb0e2c",
-      "size": 6393
+      "sha256": "60afe1b1af960dfb971f3d6bc7cd407bfc835d24a057706a6b8bd27d9fab89d1",
+      "size": 6341
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "fd9d4520932997cdb6f9da060a3a2b27d3d963e55b7f18685b5cb1696da0fade",
-      "size": 11627
+      "sha256": "1ba974383765c64b231ea875d7add95d85c811176982e744389274e74e21be1b",
+      "size": 11322
     },
     {
       "path": "code/ui/notes.js",
-      "sha256": "3c3178871e36ed805aae2be64328bc34beae3d44bdd20ad6aca9fcb1e1f96a3f",
-      "size": 31320
+      "sha256": "5cdff999ce4742f63ebc69f3b43be61d0a2dbb72dd9f75e025e1fc0e11a15d85",
+      "size": 31639
     },
     {
       "path": "code/ui/render.js",
@@ -78,8 +78,8 @@
     },
     {
       "path": "code/ui/style.css",
-      "sha256": "15c8414c6d93da3f9d98f1e06deafc3a101e77cd02d71fd73d547866382d8679",
-      "size": 13908
+      "sha256": "9a2fe7af79fe621c0eae31c4d38a09eab1242ed9531e931531f842a200495699",
+      "size": 14816
     },
     {
       "path": "code/ui/vendor/Mermaid-NOTICES.txt",
@@ -682,5 +682,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

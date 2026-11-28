@@ -2,20 +2,26 @@
   "changes": [
     {
       "date": "2026-11-28",
+      "notes": "- Saved documents open in a reading view. Choose **Edit** from the document menu to make changes.\n- New documents open directly in the editor, with more space between the save controls and the editing area.\n- Notes, plans and checklists share one library and one document format.",
+      "version": "1.0.1"
+    },
+    {
+      "date": "2026-11-28",
       "notes": "- Create and organize Markdown documents, notes, plans, and checklists.\n- Preview formatted text, local images and Mermaid diagrams.\n- Ask an Axiko agent to prepare a draft in a linked conversation.",
       "version": "1.0.0"
     }
   ],
-  "description": "# Notes\n\nWrite documents, quick notes, plans and checklists in one workspace. Use the Markdown editor or\nits live preview. Format text, add links and tables, insert local images and draw Mermaid diagrams.\n\nStart a draft with a selected Axiko agent from the document workspace. The agent can research the\ntopic with its available tools, ask you questions in the linked chat and fill the draft with\neditable Markdown. Use tags, pinning and archive to organize documents.",
+  "description": "# Notes\n\nWrite quick notes, plans and checklists as Markdown documents. Format text, add links and tables,\ninsert local images and draw Mermaid diagrams. Saved documents open in reading view. Choose\n**Edit** from the document menu to open the editor with its live preview.\n\nStart a draft with a selected Axiko agent from the document workspace. The agent can research the\ntopic with its available tools, ask you questions in the linked chat and fill the draft with\neditable Markdown. Use tags, pinning and archive to organize documents.",
   "id": "notes-studio",
   "locales": {
     "ru": {
       "changes": {
-        "1.0.0": "- Создание и организация Markdown-документов, заметок, планов и списков.\n- Просмотр форматированного текста, локальных изображений и диаграмм Mermaid.\n- Подготовка черновика с агентом Axiko в связанном разговоре."
+        "1.0.0": "- Создание и организация Markdown-документов, заметок, планов и списков.\n- Просмотр форматированного текста, локальных изображений и диаграмм Mermaid.\n- Подготовка черновика с агентом Axiko в связанном разговоре.",
+        "1.0.1": "- Сохранённые документы открываются в режиме чтения. Для правок выберите **Редактировать** в меню документа.\n- Новые документы открываются в редакторе. Между панелью сохранения и рабочей областью стало больше места.\n- Заметки, планы и списки используют один формат документов и общую библиотеку."
       },
-      "description": "# Заметки и документы\n\nПишите документы, быстрые заметки, планы и списки в одном месте. Редактируйте Markdown\nи просматривайте готовый документ рядом. Форматируйте текст, вставляйте ссылки, таблицы,\nлокальные изображения и диаграммы Mermaid.\n\nЗапускайте подготовку черновика с выбранным агентом Axiko прямо из модуля. Агент может изучить\nтему доступными ему инструментами, уточнить задачу в связанном чате и записать результат\nв редактируемый документ. Для организации используйте метки, закрепление и архив."
+      "description": "# Заметки и документы\n\nПишите быстрые заметки, планы и списки в Markdown-документах. Форматируйте текст, вставляйте\nссылки, таблицы, локальные изображения и диаграммы Mermaid. Сохранённые документы открываются\nв режиме чтения. Чтобы открыть редактор с предпросмотром, выберите **Редактировать** в меню документа.\n\nЗапускайте подготовку черновика с выбранным агентом Axiko прямо из модуля. Агент может изучить\nтему доступными ему инструментами, уточнить задачу в связанном чате и записать результат\nв редактируемый документ. Для организации используйте метки, закрепление и архив."
     }
   },
   "schemaVersion": 1,
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

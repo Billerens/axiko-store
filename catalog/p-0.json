@@ -1255,18 +1255,18 @@
     {
       "archive": {
         "fileCount": 130,
-        "sha256": "87cb9e427323cfe8a84fe1f238ebd84f01b85c5922028935acbbcf9edc9246bc",
-        "size": 1743955,
-        "unpackedSize": 8648540,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.0/notes-studio-1.0.0.zip"
+        "sha256": "201ee246560a14f344c6cc2165fa1b68399babe377226968d885d8cc0c7e7bd2",
+        "size": 1743937,
+        "unpackedSize": 8649438,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.1/notes-studio-1.0.1.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/notes-studio.json",
-        "sha256": "ae386d1ec7bc09cff3b47ff33eb9310d7a07c44f2aef0c3419beed71a881bb59",
-        "size": 2274
+        "sha256": "9ae727945a8c719b0aa0bd098c639c188861ff461b6052a60ea3fff48adbe1c6",
+        "size": 3398
       },
       "icon": {
         "path": "notes-studio/icon.svg",
@@ -1279,7 +1279,7 @@
       "license": "Apache-2.0",
       "locales": {
         "ru": {
-          "summary": "Пишите Markdown-документы с изображениями и диаграммами Mermaid. Поручайте агенту составлять заметки, планы и списки, а затем редактируйте результат.",
+          "summary": "Пишите Markdown-документы с изображениями и диаграммами Mermaid. Поручайте агенту подготовить черновик, а затем читайте и редактируйте его.",
           "tags": [
             "продуктивность",
             "markdown",
@@ -1288,9 +1288,9 @@
           "title": "Заметки и документы"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.0/notes-studio-1.0.0.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.1/notes-studio-1.0.1.package.json",
       "publisher": "billerens",
-      "summary": "Write Markdown documents with images and Mermaid diagrams. Draft notes, plans, or checklists with your Axiko agent and edit the result.",
+      "summary": "Write Markdown documents with images and Mermaid diagrams. Ask your Axiko agent for a draft, then read or edit it.",
       "tags": [
         "productivity",
         "markdown",
@@ -1298,7 +1298,7 @@
       ],
       "title": "Notes",
       "updated": "2026-11-28",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "archive": {
