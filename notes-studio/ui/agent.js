@@ -11,7 +11,7 @@
   }
 
   function promptFor(request, document) {
-    const target = JSON.stringify({ id: document.id, rev: document.rev, kind: document.kind });
+    const target = JSON.stringify({ id: document.id, rev: document.rev });
     return [
       'Prepare the document requested by the owner in the Notes module.',
       'Research the subject with the tools available to you when the requested facts need verification.',
@@ -22,7 +22,7 @@
       'Notes destination: ' + target,
       'Use js_eval and require("modules/notes-studio/main.js"). Read get({id}) before updating the draft.',
       'If its rev is different from the revision above, ask the owner before overwriting their edits.',
-      'Write the complete Markdown to save({id, rev, title, body, tags, kind}). Keep the destination id.',
+      'Write the complete Markdown to save({id, rev, title, body, tags}). Keep the destination id.',
       'After saving, tell the owner briefly that the document is ready and mention any unresolved limitations.',
       '',
       'Owner’s brief:',
@@ -50,7 +50,7 @@
     }
   });
 
-  async function open({ kind = 'document', onDraft, onUpdated } = {}) {
+  async function open({ onDraft, onUpdated } = {}) {
     if (currentDialog) return;
     const select = h('select', { class: 'input', required: true, disabled: true });
     const request = h('textarea', {
@@ -109,7 +109,7 @@
         }
         if (!draft) {
           const title = brief.split(/\r?\n/)[0].slice(0, 120).trim();
-          draft = await axiko.call(MODULE, 'save', { title, body: '', kind, writer });
+          draft = await axiko.call(MODULE, 'save', { title, body: '', writer });
           if (!draft?.id) throw Error(t('Could not create the draft.'));
           await onDraft?.(draft);
         }

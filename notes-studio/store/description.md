@@ -1,7 +1,8 @@
 # Notes
 
-Write documents, quick notes, plans and checklists in one workspace. Use the Markdown editor or
-its live preview. Format text, add links and tables, insert local images and draw Mermaid diagrams.
+Write quick notes, plans and checklists as Markdown documents. Format text, add links and tables,
+insert local images and draw Mermaid diagrams. Saved documents open in reading view. Choose
+**Edit** from the document menu to open the editor with its live preview.
 
 Start a draft with a selected Axiko agent from the document workspace. The agent can research the
 topic with its available tools, ask you questions in the linked chat and fill the draft with

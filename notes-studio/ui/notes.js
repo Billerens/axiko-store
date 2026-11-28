@@ -6,21 +6,16 @@
   const maxBody = 262144;
   const maxUpload = 700 * 1024;
   const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-  const kinds = {
-    document: { label: 'Document', icon: 'file' },
-    note: { label: 'Note', icon: 'note' },
-    plan: { label: 'Plan', icon: 'calendar' },
-    checklist: { label: 'Checklist', icon: 'check' },
-  };
   const byId = id => document.getElementById(id);
   const h = window.ui.h;
   const t = window.ui.t;
   const call = (method, value) => window.axiko.call(main, method, value);
   const workspace = byId('workspace');
   const documentPane = byId('document');
+  const readingTitle = byId('reading-title');
+  const readingTags = byId('reading-tags');
   const title = byId('title');
   const tags = byId('tags');
-  const kind = byId('kind');
   const editor = byId('body');
   const article = byId('markdown');
   const isWide = matchMedia('(min-width: 1100px)');
@@ -36,7 +31,7 @@
   let remoteRead = 0;
   let edited = 0;
   let openRequest = 0;
-  let activeView = 'split';
+  let activeView = 'edit';
   let renderTimer = 0;
   let renderController;
   let listTimer = 0;
@@ -52,21 +47,16 @@
   let beforeInput = null;
   let imageSelection = null;
 
-  function checkedKind(value) {
-    return Object.hasOwn(kinds, value) ? value : 'document';
-  }
-
   function fields() {
     return {
       title: title.value,
       body: editor.value,
       tags: tags.value.split(',').map(value => value.trim()).filter(Boolean),
-      kind: kind.value,
     };
   }
 
   function signature(value) {
-    return JSON.stringify([value.title, value.body.replace(/\r\n?/g, '\n'), value.tags, value.kind]);
+    return JSON.stringify([value.title, value.body.replace(/\r\n?/g, '\n'), value.tags]);
   }
 
   function isDirty() {
@@ -82,6 +72,8 @@
   function syncActions() {
     const busy = saveInFlight || actionInFlight || imageInFlight;
     byId('save').disabled = !draft || busy || conflict || Boolean(draft.id && !isDirty());
+    byId('read-document').hidden = !draft?.id;
+    byId('read-document').disabled = busy;
     byId('save-copy').disabled = busy;
     byId('reload').disabled = busy;
     byId('pin').disabled = !draft?.id || busy || conflict;
@@ -106,7 +98,12 @@
     syncActions();
   }
 
+  function isReading() {
+    return documentPane.dataset.mode === 'read';
+  }
+
   function view() {
+    if (isReading()) return 'preview';
     return !isWide.matches && activeView === 'split' ? 'edit' : activeView;
   }
 
@@ -116,7 +113,14 @@
     documentPane.querySelectorAll('button[data-view]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === current));
     });
+    byId('preview-empty').textContent = t(isReading() ? 'This document is empty.' : 'Your formatted document will appear here.');
     schedulePreview(0);
+  }
+
+  function setDocumentMode(mode) {
+    documentPane.dataset.mode = mode;
+    if (mode === 'edit') activeView = 'edit';
+    showView();
   }
 
   function showDocument() {
@@ -140,15 +144,16 @@
     byId('back').title = label;
   }
 
-  function useDocument(value, focus = false) {
+  function useDocument(value, { mode, focus = false } = {}) {
     draft = {
       ...value,
       tags: Array.isArray(value.tags) ? value.tags : [],
-      kind: checkedKind(value.kind),
     };
     title.value = draft.title || '';
     tags.value = draft.tags.join(', ');
-    kind.value = draft.kind;
+    readingTitle.textContent = draft.title || t('Untitled document');
+    readingTags.textContent = draft.tags.join(' · ');
+    readingTags.hidden = !draft.tags.length;
     editor.value = draft.body || '';
     editor.setSelectionRange(0, 0);
     editor.scrollTop = 0;
@@ -161,8 +166,12 @@
     inputGroup = '';
     edited++;
     documentStatus();
-    showDocument();
-    showView();
+    if (mode) {
+      showDocument();
+      article.replaceChildren();
+      article.parentElement.scrollTop = 0;
+      setDocumentMode(mode);
+    } else showView();
     drawList();
     if (focus) title.focus();
   }
@@ -171,7 +180,6 @@
     return {
       query: byId('search').value.trim(),
       tag: byId('filter-tag').value.trim(),
-      kind: byId('filter-kind').value,
       archived: collection === 'archive',
       offset,
       limit: pageSize,
@@ -180,7 +188,6 @@
 
   function buttonRow(item) {
     const name = item.title || t('Untitled document');
-    const label = [name, t(kinds[checkedKind(item.kind)].label)].join(' · ');
     const active = item.id === draft?.id;
     const row = h('button', {
         type: 'button',
@@ -189,14 +196,14 @@
         'aria-current': active ? 'true' : 'false',
         onclick: () => openDocument(item.id),
       },
-      h('span', { class: 'document-row-icon', 'aria-hidden': 'true' }, ui.icon(kinds[checkedKind(item.kind)].icon)),
+      h('span', { class: 'document-row-icon', 'aria-hidden': 'true' }, ui.icon('file')),
       h('span', {},
         h('span', { class: 'document-row-title' }, ui.raw(name)),
         item.excerpt ? h('span', { class: 'document-row-excerpt' }, ui.raw(item.excerpt)) : null,
         item.tags?.length ? h('span', { class: 'document-row-tags' }, ui.raw(item.tags.map(tag => '#' + tag).join('  '))) : null,
       ),
       item.pinned ? h('span', { title: t('Pinned'), 'aria-label': t('Pinned') }, ui.icon('pin')) : null);
-    row.setAttribute('aria-label', label);
+    row.setAttribute('aria-label', name);
     return h('li', { class: 'document-list-item' }, row);
   }
 
@@ -228,7 +235,7 @@
       total = Number(result?.total) || 0;
       feedback.hidden = Boolean(documents.length);
       if (!documents.length) {
-        feedback.textContent = t(options.query || options.kind || options.tag
+        feedback.textContent = t(options.query || options.tag
           ? 'No matching documents.'
           : options.archived ? 'No archived documents.' : 'No documents yet.');
       }
@@ -266,19 +273,20 @@
     return !isDirty() || window.ui.confirm('Discard unsaved changes?', 'Discard changes', true);
   }
 
-  async function openDocument(id) {
-    if (draft?.id === id) {
+  async function openDocument(id, reopen = false) {
+    if (id == null) return;
+    const request = ++openRequest;
+    if (!reopen && draft?.id === id && (workspace.dataset.screen === 'document' || isDirty())) {
       showDocument();
       return;
     }
-    if (!await canLeaveDraft()) return;
-    const request = ++openRequest;
+    if (!await canLeaveDraft() || request !== openRequest) return;
     const version = edited;
     try {
       const result = await call('get', { id });
       if (request !== openRequest || version !== edited) return;
       if (!result || result.id !== id) throw new Error('missing note');
-      useDocument(result);
+      useDocument(result, { mode: 'read' });
     } catch {
       if (request === openRequest) ui.toast('Could not open this document.');
     }
@@ -296,22 +304,15 @@
     }
   }
 
-  function starter(sourceKind) {
-    if (sourceKind === 'plan') return '## ' + t('Goal') + '\n\n## ' + t('Steps') + '\n\n- [ ] ';
-    if (sourceKind === 'checklist') return '- [ ] ' + t('First task') + '\n';
-    return '';
-  }
-
-  async function newDocument(sourceKind, initial = {}) {
-    if (!await canLeaveDraft()) return;
-    openRequest++;
+  async function newDocument(initial = {}) {
+    const request = ++openRequest;
+    if (!await canLeaveDraft() || request !== openRequest) return;
     useDocument({
       id: null,
-      kind: checkedKind(sourceKind),
       title: initial.title || '',
-      body: initial.body ?? starter(sourceKind),
+      body: initial.body ?? '',
       tags: [],
-    }, true);
+    }, { mode: 'edit', focus: true });
   }
 
   function changed() {
@@ -358,7 +359,6 @@
       if (!changedWhileSaving) {
         title.value = result.title;
         tags.value = result.tags.join(', ');
-        kind.value = result.kind;
         if (editor.value !== result.body) {
           const start = editor.selectionStart, end = editor.selectionEnd;
           editor.value = result.body;
@@ -434,10 +434,8 @@
         documentStatus();
         return;
       }
-      const screen = workspace.dataset.screen;
       const position = snapshot();
       useDocument(latest);
-      if (screen === 'library') showLibrary();
       editor.setSelectionRange(position.start, position.end);
     } catch {
       // The next update can retry. The local source remains usable.
@@ -614,11 +612,13 @@
       const options = {
         signal: controller.signal,
         theme: getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light',
-        checkTask: (line, checked) => {
-          if (draft === owner) taskChanged(text, line, checked);
-        },
         diagramError: t('Could not render this Mermaid diagram.'),
       };
+      if (!isReading()) {
+        options.checkTask = (line, checked) => {
+          if (draft === owner && !isReading()) taskChanged(text, line, checked);
+        };
+      }
       try {
         Promise.resolve(renderer.render(article, text, options)).catch(() => {
           if (!controller.signal.aborted) article.textContent = text;
@@ -699,7 +699,7 @@
       if (file.size > maxBody * 4) throw new Error('large file');
       const text = await file.text();
       if (text.length > maxBody || text.includes('\0')) throw new Error('invalid file');
-      await newDocument('document', { title: file.name.replace(/\.(md|markdown)$/i, '').slice(0, 160), body: text });
+      await newDocument({ title: file.name.replace(/\.(md|markdown)$/i, '').slice(0, 160), body: text });
     } catch {
       ui.toast('Could not import this Markdown file.');
     }
@@ -722,15 +722,16 @@
   async function launchAgent() {
     if (!window.NotesAgent) return;
     await window.NotesAgent.open({
-      kind: draft ? kind.value : 'document',
       onDraft: async document => {
         refreshList();
-        if (!document?.id || !await canLeaveDraft()) return;
-        openRequest++;
-        useDocument(document);
+        if (!document?.id) return;
+        const request = ++openRequest;
+        if (!await canLeaveDraft() || request !== openRequest) return;
+        useDocument(document, { mode: 'edit' });
       },
       onUpdated: document => {
-        if (document?.id && draft?.id === document.id && !isDirty() && !saveInFlight && !actionInFlight && !imageInFlight) {
+        if (document?.id && draft?.id === document.id && Number(document.rev) > Number(draft.rev) &&
+            !isDirty() && !saveInFlight && !actionInFlight && !imageInFlight) {
           useDocument(document);
         }
         refreshList();
@@ -744,10 +745,9 @@
     });
   }
 
-  byId('new-menu').querySelectorAll('[data-kind]').forEach(button => {
-    button.onclick = () => newDocument(button.dataset.kind);
+  document.querySelectorAll('[data-action="new"]').forEach(button => {
+    button.onclick = () => newDocument();
   });
-  byId('create-first').onclick = () => newDocument('document');
   byId('import').onclick = () => byId('markdown-file').click();
   byId('markdown-file').onchange = event => {
     importMarkdown(event.target.files[0]);
@@ -769,6 +769,11 @@
     uploadImages(files, snapshot());
   });
   byId('save').onclick = () => saveDocument();
+  byId('edit-document').onclick = () => {
+    setDocumentMode('edit');
+    documentPane.querySelector('button[data-view="edit"]').focus();
+  };
+  byId('read-document').onclick = () => openDocument(draft?.id, true);
   byId('save-copy').onclick = () => saveDocument(true);
   byId('reload').onclick = reloadCurrent;
   byId('archive').onclick = () => setDocumentFlag('archive', 'archived');
@@ -781,7 +786,7 @@
     button.onclick = () => launchAgent().catch(() => ui.toast('Could not open the agent.'));
   });
 
-  for (const field of [title, tags, kind]) field.addEventListener('input', changed);
+  for (const field of [title, tags]) field.addEventListener('input', changed);
   editor.addEventListener('beforeinput', event => {
     if (['historyUndo', 'historyRedo'].includes(event.inputType) && event.cancelable) {
       event.preventDefault();
@@ -825,7 +830,6 @@
   };
   byId('search').oninput = () => refreshList(180);
   byId('filter-tag').oninput = () => refreshList(180);
-  byId('filter-kind').onchange = () => refreshList();
   document.querySelectorAll('[data-collection]').forEach(button => {
     button.onclick = () => changeCollection(button.dataset.collection);
   });
@@ -834,6 +838,7 @@
   };
   byId('retry-list').onclick = () => refreshList();
   byId('back').onclick = async () => {
+    openRequest++;
     if (isMobile.matches && workspace.dataset.screen === 'document') showLibrary();
     else if (await canLeaveDraft()) axiko.back();
   };
@@ -843,7 +848,7 @@
     else closeMenus(event.target);
   });
   document.addEventListener('keydown', event => {
-    if (!draft || documentPane.hidden || !(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing) return;
+    if (!draft || documentPane.hidden || isReading() || !(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing) return;
     const key = event.key.toLowerCase();
     if (key === 's') {
       event.preventDefault();

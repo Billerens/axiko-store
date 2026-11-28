@@ -22,32 +22,24 @@
           <button class="collection-tab" type="button" data-collection="active" aria-pressed="true">Active</button>
           <button class="collection-tab" type="button" data-collection="archive" aria-pressed="false">Archive</button>
         </div>
-        <details class="menu new-menu" id="new-menu">
-          <summary class="btn primary small" data-icon="plus">New</summary>
-          <div class="menu-panel">
-            <button type="button" data-kind="document" data-icon="file">Document</button>
-            <button type="button" data-kind="note" data-icon="note">Note</button>
-            <button type="button" data-kind="plan" data-icon="calendar">Plan</button>
-            <button type="button" data-kind="checklist" data-icon="check">Checklist</button>
-            <button type="button" id="import" data-icon="download">Import Markdown</button>
-            <button type="button" data-action="agent" data-icon="bot">Write with an agent</button>
-          </div>
-        </details>
+        <div class="library-actions">
+          <button class="btn primary small" type="button" data-action="new" data-icon="plus">New document</button>
+          <details class="menu">
+            <summary class="icon-btn" data-icon="more" aria-label="Library actions" title="Library actions"></summary>
+            <div class="menu-panel">
+              <button type="button" id="import" data-icon="download">Import Markdown</button>
+              <button type="button" data-action="agent" data-icon="bot">Write with an agent</button>
+            </div>
+          </details>
+        </div>
       </div>
       <form class="filters" id="filters" role="search">
         <label class="search-field" data-icon="search">
           <input class="input" id="search" type="search" placeholder="Search documents" aria-label="Search documents" autocomplete="off">
         </label>
-        <div class="filter-row">
-          <select class="input" id="filter-kind" aria-label="Filter by type">
-            <option value="">All types</option>
-            <option value="document">Document</option>
-            <option value="note">Note</option>
-            <option value="plan">Plan</option>
-            <option value="checklist">Checklist</option>
-          </select>
+        <label class="tag-field" data-icon="tag">
           <input class="input" id="filter-tag" type="search" placeholder="Filter by tag" aria-label="Filter by tag" autocomplete="off">
-        </div>
+        </label>
       </form>
       <div class="library-scroll" id="library-scroll">
         <p class="library-count" id="library-count" role="status"></p>
@@ -64,33 +56,31 @@
         <h2 id="studio-empty-title">Choose a document</h2>
         <p id="studio-empty-text">Open a document from the library or create one to start writing.</p>
         <div class="empty-actions">
-          <button class="btn primary" type="button" id="create-first" data-icon="plus">New document</button>
+          <button class="btn primary" type="button" data-action="new" data-icon="plus">New document</button>
           <button class="btn" type="button" data-action="agent" data-icon="bot">Write with an agent</button>
         </div>
       </div>
 
-      <section class="document" id="document" data-view="split" hidden>
+      <section class="document" id="document" data-mode="read" data-view="preview" hidden>
         <div class="document-header">
           <div class="document-heading">
-            <label class="visually-hidden" for="title">Title</label>
-            <input class="document-title" id="title" placeholder="Untitled document" maxlength="160" autocomplete="off">
-            <div class="document-meta">
-              <select class="input" id="kind" aria-label="Document type">
-                <option value="document">Document</option>
-                <option value="note">Note</option>
-                <option value="plan">Plan</option>
-                <option value="checklist">Checklist</option>
-              </select>
+            <h2 class="document-title reading-only" id="reading-title"></h2>
+            <p class="reading-tags reading-only" id="reading-tags" hidden></p>
+            <label class="visually-hidden editing-only" for="title">Title</label>
+            <input class="document-title editing-only" id="title" placeholder="Untitled document" maxlength="160" autocomplete="off">
+            <div class="document-meta editing-only">
               <label class="tag-field" data-icon="tag">
                 <input class="input" id="tags" type="text" placeholder="Tags, separated by commas" aria-label="Tags, separated by commas" maxlength="320" autocomplete="off">
               </label>
             </div>
           </div>
           <div class="document-actions">
-            <button class="btn primary" type="button" id="save" data-icon="check" title="Save (Ctrl+S)">Save</button>
+            <button class="btn primary editing-only" type="button" id="save" data-icon="check" title="Save (Ctrl+S)">Save</button>
             <details class="menu actions-menu" id="actions-menu">
               <summary class="icon-btn" data-icon="more" aria-label="Document actions" title="Document actions"></summary>
               <div class="menu-panel">
+                <button class="reading-only" type="button" id="edit-document" data-icon="edit">Edit</button>
+                <button class="editing-only" type="button" id="read-document" data-icon="eye" hidden>Read document</button>
                 <button type="button" id="pin" data-icon="pin"><span id="pin-label">Pin</span></button>
                 <button type="button" id="archive" data-icon="folder"><span id="archive-label">Move to archive</span></button>
                 <button type="button" id="copy" data-icon="copy">Copy Markdown</button>
@@ -101,15 +91,15 @@
           </div>
         </div>
 
-        <div class="status-row">
+        <div class="status-row editing-only">
           <span class="document-status" id="document-status" role="status"></span>
           <div class="view-tabs" role="group" aria-label="Editor view">
-            <button type="button" data-view="edit" aria-pressed="false">Write</button>
-            <button type="button" data-view="split" aria-pressed="true">Split</button>
+            <button type="button" data-view="edit" aria-pressed="true">Write</button>
+            <button type="button" data-view="split" aria-pressed="false">Split</button>
             <button type="button" data-view="preview" aria-pressed="false">Preview</button>
           </div>
         </div>
-        <div class="conflict" id="conflict" role="alert" hidden>
+        <div class="conflict editing-only" id="conflict" role="alert" hidden>
           <p>This document changed in another session. Save a copy to keep your draft.</p>
           <div class="conflict-actions">
             <button class="btn small" type="button" id="save-copy">Save as copy</button>
@@ -168,7 +158,7 @@
             <textarea id="body" class="markdown-input" placeholder="Write in Markdown…" aria-label="Markdown source" maxlength="262144" spellcheck="false"></textarea>
           </section>
           <section class="preview" aria-label="Preview">
-            <div class="pane-title">Preview</div>
+            <div class="pane-title editing-only">Preview</div>
             <div class="preview-scroll">
               <p class="preview-empty" id="preview-empty">Your formatted document will appear here.</p>
               <article id="markdown" class="markdown-preview" data-raw hidden></article>

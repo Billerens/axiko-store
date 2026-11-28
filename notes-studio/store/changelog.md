@@ -1,5 +1,11 @@
 # Notes release notes
 
+## 1.0.1 — 2026-11-28
+
+- Saved documents open in a reading view. Choose **Edit** from the document menu to make changes.
+- New documents open directly in the editor, with more space between the save controls and the editing area.
+- Notes, plans and checklists share one library and one document format.
+
 ## 1.0.0 — 2026-11-28
 
 - Create and organize Markdown documents, notes, plans, and checklists.
