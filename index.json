@@ -1,11 +1,11 @@
 {
-  "packageCount": 44,
+  "packageCount": 45,
   "pages": [
     {
-      "count": 44,
+      "count": 45,
       "path": "catalog/p-0.json",
-      "sha256": "3f553de591af8f483a6fd97972ef3f7f3343ac94c2688146ee4ba35f46c487e1",
-      "size": 76663
+      "sha256": "906bd59f33502272996b2ff5e0e4d7d551b3c0c13ce90669d76b534a987aebb3",
+      "size": 78544
     }
   ],
   "repository": {

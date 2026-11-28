@@ -1,0 +1,21 @@
+{
+  "changes": [
+    {
+      "date": "2026-11-28",
+      "notes": "- Create and organize Markdown documents, notes, plans, and checklists.\n- Preview formatted text, local images and Mermaid diagrams.\n- Ask an Axiko agent to prepare a draft in a linked conversation.",
+      "version": "1.0.0"
+    }
+  ],
+  "description": "# Notes\n\nWrite documents, quick notes, plans and checklists in one workspace. Use the Markdown editor or\nits live preview. Format text, add links and tables, insert local images and draw Mermaid diagrams.\n\nStart a draft with a selected Axiko agent from the document workspace. The agent can research the\ntopic with its available tools, ask you questions in the linked chat and fill the draft with\neditable Markdown. Use tags, pinning and archive to organize documents.",
+  "id": "notes-studio",
+  "locales": {
+    "ru": {
+      "changes": {
+        "1.0.0": "- Создание и организация Markdown-документов, заметок, планов и списков.\n- Просмотр форматированного текста, локальных изображений и диаграмм Mermaid.\n- Подготовка черновика с агентом Axiko в связанном разговоре."
+      },
+      "description": "# Заметки и документы\n\nПишите документы, быстрые заметки, планы и списки в одном месте. Редактируйте Markdown\nи просматривайте готовый документ рядом. Форматируйте текст, вставляйте ссылки, таблицы,\nлокальные изображения и диаграммы Mermaid.\n\nЗапускайте подготовку черновика с выбранным агентом Axiko прямо из модуля. Агент может изучить\nтему доступными ему инструментами, уточнить задачу в связанном чате и записать результат\nв редактируемый документ. Для организации используйте метки, закрепление и архив."
+    }
+  },
+  "schemaVersion": 1,
+  "version": "1.0.0"
+}

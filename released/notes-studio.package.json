@@ -1,0 +1,686 @@
+{
+  "capabilities": [
+    "storage.own",
+    "legacy.full-trust"
+  ],
+  "dependencies": [],
+  "entry": "code/ui/index.html",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "README.md",
+      "sha256": "f3cc3ed6fd5df506e6e41624a9879fa6c0796a2bfa75e339dd79e1629c2f1825",
+      "size": 2114
+    },
+    {
+      "path": "code/README.ru.md",
+      "sha256": "0c19122053c11ae62dbadbb55bf77fe1b8a389809ae336accffc6ab1e3c507d7",
+      "size": 3035
+    },
+    {
+      "path": "code/checks.js",
+      "sha256": "f8dd7721ee70d684a99f2ea44d10b82a2a636e673efd265ba2b42575cf42a0f4",
+      "size": 643
+    },
+    {
+      "path": "code/i18n-ru.json",
+      "sha256": "211689d7431d8d1c1dd829cdd53de1e9ef92db956fd0349e0e9ff2d848cf7deb",
+      "size": 8201
+    },
+    {
+      "path": "code/icon.svg",
+      "sha256": "dccb4175caec08b5d0ee6d5fd0ac3616fbc4f337514351f5a4c6a0285abf4379",
+      "size": 304
+    },
+    {
+      "path": "code/images.js",
+      "sha256": "a179f44231481c5c4fe00ab4e83e92eba87f3aade3a5806ed5244bd03958fed4",
+      "size": 3700
+    },
+    {
+      "path": "code/main.js",
+      "sha256": "03ba16ae9ed6cd298e0ab55ebadfcfe12b3d0efa550456aa7eecfdf11a0df97e",
+      "size": 8034
+    },
+    {
+      "path": "code/module.json",
+      "sha256": "01ff795d8cee015379a1987f12cf9b92adc73638388ea3803a5bc95003052a4d",
+      "size": 147
+    },
+    {
+      "path": "code/ui/agent.css",
+      "sha256": "f4e7d34242f92cbd9f3ac7414d3698bd525b845cafb588f95c0ba004e451ced3",
+      "size": 794
+    },
+    {
+      "path": "code/ui/agent.js",
+      "sha256": "721fa661682a1b99f8c9810feea0815567d0c75c7a59bff3a153da0597bb0e2c",
+      "size": 6393
+    },
+    {
+      "path": "code/ui/index.html",
+      "sha256": "fd9d4520932997cdb6f9da060a3a2b27d3d963e55b7f18685b5cb1696da0fade",
+      "size": 11627
+    },
+    {
+      "path": "code/ui/notes.js",
+      "sha256": "3c3178871e36ed805aae2be64328bc34beae3d44bdd20ad6aca9fcb1e1f96a3f",
+      "size": 31320
+    },
+    {
+      "path": "code/ui/render.js",
+      "sha256": "5178e627def70a272eed3bce481a2faac1b6de1ad2bed69fcdfc6d0d38169d42",
+      "size": 9895
+    },
+    {
+      "path": "code/ui/style.css",
+      "sha256": "15c8414c6d93da3f9d98f1e06deafc3a101e77cd02d71fd73d547866382d8679",
+      "size": 13908
+    },
+    {
+      "path": "code/ui/vendor/Mermaid-NOTICES.txt",
+      "sha256": "f02144da250c3edd48ec98363e65b5504d9d3470f6d18e830b20800b33f9b6d6",
+      "size": 2139
+    },
+    {
+      "path": "code/ui/vendor/README.md",
+      "sha256": "42d4bde349942e4fb3805c424658c07de134700195bb4be772b068df758ff7a1",
+      "size": 829
+    },
+    {
+      "path": "code/ui/vendor/THIRD-PARTY-LICENSES.txt",
+      "sha256": "5a7287b6f88516368602d5fb537d789b543239328cc87c9c8f2d33af16f3d1b0",
+      "size": 140087
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/abnfDiagram-PZQLLKVF.mjs",
+      "sha256": "4a7b7b9d80e7f427a2804f3a1824faa3fdcf8e7ff88a4c0a2cf07f35e5575aa2",
+      "size": 4058
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/architecture-LC7QOZUM-TNXEJX5V.mjs",
+      "sha256": "40272f499ae79245546cd123969e65e9216c16d8ad9d5b203cfb12cd77e3a2a6",
+      "size": 216
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/architectureDiagram-6D6VYOEP.mjs",
+      "sha256": "b3e9668afb6a6d51f976648e23433cdcfae929e9284461d8aeb780e23ede0611",
+      "size": 433798
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/blockDiagram-UWRSKC2A.mjs",
+      "sha256": "651301a1e413d00a2137286a50e6a0830362a68de4b537fccc37b87044bac623",
+      "size": 76117
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/bpmnIcons-BMM5BRJG.mjs",
+      "sha256": "1b64dd63fbc6cb5151d1a656be1f46cf2f0add18a44f016dfe7d6e58e266779a",
+      "size": 5888
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/c4Diagram-YTKTZCCX.mjs",
+      "sha256": "bb1fb10c2a8c8131d62f52ec207fb20f2cc03848474031f05dabf7e1dbd8d505",
+      "size": 114177
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-236L5HCG.mjs",
+      "sha256": "b819885e15067a55ce9eee08cb3d2164a791e96d35c4b4d40fcb2da2ef1fde00",
+      "size": 99788
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-2FCTELGL.mjs",
+      "sha256": "3d745eeb9948406d43627ab4adb03c233d3484d23faa6724f213aa33db927139",
+      "size": 1384
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-2RP5QIEU.mjs",
+      "sha256": "0472ebcf2d0e2fad3d55ba859c62b14756b827f3576064c257efee17ad1682c1",
+      "size": 233021
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-2WV7RJYK.mjs",
+      "sha256": "e0433bf8680005900ff2f32a6b25e9ea3936fec38e216646829a3667b523abfa",
+      "size": 2934
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-42YUCIBL.mjs",
+      "sha256": "c44966cb88fcd896e49265100b038e1a2e13a5546277415376c8529ddfd205e5",
+      "size": 2028
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-46A7OBX7.mjs",
+      "sha256": "e5a6600a9da84b5519e10965c2ede509551800b447b8e1088f046368f5527155",
+      "size": 44271
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-4QNPMWDU.mjs",
+      "sha256": "9043d21ef12e86476364d1aec3867c9317edf2e7de14340216cb4f35299907da",
+      "size": 2265
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-57UP3UTE.mjs",
+      "sha256": "1bc8b9fb6b7c3f7594fa5e823b9faeb4cabbd44426f9c75e72fb0d8f19e8699a",
+      "size": 269236
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-5H5NAWTY.mjs",
+      "sha256": "912180bce9c58d21bb7714f0b773c1ea81a5b6406192897a58d469cd5a6ebab0",
+      "size": 4058
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-5KIEVVVU.mjs",
+      "sha256": "f35febbd5c4b8782104c49a4b5a591ae2151c3fc78af63cb0862a8583217d106",
+      "size": 111209
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-5UF2PZMI.mjs",
+      "sha256": "2a0bd1fa6863309964fec2845b5538b32f5167b67159be466541ec2641763fa5",
+      "size": 13328
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-66T3MJCF.mjs",
+      "sha256": "7fb25759226aa5ead1a95e9f7d5cc5a83ba24c85c841fa2cc68c428ac1364bdb",
+      "size": 1045
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-6WQHHANH.mjs",
+      "sha256": "db8734b22e73b8e750b749b188c31eb36b6e07e6ab520170a024a0a591ff9aca",
+      "size": 4039
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-7CML27B5.mjs",
+      "sha256": "83377464bf30098956e8fc24466b230bfa94a74836bf8763174c5d05f096c8cf",
+      "size": 14949
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-7WTMCWOC.mjs",
+      "sha256": "0b2e25d9b730a8591e2635d2c4ccab7efefe7088116ea92d122c7e2d1cb01cb5",
+      "size": 2794
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-BW5T7TNM.mjs",
+      "sha256": "89f6529a7b4e6bc52085b348535e83187de2fb596b7814dcb277b0c18ffb5fbd",
+      "size": 29999
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-BZ4PQW6L.mjs",
+      "sha256": "f6cf3654814a588c78a57d422924583413e8418e9e28d98c6717af644e4528f6",
+      "size": 2335
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-CCCEAJ67.mjs",
+      "sha256": "c899e1aed1edbbb9e900fd5de4a19c91e749442f29329c16bdc0f9626cc030f2",
+      "size": 3982
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-D647UUFR.mjs",
+      "sha256": "b8b257db193889a71c950455ae20a474e7d257aecf8f3e4a59b7a82c2f7ec206",
+      "size": 398
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-DNOZYBWV.mjs",
+      "sha256": "2336da922456987e328401ca8afce32f83e95678cf16601716361bc02cdb13f8",
+      "size": 43368
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-DX7VINTE.mjs",
+      "sha256": "d61e1294c6cf97a1dc67349cc740769da861a8726497fec15b2e4b9fcba78ce6",
+      "size": 1019295
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-E5HCKRCG.mjs",
+      "sha256": "72dd1baf6be2b436d0ce9374762b551a9cf35335db64e289340b41a13a762884",
+      "size": 1668
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-EGU2BUMN.mjs",
+      "sha256": "2e6256f57aa2e0406a110fb35b9425f162f7e8c92fca225baed69405009b9d36",
+      "size": 1228011
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-FT2GS4ES.mjs",
+      "sha256": "836905fe1956e64946c849ec6b8567ae1b2928baa09aa178588c36656a5f3c16",
+      "size": 1346
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-FWNJ5EAJ.mjs",
+      "sha256": "7b908d927c25aae30bbd982d526b08f5123ec0768bfdcf1fe5994688a2a39710",
+      "size": 400
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-FWUIELN6.mjs",
+      "sha256": "cb8b01a6105bf4f8624bf7e3d98d42be28509d881615a5be66e6922d260e26d8",
+      "size": 1334
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-IGSNJQD5.mjs",
+      "sha256": "1ad77fe3b05cd67ae91b8961284765091b8d30239ceb5562caeb1385f6def8f9",
+      "size": 1398
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-IOJ6N4AL.mjs",
+      "sha256": "f1d7593ec396fcd350aa1c3dd47181f0cac45a3f05cc43afdf65434e69cdc4cd",
+      "size": 1176
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-KGKNUCX5.mjs",
+      "sha256": "366dbf690c2df1d538837478a8a5e9d6b26d43f665660384e31c51f5c5fd36a6",
+      "size": 31080
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-KUV5H3GH.mjs",
+      "sha256": "0e0ad1923d4db9b5751ee3025937b0d8589212962e53b34b7c3d6dd613de5e6e",
+      "size": 1310
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-L2MXK2W4.mjs",
+      "sha256": "599fb9588a56d51ec08b399f1c92d7d8ceb6befb599d00c38aecb391779bd3bd",
+      "size": 383741
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-LNOVVBXJ.mjs",
+      "sha256": "12ed465095da5304c9c8f2f2983d1a5f7886c090095d2110086a292923db83d0",
+      "size": 117296
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-MRO5LL5J.mjs",
+      "sha256": "b4028eb611272222dec65ee5ec5768a1ee372f7240050e4ba547a19397871619",
+      "size": 656
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-N6MTY76Y.mjs",
+      "sha256": "f862e3948c36ebeae77d7b5594bfe7009f679383aa5ecb74fe001dc6f7723577",
+      "size": 2301
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-NZQPWTTU.mjs",
+      "sha256": "b0e173a8371a4fce9474212f8034c073e1cbdef3acfefef5028c3d51e7c87f9d",
+      "size": 23146
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-PWRPXRNR.mjs",
+      "sha256": "c86d5870f0e9b2165cde8111ec8db6955008606c6af69b40c139dbb2ced53632",
+      "size": 136559
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-PWRRUD3N.mjs",
+      "sha256": "23a62bd40b0c02a4412c9c0b0bbba1e6d03e4650956031ec913047ebb19f9bee",
+      "size": 3967
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-QOVFPSGT.mjs",
+      "sha256": "e6bb0ec46cfb824eea96040c5d59e5781977cce542f17bdcf0e73e6f36c3afd8",
+      "size": 6016
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-RXMY7EUA.mjs",
+      "sha256": "90ef3d6ca34e35620c7ffd656bd0bdb06a4fb9f2f0a42b7319674414aa66084d",
+      "size": 3053
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-SABO3QHY.mjs",
+      "sha256": "b4c3327c1b0ce9b832355c7fcdee162fc5843a60cbd89560544019fa0cd8e2a1",
+      "size": 453
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-SRUNA2I5.mjs",
+      "sha256": "22e027c1dc2e377d8f07f21ea031636bf1b6202ecd24dba004b674bc095c1e23",
+      "size": 1428
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-TB6STKVJ.mjs",
+      "sha256": "8c02ca8d811de6d89212d5528e2afae65284375af568105ee0aa831f926ae975",
+      "size": 2863
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-TZ7DUYEA.mjs",
+      "sha256": "e7e913414b1835225101b944a28a266fb69037fb97d11f147d78ac21ebe8dbcc",
+      "size": 1360
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-UIPQR6YN.mjs",
+      "sha256": "80eae88bdcfbe8eff81070608b15543fde126e36517c8ccfda4b3b621462e04f",
+      "size": 3956
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-VSULCTJ3.mjs",
+      "sha256": "6b7d48d4d8ce7124d1d1d8ced53d2c3e2d7accd6be86e064f503cfd531c4b373",
+      "size": 4330
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-VZ55BDUP.mjs",
+      "sha256": "de51d146a960f57a31d44deea3c4a74739d3a0c7dda1a3e9e8740ff387d5d1ca",
+      "size": 586
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-WJPS3GCF.mjs",
+      "sha256": "0ff9e14f876ed7176fd06db6110850b1cf9da7da068a1570c5f2b207bf41bdfd",
+      "size": 81777
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/chunk-YMNL5UXF.mjs",
+      "sha256": "b6e27f08d27e484c31684126870cf4dab309862c499cbe9dce68be0d4523a411",
+      "size": 1607
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/classDiagram-v2-CTNUXHZG.mjs",
+      "sha256": "fcf6fd4e8f19f1301db3b55a967e5d5cd945691dc404b62263a539e3ad3c246e",
+      "size": 88247
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/cose-bilkent-B4NFDV4E.mjs",
+      "sha256": "13f311bdc093e3690aeef0f9f4febbc2e99a22c4263c8754e055b8c199afa4ef",
+      "size": 220916
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/cynefin-SQZ4V6AE-JRBRXATP.mjs",
+      "sha256": "55fcebc90c3fd325939d18c135af9c47384dd392a79785452a49404dd1a9ee86",
+      "size": 196
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/cynefinDiagram-XRVDKXJI.mjs",
+      "sha256": "9ead89d492ca19aa588ce57f9e81fb595fdabe8a58955fd6019b7aee2ecdf00f",
+      "size": 19180
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/dagre-7STDYROV.mjs",
+      "sha256": "8ba9d1313ff422be68e0ad20e94f4933f842d7590cf6f23ede2b89faa3143b69",
+      "size": 88302
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/diagram-6I7VVM5E.mjs",
+      "sha256": "3ac0de9fbeab8d5b494c96ae51926aeb02a41f083dbee71229a89099f4e7fd92",
+      "size": 23113
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/diagram-BTXR5Z56.mjs",
+      "sha256": "694b545490559afa978898947899e858f5cc756c9a834c32df263934bfa334e4",
+      "size": 158250
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/diagram-FFU6QK3S.mjs",
+      "sha256": "dfa5bac2c8ce6856c8e47194fcdcf4670e62c21ce9b33bea6f5c129b736a9c69",
+      "size": 8395
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/diagram-GACUKJSV.mjs",
+      "sha256": "73374f6e636b520b529aecc8b5fd9f598205291ed3000f3126ae1497046bf2cb",
+      "size": 23358
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/diagram-GQZCIX4R.mjs",
+      "sha256": "7ecf6f5550806bf7ccb77a99cc3597332b194ead7b9765d58ce2859390324389",
+      "size": 16897
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/diagram-OHQNCEYY.mjs",
+      "sha256": "8b2ff4c631840159ce2dfdab54dabf4819f9e16231deefe0fa19db646a761b15",
+      "size": 12159
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/ebnfDiagram-45MZ5WTO.mjs",
+      "sha256": "36a39d82011c27905a898de5c86c99b5d6fbbb1424ebdeb03af09990f331dd5f",
+      "size": 4465
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/erDiagram-RPOXUDUK.mjs",
+      "sha256": "9dff38a3e8eff1a46acebe228dd3acaea920e1fc9ea9a4343276de67f2851c43",
+      "size": 58666
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/eventmodeling-QR7CT3BE-XZ27I2MB.mjs",
+      "sha256": "86b85470e369879899119d2f236c2c78c07a2e06836d086676647ea82cf5c2fb",
+      "size": 220
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/flowDiagram-KKNHTYSI.mjs",
+      "sha256": "13389fde4b224e0c379d8a3b001e668c66074de6326dd127281f0b7b481c208b",
+      "size": 796
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/ganttDiagram-WVPVONV4.mjs",
+      "sha256": "1ddf384e8ba361d31833e5cbb45d4d6f8b700f57c6f9ebdcff1ee86a9856584f",
+      "size": 79016
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/gitGraph-S4SDYQ5E-FQZAANP3.mjs",
+      "sha256": "5fb4c4accba09a75d1093ed1865ab6724b1db19f3f172f8eca78e4ac4646714e",
+      "size": 200
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/gitGraphDiagram-63AI3GUY.mjs",
+      "sha256": "e896cc92f2a7a6935c3cdc992130bff21514ff5a084c70bdaa95206892636638",
+      "size": 73242
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/grid-S74E6LER.mjs",
+      "sha256": "5a426c9834fdc19dc04a60ef40a30942368c34b0c638ddc41cb19f573f09a4d6",
+      "size": 312893
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/info-5BNCTR6C-7QCBR4J4.mjs",
+      "sha256": "688a6d8d2f2d038554ce98565ceff5ea3891c32c526b61342bd0b59663505a67",
+      "size": 184
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/infoDiagram-JZJLBZNB.mjs",
+      "sha256": "b25e5809e6b2f3bd234b923048e50197da110c8183b0b38414961bacc1e9bb1b",
+      "size": 1704
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/ishikawaDiagram-BU2FJ4DQ.mjs",
+      "sha256": "dcb564b7de0f48462a641a2b814d5f28027c6115384d20a739f2db18e0b9f01d",
+      "size": 35883
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/journeyDiagram-S77QS4M5.mjs",
+      "sha256": "993362c6c1767b7236a70a233799a2f0ef17694835f28e6a5b2fade1685fdbe1",
+      "size": 46133
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/kanban-definition-C5BQGIMP.mjs",
+      "sha256": "2211eed21a3185312b507428968179c5f552fde48dc91bb8351d95f4eb339273",
+      "size": 39699
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/katex-FPMQW4R3.mjs",
+      "sha256": "ead583cba2b3c9f00ee6916e753db8e351db66a03fb99eb3eba01d030f2bfb82",
+      "size": 503038
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/mindmap-definition-35SRJ6W4.mjs",
+      "sha256": "c784f5ead5b719a9c4b64d1bc0eef47afca675223df23fe31f11b05b090b0264",
+      "size": 44424
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/packet-FDJJNMMN-54A5SFJN.mjs",
+      "sha256": "52069a985b72ba445af0333eb0bae8128f850595171fffdcbafcc774b29fc8e8",
+      "size": 192
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/pegDiagram-NDLP4NUS.mjs",
+      "sha256": "81cab385b824e72a5470c223f45368463018d7877bcd34cd7eee8726947052aa",
+      "size": 4293
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/pie-BMGGJ4DP-A7RGNFP6.mjs",
+      "sha256": "27d3652a19784a626c8f02f683ffeb78504e4e6a8e9ca8550ccca0d0a5ce682e",
+      "size": 180
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/pieDiagram-SAWHNSFV.mjs",
+      "sha256": "33500c306ea2ec34f0346b271d1c2249b27cf4287c0b22805fc4fff799223bfb",
+      "size": 11149
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/quadrantDiagram-QSEVU6WK.mjs",
+      "sha256": "681b14db13201380df98b8d95b651b57fd03b5d38f73cc73107d4434c3152ed5",
+      "size": 62901
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/radar-4MYH26CV-IW4QM5CU.mjs",
+      "sha256": "4afe50d6b6793ac70598a8bcac84edeb528c6f96414fd57f2eaf59def56c3021",
+      "size": 188
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/railroad-UC74YYTJ-DLPIJMWF.mjs",
+      "sha256": "7eb9560d7e117d28e002d7df2f0814168f1f42371cb1f2e4589c401628d7ebc7",
+      "size": 200
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/railroad-abnf-63ZTAFXO-SISHGAXA.mjs",
+      "sha256": "81060e1c537cc87c72ab7cd57b8cdc519871d8bdf4d630be1b78af04f8fe0549",
+      "size": 216
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/railroad-ebnf-WVTJNEEQ-WATDX3CZ.mjs",
+      "sha256": "5e08101f651077fc041f7911fcaa1322460dd9796e77c7f69ce19a6d962034ec",
+      "size": 216
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/railroad-peg-W4VBZIEU-BX62DKHI.mjs",
+      "sha256": "04091f1a35c121a8c732fe51300b3aba397b250f27fef29889b26363dd93e52f",
+      "size": 212
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/railroadDiagram-HCQHG72H.mjs",
+      "sha256": "b1b5335e90f1b3c7a8bc03329ff817a5995bd9b30e0c0dd6b596d155a52a39aa",
+      "size": 3516
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/render-ELDNS24Q.mjs",
+      "sha256": "b96480dde3049eaa4aaaf4c3b223056d036355d560eaee7789556388bf5ad0f4",
+      "size": 130567
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/requirementDiagram-JZWYJYV2.mjs",
+      "sha256": "99f45bce5b1c20dd1977a3d64bba9799614ebac85e4054a7756657c30ee36584",
+      "size": 54803
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/sankeyDiagram-RQG3FTZ3.mjs",
+      "sha256": "390de7c25e83e3fd62818fb4bf51fe7621160ce3b53a7f8b20437cbcb60cdb6b",
+      "size": 49887
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/sequenceDiagram-QGIOQJWG.mjs",
+      "sha256": "99f2d610191d164c50d2e181fc897ebf15fd3542a2ef3e19daba5653b4bafb76",
+      "size": 210212
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/sizeCapture-YZZPFNLD.mjs",
+      "sha256": "f7181355fae31234971f5fc0a34fcfc026228669f18433db992db69ef7274966",
+      "size": 2777
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/stateDiagram-v2-MU23I64S.mjs",
+      "sha256": "85cc5364c805d07f1376dacfc5c1b53476d6b6fa83d0c2623aab9fedc0fb2da1",
+      "size": 81378
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/swimlanes-JA5TR7OG.mjs",
+      "sha256": "e24b3b7b02e1e196314d8679ddfe91656d47de08dee438e2e77ca0f5a3557280",
+      "size": 331361
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/swimlanesDiagram-GOPZZSMA.mjs",
+      "sha256": "c6bccfe180d9aaa967431f851bf1fe0e8575c2531dc75ad20227f2a0de2c6301",
+      "size": 1234
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/timeline-definition-3XIMNJV2.mjs",
+      "sha256": "80ffe25916845123337a02eb6eb9d9a87f980e569f6580d2e0f86783d44128ae",
+      "size": 61789
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/treeView-OWB7PY5U-C2AXSKLA.mjs",
+      "sha256": "8fa0718fe4f86ef64f52f0e239ad294c2c67bf0ceb4aa80fefef5766221f74b9",
+      "size": 200
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/treemap-B4MHVWJL-JEPGK2Q7.mjs",
+      "sha256": "55dd0143d434e32150c21d0f45ca450c725793dd6b5823f1a2973c7ccb2e5b78",
+      "size": 196
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/usecaseDiagram-VX33L3HE.mjs",
+      "sha256": "c019f9e1dcc0f7482067f8a0f4d8adfbf06789af056d91179199ae8a87411a8d",
+      "size": 392436
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/vennDiagram-KWNK5WEC.mjs",
+      "sha256": "c3eaeea07dcfd8be787aa18615e26e9b31bb8010035c250aaff19700c05d8e2a",
+      "size": 92515
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/wardley-ZOP5H4X3-IGLOND33.mjs",
+      "sha256": "af71465d6f1e8e3f771a496ac80e5c3b65a29024c5f363b92c82f3eca3da64ea",
+      "size": 196
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/wardleyDiagram-MH7Y3TFR.mjs",
+      "sha256": "5aa8d5242d2c009a756a89306419f7df952a3e1c4c9cab649b5369a8179eec57",
+      "size": 45332
+    },
+    {
+      "path": "code/ui/vendor/chunks/mermaid.esm/xychartDiagram-6PH57Q5P.mjs",
+      "sha256": "bd5ff09e3199da67d91ede1b79e97503d0d77a1410e35903112cf7980e9021f7",
+      "size": 83801
+    },
+    {
+      "path": "code/ui/vendor/dayjs.mjs",
+      "sha256": "f39425f54a5c04df52854d0c57ee18b3d27984f6642df6eaf2f47842a5bec3ac",
+      "size": 36709
+    },
+    {
+      "path": "code/ui/vendor/dependencies.json",
+      "sha256": "d9aa5eb9078418cc95d47d388181620eba533851220f23102fdfb443228a5892",
+      "size": 2012
+    },
+    {
+      "path": "code/ui/vendor/markdown-it.mjs",
+      "sha256": "6cd95facd406a3e7bc8b475979e8e374e464abba722dad3ad16cb743dfd650f3",
+      "size": 198887
+    },
+    {
+      "path": "code/ui/vendor/mermaid.esm.mjs",
+      "sha256": "eeae42a359a284e3df50ef375583390185dc305963596fcb6a55a5a124370d0e",
+      "size": 67471
+    }
+  ],
+  "id": "notes-studio",
+  "kind": "module",
+  "license": "Apache-2.0",
+  "networkDomains": [
+    "chevrotain.io",
+    "en.wikibooks.org",
+    "en.wikipedia.org",
+    "example.com",
+    "gist.github.com",
+    "github.com",
+    "jquery.org",
+    "langium.org",
+    "lodash.com",
+    "mathiasbynens.be",
+    "openjsf.org",
+    "opensource.org",
+    "planetcalc.com",
+    "tex.stackexchange.com",
+    "tldrlegal.com",
+    "underscorejs.org",
+    "www.w3.org",
+    "www.yaml.org"
+  ],
+  "optionalDependencies": [],
+  "publisher": "billerens",
+  "runtime": {
+    "axikoApi": 1
+  },
+  "schemaVersion": 1,
+  "sourceFormat": "readable",
+  "version": "1.0.0"
+}

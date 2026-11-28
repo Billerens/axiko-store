@@ -1254,6 +1254,54 @@
     },
     {
       "archive": {
+        "fileCount": 130,
+        "sha256": "87cb9e427323cfe8a84fe1f238ebd84f01b85c5922028935acbbcf9edc9246bc",
+        "size": 1743955,
+        "unpackedSize": 8648540,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.0/notes-studio-1.0.0.zip"
+      },
+      "compatibility": {
+        "minAxikoApi": 1
+      },
+      "details": {
+        "path": "catalog/details/notes-studio.json",
+        "sha256": "ae386d1ec7bc09cff3b47ff33eb9310d7a07c44f2aef0c3419beed71a881bb59",
+        "size": 2274
+      },
+      "icon": {
+        "path": "notes-studio/icon.svg",
+        "sha256": "dccb4175caec08b5d0ee6d5fd0ac3616fbc4f337514351f5a4c6a0285abf4379",
+        "size": 304,
+        "type": "image/svg+xml"
+      },
+      "id": "notes-studio",
+      "kind": "module",
+      "license": "Apache-2.0",
+      "locales": {
+        "ru": {
+          "summary": "Пишите Markdown-документы с изображениями и диаграммами Mermaid. Поручайте агенту составлять заметки, планы и списки, а затем редактируйте результат.",
+          "tags": [
+            "продуктивность",
+            "markdown",
+            "заметки"
+          ],
+          "title": "Заметки и документы"
+        }
+      },
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.0/notes-studio-1.0.0.package.json",
+      "publisher": "billerens",
+      "summary": "Write Markdown documents with images and Mermaid diagrams. Draft notes, plans, or checklists with your Axiko agent and edit the result.",
+      "tags": [
+        "productivity",
+        "markdown",
+        "notes"
+      ],
+      "title": "Notes",
+      "updated": "2026-11-28",
+      "version": "1.0.0"
+    },
+    {
+      "archive": {
         "fileCount": 24,
         "sha256": "fa5d4eb328b28ecbbd9b4f05be09f684aabd77ffd59cbb9b27049e345a2f5a0b",
         "size": 93968,
