@@ -16,7 +16,9 @@ https://github.com/Billerens/axiko-store
 
 ### Deepcore — «Лоскутный мир»
 
-Полная игра с русской и английской локализациями доступна для Axiko 0.3.12 и новее. Добавьте отдельный источник через **Магазин → Источники → Добавить**, затем установите «Лоскутный мир» из каталога. [Источник Deepcore](https://raw.githubusercontent.com/Billerens/axiko-store/main/deepcore-catalog/index.json) · [Релиз и список изменений](https://github.com/Billerens/axiko-store/releases/tag/deepcore-v0.1.3)
+Deepcore is included in the main Axiko Store catalog. Refresh the store and select **Patchwork World**. The full game includes English and Russian and requires Axiko 0.3.12 or later. [Release notes](https://github.com/Billerens/axiko-store/releases/tag/deepcore-v0.1.3)
+
+Deepcore входит в основной каталог Axiko Store. Обновите магазин и выберите **«Лоскутный мир»**. Полная игра доступна на русском и английском для Axiko 0.3.12 и новее. [Релиз и список изменений](https://github.com/Billerens/axiko-store/releases/tag/deepcore-v0.1.3)
 
 До применения доступны список изменяемых файлов, конфликты с локальными доработками и проверка агентом. Данные и сохранения не входят в пакет; конфликтующую локальную правку можно сохранить либо согласовать вручную. Предыдущая установленная версия доступна для отката. Отключение или удаление источника не удаляет установленные модули.
 

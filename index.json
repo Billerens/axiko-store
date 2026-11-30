@@ -1,11 +1,17 @@
 {
-  "packageCount": 45,
+  "packageCount": 46,
   "pages": [
     {
       "count": 45,
       "path": "catalog/p-0.json",
       "sha256": "d702a05e9357cf9bfcb82b9693d54d561e35df0adad05d1c0913ff5311e89473",
       "size": 78505
+    },
+    {
+      "count": 1,
+      "path": "catalog/deepcore.json",
+      "sha256": "4853b55258f2d39a82abc2e054f046ec3ef8ddb3f16f5a5ec943dc0fbda679f9",
+      "size": 1299
     }
   ],
   "repository": {
