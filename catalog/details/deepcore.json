@@ -1,0 +1,65 @@
+{
+  "changes": [
+    {
+      "date": "2026-11-30",
+      "notes": "- The full game and its artwork are included in one offline package.\n- English and Russian cover the interface, item names, descriptions, and stories.\n- Existing Deepcore saves are compatible.",
+      "version": "0.1.3"
+    }
+  ],
+  "description": "Pick up the mender’s Needle and set out through a world stitched from scraps. Tap to fight monsters and bosses. Spend the Buttons you earn on a stronger Needle and a team of companions, equip Tools, bring a Pet into battle, and develop your abilities in the Mastery Pattern.\n\nWhen a run slows down, Restitch the world. Earn Threads of Fate for the progress you made, then use them to unlock and upgrade Talismans that grant permanent bonuses for later runs.\n\nPatchwork World is an offline incremental RPG for Axiko’s Games Library. Play in English or Russian and collect offline progress when you return.",
+  "id": "deepcore",
+  "locales": {
+    "ru": {
+      "captions": [
+        "Первый бой в медовом саду",
+        "Напарники в роще светогрибов",
+        "Древо улучшений «Узор мастерства»",
+        "Битва с боссом «Свиток-Дракон»"
+      ],
+      "changes": {
+        "0.1.3": "- Полная игра и вся графика входят в один офлайн-пакет.\n- Интерфейс, названия, описания и истории доступны на русском и английском.\n- Существующие сохранения Deepcore совместимы."
+      },
+      "description": "Возьмите Иглу штопальщика и отправляйтесь в путешествие по миру из лоскутов. Колите чудищ и боссов. Тратьте заработанные пуговицы на усиление Иглы и напарников, подбирайте инструменты, берите в бой зверька и развивайте умения в Узоре мастерства.\n\nКогда продвижение замедлится, перешейте мир. Пройденный путь принесёт нити судьбы. За них можно открывать и улучшать талисманы, которые дают постоянные бонусы в следующих забегах.\n\n«Лоскутный мир» — офлайн-инкрементальная RPG для Игротеки Axiko. Игра доступна на русском и английском. После возвращения можно забрать прогресс, накопившийся за время отсутствия."
+    }
+  },
+  "schemaVersion": 1,
+  "screenshots": [
+    {
+      "caption": "The first battle in the honey garden",
+      "height": 800,
+      "path": "catalog/media/deepcore/honey-garden.webp",
+      "sha256": "6e99b0f5dafc430f0e0237b2f74811d6ec69820634362757f1112a41fe7d0a03",
+      "size": 206852,
+      "type": "image/webp",
+      "width": 1280
+    },
+    {
+      "caption": "Companions in the glowcap grove",
+      "height": 800,
+      "path": "catalog/media/deepcore/glowcap-grove.webp",
+      "sha256": "e932870cf085ab1d129516d71c87d04c5b9c68e201e3dda83e5dc052ac19de21",
+      "size": 230844,
+      "type": "image/webp",
+      "width": 1280
+    },
+    {
+      "caption": "The Mastery Pattern upgrade tree",
+      "height": 800,
+      "path": "catalog/media/deepcore/mastery-pattern.webp",
+      "sha256": "8aa790b8a3736789087bbe075aee49a954f42fe330e38bde7d80f57b69726df9",
+      "size": 126694,
+      "type": "image/webp",
+      "width": 1280
+    },
+    {
+      "caption": "The Scroll Dragon boss fight",
+      "height": 800,
+      "path": "catalog/media/deepcore/scroll-dragon.webp",
+      "sha256": "5093c437d72a0d0bfc2e469974f4287c1f4ec5c4a74b2ec4df5be8083ea9225a",
+      "size": 216254,
+      "type": "image/webp",
+      "width": 1280
+    }
+  ],
+  "version": "0.1.3"
+}
