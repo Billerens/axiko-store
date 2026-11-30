@@ -3,10 +3,10 @@
     {
       "archive": {
         "fileCount": 2229,
-        "sha256": "fa8b831e6e1ca387b7744da6e989b28e944d53e92c598b0638a345787d691773",
-        "size": 85120808,
-        "unpackedSize": 97527102,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.3/deepcore-0.1.3.zip"
+        "sha256": "5d5a42d4cb578bf886cf3ee6b9e3c78b118edb1c0e13933194df4580313f41dd",
+        "size": 85120842,
+        "unpackedSize": 97527184,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.4/deepcore-0.1.4.zip"
       },
       "archiveProfile": "large",
       "compatibility": {
@@ -14,8 +14,8 @@
       },
       "details": {
         "path": "catalog/details/deepcore.json",
-        "sha256": "0ef5d51b7a81c0ed81d9499bb8be4f54f311a7da5933225b32ae6372d1ef8fa4",
-        "size": 4054
+        "sha256": "b6ede6a2c5eb6415c82c40701efa76fff8f32df062715e81345b43c594ca69f0",
+        "size": 4579
       },
       "icon": {
         "path": "catalog/media/deepcore/icon.webp",
@@ -37,7 +37,7 @@
           "title": "Лоскутный мир"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.3/deepcore-0.1.3.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.4/deepcore-0.1.4.package.json",
       "publisher": "billerens",
       "summary": "Mend a world stitched from scraps in an offline incremental RPG. Battle monsters, upgrade your Needle and companions, and collect Talismans for your next run.",
       "tags": [
@@ -47,7 +47,7 @@
       ],
       "title": "Patchwork World",
       "updated": "2026-11-30",
-      "version": "0.1.3"
+      "version": "0.1.4"
     }
   ],
   "schemaVersion": 1
