@@ -1,0 +1,42 @@
+{
+  "packages": [
+    {
+      "archive": {
+        "fileCount": 2229,
+        "sha256": "fa8b831e6e1ca387b7744da6e989b28e944d53e92c598b0638a345787d691773",
+        "size": 85120808,
+        "unpackedSize": 97527102,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.3/deepcore-0.1.3.zip"
+      },
+      "archiveProfile": "large",
+      "compatibility": {
+        "minAxikoApi": 1
+      },
+      "id": "deepcore",
+      "kind": "module",
+      "license": "UNLICENSED",
+      "locales": {
+        "ru": {
+          "summary": "Офлайн-инкрементальная RPG про мир, который нужно сшить заново.",
+          "tags": [
+            "инкременталка",
+            "рпг",
+            "офлайн"
+          ],
+          "title": "Лоскутный мир"
+        }
+      },
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.3/deepcore-0.1.3.package.json",
+      "publisher": "billerens",
+      "summary": "An offline incremental RPG set in a world stitched together piece by piece.",
+      "tags": [
+        "incremental",
+        "rpg",
+        "offline"
+      ],
+      "title": "Patchwork World",
+      "version": "0.1.3"
+    }
+  ],
+  "schemaVersion": 1
+}

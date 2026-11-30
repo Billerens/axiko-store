@@ -1,0 +1,18 @@
+{
+  "packageCount": 1,
+  "pages": [
+    {
+      "count": 1,
+      "path": "catalog/p-0.json",
+      "sha256": "4853b55258f2d39a82abc2e054f046ec3ef8ddb3f16f5a5ec943dc0fbda679f9",
+      "size": 1299
+    }
+  ],
+  "repository": {
+    "description": "The full Patchwork World game for Axiko 0.3.12 and later.",
+    "homepage": "https://github.com/Billerens/axiko-store",
+    "id": "billerens.deepcore",
+    "title": "Deepcore"
+  },
+  "schemaVersion": 1
+}
