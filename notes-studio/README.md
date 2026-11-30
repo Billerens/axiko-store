@@ -5,7 +5,7 @@ English · [Русский](README.ru.md)
 Create a Markdown document for a note, plan or checklist. Saved documents open in reading
 mode. Checking an item saves it immediately. Open a Mermaid diagram to zoom and pan it.
 Choose **Edit** in the document menu to switch between source, preview and split view. Use the toolbar to format a selection and insert a task
-list, pick or paste an image, or add a diagram with a fenced `mermaid` block.
+list, pick or paste an image, add a sound, or add a diagram with a fenced `mermaid` block.
 
 Create a draft using **Write with an agent** and choose one of your Axiko agents. The prompt
 starts a dedicated conversation. The agent can use its available research tools and ask you
@@ -17,7 +17,7 @@ Use `/notes` to open the library or `/note-draft [topic]` to ask the current age
 
 ## Data and agent API
 
-Notes uses `data/notes-studio.db` and `data/notes-studio/images/`. Other modules' note databases
+Notes uses `data/notes-studio.db` and `data/notes-studio/images/` and `data/notes-studio/sounds/`. Other modules' note databases
 are independent. Documents store Markdown as text. The catalog package carries the executable
 and its local resources. Axiko backups contain the database and images.
 
@@ -42,4 +42,9 @@ revision. The API still accepts the legacy `kind` field for existing integration
 
 `attachImage` accepts a local upload path, such as `data/uploads/photo.jpg`, or a raster image
 as `{name, mime, base64}`. Use the returned local `url` in Markdown. Store rendered text and
-drawings as Markdown. Keep rendered output separate from the editable source.
+drawings as Markdown.
+
+`attachSound` takes the same input for an MP3, WAV, OGG, M4A, AAC, FLAC or Opus sound up to 25 MiB:
+a path such as `data/uploads/voice.mp3`, or `{name, mime, base64}` with a type such as `audio/mpeg`. It
+returns `{url, name}`. Put the `url` alone in a paragraph, as `![Caption](url)` or `[Caption](url)`.
+Reading view and preview show it as a player with the caption above it. Keep rendered output separate from the editable source.

@@ -1,5 +1,10 @@
 # Notes release notes
 
+## 1.1.0 — 2026-12-01
+
+- Add sounds to a document and play them in reading view and preview.
+- Agents can store generated speech, music and effects with `attachSound`.
+
 ## 1.0.3 — 2026-11-28
 
 - Open Notes from either Axiko chat with /notes, or ask the current agent to draft a document with /note-draft [topic].

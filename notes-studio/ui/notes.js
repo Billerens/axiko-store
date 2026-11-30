@@ -5,6 +5,9 @@
   const pageSize = 30;
   const maxBody = 262144;
   const maxUpload = 700 * 1024;
+  const maxSound = 25 * 1024 * 1024;
+  const soundTypes = /^audio\/(?:mpeg|mp3|wav|x-wav|wave|ogg|opus|mp4|x-m4a|m4a|aac|flac|x-flac|webm)$/;
+  const soundNames = /\.(?:mp3|wav|ogg|oga|m4a|aac|flac|opus|weba)$/i;
   const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
   const taskMarker = /^((?:[ \t]*>[ \t]?)*[ \t]*(?:[-+*]|\d{1,9}[.)])[ \t]+\[)([ xX])(?=\][ \t]+)/;
   const byId = id => document.getElementById(id);
@@ -48,6 +51,7 @@
   let inputGroup = '';
   let beforeInput = null;
   let imageSelection = null;
+  let soundUpload = false;
 
   const readerIssueText = h('p');
   const readerRetry = h('button', { class: 'btn small', type: 'button', onclick: saveReadingTasks }, 'Retry');
@@ -95,7 +99,9 @@
     byId('undo').disabled = !undo.length;
     byId('redo').disabled = !redo.length;
     byId('image').disabled = imageInFlight;
-    byId('upload-status').hidden = !imageInFlight;
+    byId('sound').disabled = imageInFlight;
+    byId('upload-status').hidden = !imageInFlight || soundUpload;
+    byId('upload-sound-status').hidden = !imageInFlight || !soundUpload;
     byId('conflict').hidden = !conflict;
     readerIssue.hidden = !dirty || !(readerSaveError || conflict);
     if (!readerIssue.hidden) {
@@ -754,6 +760,38 @@
     }
   }
 
+  async function uploadSounds(files, initialSelection = null) {
+    if (!draft || imageInFlight || !files.length) return;
+    const editing = draft;
+    let insertAt = initialSelection;
+    imageInFlight = true;
+    soundUpload = true;
+    syncActions();
+    try {
+      for (const file of files.slice(0, 4)) {
+        if (file.size < 1 || file.size > maxSound || !(soundTypes.test(file.type) || soundNames.test(file.name))) throw new Error('sound-size');
+        const result = await call('attachSound', {
+          name: file.name, mime: file.type, base64: await blobBase64(file),
+        });
+        if (draft !== editing) break;
+        const path = result?.url;
+        if (!/^\/data\/notes-studio\/sounds\/[A-Za-z0-9_.-]+$/.test(path || '')) throw new Error('sound path');
+        const name = String(file.name || result.name || t('Sound')).replace(/[\\[\]\r\n]/g, ' ').slice(0, 96);
+        const selection = insertAt?.text === editor.value ? insertAt : snapshot();
+        const content = '\n\n![' + name + '](' + path + ')\n\n';
+        replaceText(content, selection.start, selection.end);
+        insertAt = null;
+      }
+    } catch {
+      ui.toast('Could not add this sound. Choose an MP3, WAV, OGG, M4A, AAC, FLAC or Opus file up to 25 MB.');
+    } finally {
+      imageInFlight = false;
+      soundUpload = false;
+      syncActions();
+      checkPendingUpdate();
+    }
+  }
+
   async function importMarkdown(file) {
     if (!file) return;
     try {
@@ -820,6 +858,15 @@
   };
   byId('image-file').onchange = event => {
     uploadImages([...event.target.files], imageSelection);
+    event.target.value = '';
+    imageSelection = null;
+  };
+  byId('sound').onclick = () => {
+    imageSelection = snapshot();
+    byId('sound-file').click();
+  };
+  byId('sound-file').onchange = event => {
+    uploadSounds([...event.target.files], imageSelection);
     event.target.value = '';
     imageSelection = null;
   };

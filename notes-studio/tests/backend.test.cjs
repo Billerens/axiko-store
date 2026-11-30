@@ -27,7 +27,7 @@ function fixture(t) {
   }, files: {} };
   function load(name) {
     if (name === 'lib/axiko') return axiko;
-    assert.ok(['./images.js', './main.js'].includes(name));
+    assert.ok(['./images.js', './sounds.js', './main.js'].includes(name));
     const factory = vm.runInThisContext('(function(require,exports,emit){\n' +
       fs.readFileSync(path.join(modulePath, name), 'utf8') + '\n})', { filename: name });
     const exports = {};
@@ -109,4 +109,22 @@ test('bad request data rolls back and only local raster uploads are accepted', t
   assert.throws(() => notes.attachImage({ path: 'data/notes-studio.db' }), /Choose a file in data\/uploads/);
   assert.throws(() => notes.attachImage({ mime: 'image/svg+xml', base64: 'AAAA' }), /Choose a PNG/);
   assert.throws(() => notes.attachImage({ mime: 'image/png', base64: 'A'.repeat(1500000) }), /1 MiB/);
+});
+
+test('sounds accept only audio types, matching headers and the size limit', t => {
+  const notes = fixture(t);
+  assert.equal(typeof notes.attachSound, 'function');
+  assert.throws(() => notes.attachSound({ path: 'data/uploads/../../private.mp3' }), /Choose a file in data\/uploads/);
+  assert.throws(() => notes.attachSound({ path: 'data/notes-studio.db' }), /Choose a file in data\/uploads/);
+  assert.throws(() => notes.attachSound({ path: 'data/uploads/notes.txt' }), /Choose an MP3/);
+  assert.throws(() => notes.attachSound({ mime: 'image/png', base64: 'AAAA' }), /Choose an MP3/);
+  assert.throws(() => notes.attachSound({ mime: 'audio/mpeg', base64: 'A'.repeat(35000000) }), /25 MiB/);
+  assert.throws(() => notes.attachSound({ mime: 'audio/mpeg', base64: 'AAA' }), /25 MiB/);
+  // A declared audio type must match the file header.
+  globalThis.android = { util: { Base64: { NO_WRAP: 2, decode: value => Buffer.from(value, 'base64') } } };
+  t.after(() => { delete globalThis.android; });
+  const text = Buffer.from('plain text, not a sound').toString('base64');
+  assert.throws(() => notes.attachSound({ mime: 'audio/mpeg', base64: text + 'A'.repeat((4 - text.length % 4) % 4) }), /Choose an MP3/);
+  const wave = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WAVE')]).toString('base64');
+  assert.throws(() => notes.attachSound({ mime: 'audio/mpeg', base64: wave }), /Choose an MP3/);
 });

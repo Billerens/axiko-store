@@ -10,6 +10,7 @@
   const task = /^\[([ xX])\][ \t]+/;
   const taskLine = /^(?:[ \t]*>[ \t]?)*[ \t]*(?:[-+*]|\d{1,9}[.)])[ \t]+\[[ xX]\][ \t]+/;
   const localImage = /^\/?data\/notes-studio\/images\/[a-z0-9_-]{1,72}\.(?:png|jpe?g|webp|gif|avif)$/i;
+  const localSound = /^\/?data\/notes-studio\/sounds\/[a-z0-9_-]{1,72}\.(?:mp3|wav|ogg|oga|m4a|aac|flac|opus|weba)$/i;
   let markdownPromise;
   let mermaidPromise;
   let diagramViewer;
@@ -21,8 +22,12 @@
     return localImage.test(value) ? '/' + value.replace(/^\//, '') : '';
   }
 
+  function soundPath(value) {
+    return localSound.test(value) ? '/' + value.replace(/^\//, '') : '';
+  }
+
   function linkAllowed(value) {
-    if (imagePath(value) || /^#[\w%.-]+$/.test(value)) return true;
+    if (imagePath(value) || soundPath(value) || /^#[\w%.-]+$/.test(value)) return true;
     if (!/^(?:https?:\/\/|mailto:)/i.test(value)) return false;
     try {
       const url = new URL(value);
@@ -75,6 +80,39 @@
       const classes = [size && 'notes-size-' + size, font && 'notes-font-' + font].filter(Boolean).join(' ');
       return '<span' + (classes ? ' class="' + classes + '"' : '') + (color ? ' style="color:' + color + '"' : '') + '>' +
         self.renderInline(token.children, options, env) + '</span>';
+    };
+    // A sound alone in its paragraph, written as an image or a link, becomes a player.
+    md.core.ruler.after('inline', 'notes_sounds', state => {
+      for (let index = 1; index < state.tokens.length - 1; index++) {
+        const token = state.tokens[index];
+        if (token.type !== 'inline' || state.tokens[index - 1].type !== 'paragraph_open' ||
+            state.tokens[index + 1].type !== 'paragraph_close') continue;
+        const children = token.children || [];
+        let src = '';
+        let caption = [];
+        if (children.length === 1 && children[0].type === 'image') {
+          src = soundPath(children[0].attrGet('src') || '');
+          caption = children[0].children || [];
+        } else if (children.length > 2 && children[0].type === 'link_open' && children.at(-1).type === 'link_close' &&
+            !children.slice(1, -1).some(child => child.type === 'link_open' || child.type === 'link_close')) {
+          src = soundPath(children[0].attrGet('href') || '');
+          caption = children.slice(1, -1);
+        }
+        if (!src) continue;
+        const player = new state.Token('notes_audio', 'audio', 0);
+        player.meta = { src };
+        player.children = caption;
+        token.children = [player];
+        state.tokens[index - 1].hidden = true;
+        state.tokens[index + 1].hidden = true;
+      }
+    });
+    md.renderer.rules.notes_audio = (tokens, index, options, env, self) => {
+      const token = tokens[index];
+      const caption = self.renderInlineAsText(token.children, options, env).trim();
+      return '<div class="notes-sound">' +
+        (caption ? '<div class="notes-sound-caption">' + md.utils.escapeHtml(caption) + '</div>' : '') +
+        '<audio controls preload="metadata" src="' + md.utils.escapeHtml(token.meta.src) + '"></audio></div>\n';
     };
     md.core.ruler.after('inline', 'notes_tasks', state => {
       const lines = state.src.split('\n');

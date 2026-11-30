@@ -1,7 +1,7 @@
 # Notes
 
 Write quick notes, plans and checklists as Markdown documents. Format text, add links and tables,
-insert local images and draw Mermaid diagrams. In reading view, mark tasks as complete and
+insert local images and sounds and draw Mermaid diagrams. In reading view, mark tasks as complete and
 open diagrams to zoom and pan. Choose **Edit** from the document menu to open the editor with
 its live preview.
 

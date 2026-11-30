@@ -8,6 +8,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '../ui');
 const attachment = '/data/notes-studio/images/fixture-1234.png';
+const sound = '/data/notes-studio/sounds/fixture-5678.mp3';
 const syntheticImage = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 const diagrams = [
   'flowchart TD\n  A[Write notes] --> B[Review]',
@@ -31,6 +32,11 @@ const server = http.createServer(async (request, response) => {
       response.end(`<!doctype html><html lang="en"><head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'">
 <link rel="stylesheet" href="/style.css"></head><body><main class="markdown-preview" id="preview"></main><script src="/render.js"></script></body></html>`);
+      return;
+    }
+    if (name === sound) {
+      response.setHeader('Content-Type', 'audio/mpeg');
+      response.end(Buffer.from('ID3'));
       return;
     }
     if (name === attachment) {
@@ -68,6 +74,12 @@ async function main() {
       '', '| Task | Status |', '| --- | --- |', '| Draft | Ready |',
       '', '![Local diagram image](' + attachment + ')', '',
       '![Remote photo](https://outside.invalid/private.png)', '',
+      '![Spoken intro](' + sound + ')', '',
+      '[Theme music](' + sound.replace('.mp3', '.ogg') + ')', '',
+      '![Remote sound](https://outside.invalid/voice.mp3)', '',
+      '[Hidden sound](https://outside.invalid/voice.wav)', '',
+      'A sentence with ![inline](' + sound + ') inside.', '',
+      '![](/data/notes-studio/sounds/../images/x.mp3)', '',
       '<script>window.unexpectedMarkup = true;</script>', '',
       '[Open official docs](https://mermaid.js.org/)', '',
       ':text[font=unrecognized]{ordinary text}', '',
@@ -91,6 +103,15 @@ async function main() {
     assert.equal(await page.locator('img[alt="Remote photo"]').count(), 0);
     assert.equal(await page.locator('img[alt="Local diagram image"]').getAttribute('src'), attachment);
     assert.equal(await page.locator('a[href="https://mermaid.js.org/"]').count(), 1);
+    assert.equal(await page.locator('.notes-sound audio').count(), 2);
+    assert.equal(await page.locator('.notes-sound audio').first().getAttribute('src'), sound);
+    assert.equal(await page.locator('.notes-sound audio').first().getAttribute('preload'), 'metadata');
+    assert.ok(await page.locator('.notes-sound audio').first().evaluate(node => node.controls));
+    assert.equal(await page.locator('.notes-sound-caption').first().textContent(), 'Spoken intro');
+    assert.equal(await page.locator('.notes-sound-caption').nth(1).textContent(), 'Theme music');
+    assert.equal(await page.locator('#preview p:has(.notes-sound)').count(), 0);
+    assert.equal(await page.locator('audio[src*="outside.invalid"]').count(), 0);
+    assert.equal(await page.locator('a[href*="outside.invalid/voice"]').count(), 0);
     await page.getByRole('checkbox', { name: 'Draft the note' }).check();
     assert.deepEqual(await page.evaluate(() => window.checkedTasks), [[4, true]]);
     const facts = await page.locator('figure.notes-diagram').evaluateAll(figures => figures.map(figure => ({

@@ -144,5 +144,9 @@
   "Could not create the draft.": "Не удалось создать черновик.",
   "Could not send the draft request.": "Не удалось отправить запрос на подготовку черновика.",
   "Could not open the agent conversation.": "Не удалось открыть разговор с агентом.",
-  "Could not refresh the draft.": "Не удалось обновить черновик."
+  "Could not refresh the draft.": "Не удалось обновить черновик.",
+  "Add sound": "Добавить звук",
+  "Adding sound…": "Добавляю звук…",
+  "Sound": "Звук",
+  "Could not add this sound. Choose an MP3, WAV, OGG, M4A, AAC, FLAC or Opus file up to 25 MB.": "Не удалось добавить звук. Выберите файл MP3, WAV, OGG, M4A, AAC, FLAC или Opus до 25 МБ."
 }

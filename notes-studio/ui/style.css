@@ -363,6 +363,31 @@
 }
 .markdown-preview img { max-width: 100%; height: auto; border-radius: var(--radius-s); object-fit: contain; }
 .markdown-preview figure { margin-inline: 0; }
+.notes-sound {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-block: 1em;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--notes-quiet);
+  box-shadow: none;
+}
+.notes-sound-caption {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.notes-sound audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-shadow: none;
+  color-scheme: dark;
+}
 .notes-diagram { max-width: 100%; min-width: 0; overflow: auto; }
 .notes-diagram-image { display: block; margin-inline: auto; }
 .notes-diagram-open {

@@ -111,6 +111,7 @@
             <div class="pane-title">
               <span>Markdown</span>
               <p class="upload-status" id="upload-status" role="status" hidden>Adding image…</p>
+              <p class="upload-status" id="upload-sound-status" role="status" hidden>Adding sound…</p>
             </div>
             <div class="format-tools" aria-label="Format">
               <select id="heading-style" aria-label="Heading" title="Heading">
@@ -151,6 +152,7 @@
               <button class="format-button" type="button" data-format="table" data-icon="grid" aria-label="Table" title="Table"></button>
               <button class="format-button" type="button" data-format="code" data-icon="code" aria-label="Code block" title="Code block"></button>
               <button class="format-button" type="button" id="image" data-icon="image" aria-label="Add image" title="Add image"></button>
+              <button class="format-button" type="button" id="sound" data-icon="music" aria-label="Add sound" title="Add sound"></button>
               <button class="format-button diagram-button" type="button" data-format="diagram" data-icon="chart" aria-label="Insert Mermaid diagram" title="Insert Mermaid diagram"><span>Diagram</span></button>
               <button class="format-button" type="button" id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled></button>
               <button class="format-button redo-button" type="button" id="redo" data-icon="undo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled></button>
@@ -170,6 +172,7 @@
   </div>
   <input type="file" id="markdown-file" accept=".md,.markdown,text/markdown" hidden>
   <input type="file" id="image-file" accept="image/*" multiple hidden>
+  <input type="file" id="sound-file" accept="audio/*,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus,.weba" multiple hidden>
   <script src="/ui/kit/kit.js"></script>
   <script src="render.js"></script>
   <script src="agent.js"></script>

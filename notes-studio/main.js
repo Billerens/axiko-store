@@ -2,6 +2,7 @@
 var axiko = require('lib/axiko');
 var db = axiko.db('notes-studio');
 var images = require('./images.js');
+var sounds = require('./sounds.js');
 
 var KINDS = ['document', 'note', 'plan', 'checklist'];
 var MAX_BODY = 262144;
@@ -207,3 +208,6 @@ exports.archive = function (args) { return setFlag(args, 'archived'); };
 
 /** Works with a browser image upload or an image previously attached in the chat. */
 exports.attachImage = images.attach;
+
+/** Same sources as attachImage, for MP3, WAV, OGG, M4A, AAC, FLAC and Opus sounds up to 25 MiB. */
+exports.attachSound = sounds.attach;
