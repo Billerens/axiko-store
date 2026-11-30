@@ -1,6 +1,11 @@
 {
   "changes": [
     {
+      "date": "2026-12-01",
+      "notes": "- Add sounds to a document and play them in reading view and preview.\n- Agents can store generated speech, music and effects with `attachSound`.",
+      "version": "1.1.0"
+    },
+    {
       "date": "2026-11-28",
       "notes": "- Open Notes from either Axiko chat with /notes, or ask the current agent to draft a document with /note-draft [topic].",
       "version": "1.0.3"
@@ -21,7 +26,7 @@
       "version": "1.0.0"
     }
   ],
-  "description": "# Notes\n\nWrite quick notes, plans and checklists as Markdown documents. Format text, add links and tables,\ninsert local images and draw Mermaid diagrams. In reading view, mark tasks as complete and\nopen diagrams to zoom and pan. Choose **Edit** from the document menu to open the editor with\nits live preview.\n\nStart a draft with a selected Axiko agent from the document workspace. The agent can research the\ntopic with its available tools, ask you questions in the linked chat and fill the draft with\neditable Markdown. Use tags, pinning and archive to organize documents.",
+  "description": "# Notes\n\nWrite quick notes, plans and checklists as Markdown documents. Format text, add links and tables,\ninsert local images and sounds and draw Mermaid diagrams. In reading view, mark tasks as complete and\nopen diagrams to zoom and pan. Choose **Edit** from the document menu to open the editor with\nits live preview.\n\nStart a draft with a selected Axiko agent from the document workspace. The agent can research the\ntopic with its available tools, ask you questions in the linked chat and fill the draft with\neditable Markdown. Use tags, pinning and archive to organize documents.",
   "id": "notes-studio",
   "locales": {
     "ru": {
@@ -29,11 +34,12 @@
         "1.0.0": "- Создание и организация Markdown-документов, заметок, планов и списков.\n- Просмотр форматированного текста, локальных изображений и диаграмм Mermaid.\n- Подготовка черновика с агентом Axiko в связанном разговоре.",
         "1.0.1": "- Сохранённые документы открываются в режиме чтения. Для правок выберите **Редактировать** в меню документа.\n- Новые документы открываются в редакторе. Между панелью сохранения и рабочей областью стало больше места.\n- Заметки, планы и списки используют один формат документов и общую библиотеку.",
         "1.0.2": "- Отмечайте выполненные задачи и снимайте отметки в режиме чтения. Изменения сохраняются сразу.\n- Открывайте диаграммы Mermaid, чтобы увеличивать, перемещать и вписывать их в окно.",
-        "1.0.3": "- Команда /notes открывает библиотеку из любого чата Axiko, а /note-draft [тема] поручает текущему агенту подготовить документ."
+        "1.0.3": "- Команда /notes открывает библиотеку из любого чата Axiko, а /note-draft [тема] поручает текущему агенту подготовить документ.",
+        "1.1.0": "- Добавляйте звуки в документ и воспроизводите их в режиме чтения и предпросмотре.\n- Агенты сохраняют созданную речь, музыку и эффекты через `attachSound`."
       },
-      "description": "# Заметки и документы\n\nПишите быстрые заметки, планы и списки в Markdown-документах. Форматируйте текст, вставляйте\nссылки, таблицы, локальные изображения и диаграммы Mermaid. В режиме чтения можно отмечать\nзадачи и увеличивать диаграммы. Для правки текста выберите **Редактировать** в меню документа.\n\nЗапускайте подготовку черновика с выбранным агентом Axiko прямо из модуля. Агент может изучить\nтему доступными ему инструментами, уточнить задачу в связанном чате и записать результат\nв редактируемый документ. Для организации используйте метки, закрепление и архив."
+      "description": "# Заметки и документы\n\nПишите быстрые заметки, планы и списки в Markdown-документах. Форматируйте текст, вставляйте\nссылки, таблицы, локальные изображения, звуки и диаграммы Mermaid. В режиме чтения можно отмечать\nзадачи и увеличивать диаграммы. Для правки текста выберите **Редактировать** в меню документа.\n\nЗапускайте подготовку черновика с выбранным агентом Axiko прямо из модуля. Агент может изучить\nтему доступными ему инструментами, уточнить задачу в связанном чате и записать результат\nв редактируемый документ. Для организации используйте метки, закрепление и архив."
     }
   },
   "schemaVersion": 1,
-  "version": "1.0.3"
+  "version": "1.1.0"
 }

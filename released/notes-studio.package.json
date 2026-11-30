@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "fbe355eb00065818247f95c2c1b311ff87d001ada3cf65ae84f3ec59a3242f55",
-      "size": 2373
+      "sha256": "f807e2d57852b775cc2f0d995c4de0160acff05a7d7bf0aea0b83b8bece20a74",
+      "size": 2796
     },
     {
       "path": "code/README.ru.md",
-      "sha256": "c6b58a9c893d94ff309540b4425c599a91026d9ff0f1f0e91d0e8e81534e75b5",
-      "size": 3664
+      "sha256": "df050fcb6a5e34c93563ad32d1ca2ca88e1c866f62ec74e2fca22440bd759100",
+      "size": 4256
     },
     {
       "path": "code/checks.js",
@@ -28,8 +28,8 @@
     },
     {
       "path": "code/i18n-ru.json",
-      "sha256": "2b3b3822bb14803c8fd6561b01183dde2d398754abd326daef65790ae2c3b1ec",
-      "size": 8397
+      "sha256": "69005997d5f3212dd6b878e932a04cfd2d8cf504a6b92ea670ebbf4dfe263cb9",
+      "size": 8746
     },
     {
       "path": "code/icon.svg",
@@ -43,13 +43,18 @@
     },
     {
       "path": "code/main.js",
-      "sha256": "03ba16ae9ed6cd298e0ab55ebadfcfe12b3d0efa550456aa7eecfdf11a0df97e",
-      "size": 8034
+      "sha256": "2c907ae6320436f7c203955d421fc578de155fddd7e8f89a7b5656db72baa5b3",
+      "size": 8209
     },
     {
       "path": "code/module.json",
       "sha256": "55931787bd3f86c28255773deff87a370769d202d0ed515fd573f0610c9d8e2d",
       "size": 761
+    },
+    {
+      "path": "code/sounds.js",
+      "sha256": "ee2da67d8854f31f22907c32c21c641c277bd94a74d41b392070409a27ada853",
+      "size": 5168
     },
     {
       "path": "code/ui/agent.css",
@@ -68,23 +73,23 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "1ba974383765c64b231ea875d7add95d85c811176982e744389274e74e21be1b",
-      "size": 11322
+      "sha256": "092172ff8379feb709f5c1aba8cf881b8c481ba60aed1a9aedd8d386df11fa6c",
+      "size": 11684
     },
     {
       "path": "code/ui/notes.js",
-      "sha256": "11a9ed9045a3299e0706bb1a25d795aca208170108c07831469b141023772f4d",
-      "size": 34378
+      "sha256": "d1952b17c624443d8f868bafcfcbefb579ebb0265651211ff213c3614570a20b",
+      "size": 36407
     },
     {
       "path": "code/ui/render.js",
-      "sha256": "a5b2cc7013c7149bea308c68b738aed1bf2a9761e51fc810ee702aa9ee2f0e0a",
-      "size": 11455
+      "sha256": "0609d4b215e4c88bf17dd6f4b526031aefd1cdfafb4b37aee7906a21a166369c",
+      "size": 13518
     },
     {
       "path": "code/ui/style.css",
-      "sha256": "7b7a267bebf588f342cc4ef721434263a528ce2d7112ee7900a946112147d551",
-      "size": 17826
+      "sha256": "62c5f43d0edb81f329beb2da14d789be7e702b7b5e9df951d5a278002ced7ce3",
+      "size": 18297
     },
     {
       "path": "code/ui/vendor/Mermaid-NOTICES.txt",
@@ -687,5 +692,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "1.0.3"
+  "version": "1.1.0"
 }

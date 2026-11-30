@@ -1254,19 +1254,19 @@
     },
     {
       "archive": {
-        "fileCount": 131,
-        "sha256": "3a3cb6b7f804ad562ecf1a72462de73474d9420cb3899c85989ac55c47c26a07",
-        "size": 1748240,
-        "unpackedSize": 8664454,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.3/notes-studio-1.0.3.zip"
+        "fileCount": 132,
+        "sha256": "c94e7f80a705c26ad6709d5fc6608a1f0eb82bdf87aff4dca2fcfdf6dd56faae",
+        "size": 1751845,
+        "unpackedSize": 8676234,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.1.0/notes-studio-1.1.0.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/notes-studio.json",
-        "sha256": "647c298eee02e7c3a9ff454c834d7f49a6d486e7ad8169389e629fd288ff87c0",
-        "size": 4445
+        "sha256": "9fac2e850bdf5d55670e709be9bc3ea971b2323d72353e2dadffeb147ac1ad73",
+        "size": 4990
       },
       "icon": {
         "path": "notes-studio/icon.svg",
@@ -1288,7 +1288,7 @@
           "title": "Заметки и документы"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.0.3/notes-studio-1.0.3.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.1.0/notes-studio-1.1.0.package.json",
       "publisher": "billerens",
       "summary": "Write Markdown documents with images and Mermaid diagrams. Ask your Axiko agent for a draft, then read or edit it.",
       "tags": [
@@ -1297,8 +1297,8 @@
         "notes"
       ],
       "title": "Notes",
-      "updated": "2026-11-28",
-      "version": "1.0.3"
+      "updated": "2026-12-01",
+      "version": "1.1.0"
     },
     {
       "archive": {
