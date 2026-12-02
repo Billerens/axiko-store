@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/conveyors",
-  "requires": [],
+  "worksWith": [],
   "shell": []
 }

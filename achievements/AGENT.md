@@ -63,7 +63,7 @@
 `records` считает только то, что модули правда пишут в общую базу (`kind` / `source`):
 `workout`, `mood`, `habit`, `water`, `med`, `sleep`, `steps`, `screen`, `place`, `visit` (Здоровье);
 `expense` (Траты; от `recorder` — голосом); `focus` (Фокус); `note` и `event` (Диктофон, `recorder`);
-`event` от `hat`, `draw-guess`, `rpg` (уровень), `holidays` (день рождения), `spending` (тег
+`event` от `hat`, `rpg` (уровень), `holidays` (день рождения), `spending` (тег
 «подписка отменена»); `story` (`series`, в `data` — `"asleep":true`, если уснул); `play` (игры хаба
 `games`, Приключение `stories`; в `data` — `"trip":true`, если в поездке); `trip`, `bet`, `rating`
 (`games`); `phone_night`; `messages` (`inbox`); `achievement` (сами ачивки). `text` ищет в

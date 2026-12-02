@@ -1,18 +1,28 @@
 {
   "id": "holidays",
   "kind": "module",
-  "version": "0.1.4",
-  "title": "Holiday Easter Eggs",
-  "summary": "Occasions of the year on Axiko’s screens: quiet snow for New Year, a star for Christmas, pancakes for Maslenitsa; reminders about loved ones' birthdays with a greeting draft",
-  "tags": ["appearance", "holidays"],
+  "version": "0.2.0",
+  "title": "Holidays: birthdays and dates",
+  "summary": "Birthdays and anniversaries from your contacts plus dates you add yourself: a reminder ahead of time, a greeting draft from the model in your tone, and the message app opened with the text ready for you to send",
+  "tags": [
+    "birthdays",
+    "reminders",
+    "greetings"
+  ],
   "locales": {
     "ru": {
-      "title": "Праздничные пасхалки",
-      "summary": "Поводы года на экранах Axiko: тихий снег под Новый год, звезда на Рождество, блины на Масленицу; напоминания о днях рождения близких с черновиком поздравления",
-      "tags": ["оформление", "праздники"]
+      "title": "Праздники: дни рождения и даты",
+      "summary": "Дни рождения и годовщины из контактов и ваши собственные даты: напоминание заранее, черновик поздравления от модели в вашем тоне и приложение сообщений с готовым текстом, который вы отправляете сами",
+      "tags": [
+        "дни рождения",
+        "напоминания",
+        "поздравления"
+      ]
     }
   },
   "target": "modules/holidays",
-  "requires": [],
-  "shell": ["theme.decor", "notify.actions", "job.once", "app.visible"]
+  "worksWith": [],
+  "shell": [
+    "notify.actions"
+  ]
 }

@@ -182,6 +182,15 @@ def card_errors(package: dict, path: tuple):
             problem = check_listing_path(package[field]['path'])
             if problem:
                 errors.append(issue(path + (field, 'path'), problem))
+    # The card says before any download what a package is installed with: the same rules as its manifest.
+    named = set()
+    for field in ('dependencies', 'optionalDependencies'):
+        if field in package and package['kind'] == 'mod':
+            errors.append(issue(path + (field,), "A mod names its target in extends, not as a dependency"))
+        for number, dependency in enumerate(package.get(field, [])):
+            if dependency['id'] == package['id'] or dependency['id'] in named:
+                errors.append(issue(path + (field, number, 'id'), "Duplicate dependency or self-reference"))
+            named.add(dependency['id'])
     return errors
 
 

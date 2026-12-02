@@ -265,5 +265,11 @@ test('boot reason and Samsung auto restart', function () {
   assert.strictEqual(parse.autoRestart('screen_brightness=40').found, false);
 });
 
+test('appops: the mode of the background work', function () {
+  assert.strictEqual(parse.appopMode('RUN_ANY_IN_BACKGROUND: allow\n'), 'allow');
+  assert.strictEqual(parse.appopMode('RUN_ANY_IN_BACKGROUND: ignore; rejectTime=+1h'), 'ignore');
+  assert.strictEqual(parse.appopMode('No operations.'), 'default');
+});
+
 console.log((count - failed) + ' из ' + count + ' прошли');
 if (failed) process.exitCode = 1;

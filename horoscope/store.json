@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/horoscope",
-  "requires": ["health", "spending", "achievements", "rpg"],
+  "worksWith": ["health", "spending", "achievements", "rpg"],
   "shell": []
 }

@@ -40,10 +40,10 @@ function def(id) {
   return JSON.parse(JSON.stringify(found));
 }
 
-test('the starter list: 96 rows, 125 with tiers, 19 hidden, every rule valid', function () {
-  assert.strictEqual(starter.length, 96);
+test('the starter list: 94 rows, 122 with tiers, 19 hidden, every rule valid', function () {
+  assert.strictEqual(starter.length, 94);
   var withTiers = starter.reduce(function (sum, item) { return sum + rules.tiersOf(item).length; }, 0);
-  assert.strictEqual(withTiers, 125);
+  assert.strictEqual(withTiers, 122);
   assert.strictEqual(starter.filter(function (item) { return item.hidden; }).length, 19);
   var ids = [];
   var fns = Object.keys(custom).filter(function (name) { return typeof custom[name] === 'function' && name !== 'sunriseUtc'; });
@@ -261,8 +261,8 @@ test('records rules count what modules really write: kind (and source) is in the
   var path = require('path');
   // Who writes what: kind → [folder of the store, source]; the games hub lives in Axiko itself.
   var writers = {
-    'story/series': 'bedtime-series', 'play/stories': 'voice-adventure', 'rating/games': 'game-of-the-day',
-    'event/draw-guess': 'draw-guess', 'event/hat': 'hat', 'event/rpg': 'life-rpg', 'event/spending': 'spending',
+    'story/series': 'bedtime-series', 'play/stories': 'voice-adventure',
+    'event/hat': 'hat', 'event/rpg': 'life-rpg', 'event/spending': 'spending',
     'expense/recorder': 'recorder', 'note/recorder': 'recorder', 'event/recorder': 'recorder', 'focus/': 'focus',
     'workout/': 'health', 'mood/': 'health', 'achievement/': 'achievements'
   };

@@ -13,7 +13,7 @@
     }
   },
   "target": "modules/games/blocks",
-  "requires": [],
+  "worksWith": [],
   "shell": [
     "app.visible",
     "job.once",

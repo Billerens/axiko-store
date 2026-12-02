@@ -1,4 +1,4 @@
-// node tests/birthdays.test.js — reading birthdays from contacts, ages, reminders.
+// node tests/birthdays.test.js — reading dates from contacts and by hand, ages, reminders.
 var assert = require('assert');
 var birthdays = require('../birthdays.js');
 var t = require('./harness.js');
@@ -62,79 +62,105 @@ t.test('когда', function () {
   assert.strictEqual(birthdays.when(2), 'Послезавтра');
   assert.strictEqual(birthdays.when(5), 'Через 5 дней');
   assert.strictEqual(birthdays.when(3), 'Через 3 дня');
-  assert.strictEqual(birthdays.when(-2), '2 дня назад');
+  assert.strictEqual(birthdays.when(-1), 'Вчера');
+  assert.strictEqual(birthdays.when(-3), '3 дня назад');
 });
 
-// Rows as the contacts provider gives them (Data table, contact_event); a Samsung contact may
-// keep a second event of another type, and an iOS one the 1604 year.
-var rows = [
-  { contact_id: 12, display_name: 'Аня Петрова', data1: '1996-11-15', data2: 3, starred: 1 },
-  { contact_id: 12, display_name: 'Аня Петрова', data1: '2019-06-01', data2: 1, starred: 1 },
-  { contact_id: 31, display_name: 'Петя', data1: '--03-02', data2: 3, starred: 0 },
-  { contact_id: 40, display_name: 'Бабушка', data1: '1604-05-20', data2: 3, starred: 1 },
-  { contact_id: 41, display_name: 'Сломанный', data1: 'когда-то', data2: 3, starred: 0 }
+t.test('номер для SMS: цифры и плюс; короткое и пустое — ничего', function () {
+  assert.strictEqual(birthdays.cleanPhone('+7 (999) 123-45-67'), '+79991234567');
+  assert.strictEqual(birthdays.cleanPhone('8 999 123 45 67'), '89991234567');
+  assert.strictEqual(birthdays.cleanPhone('12'), '');
+  assert.strictEqual(birthdays.cleanPhone(null), '');
+});
+
+t.test('номера контактов: основной важнее мобильного, мобильный важнее прочих', function () {
+  var phones = birthdays.pickPhones([
+    { contact_id: 1, data1: '+7 111 111 11 11', data2: 1, is_primary: 0, is_super_primary: 0 },
+    { contact_id: 1, data1: '+7 222 222 22 22', data2: 2, is_primary: 0, is_super_primary: 0 },
+    { contact_id: 2, data1: '+7 333 333 33 33', data2: 2, is_primary: 0, is_super_primary: 0 },
+    { contact_id: 2, data1: '+7 444 444 44 44', data2: 1, is_primary: 1, is_super_primary: 0 }
+  ]);
+  assert.deepStrictEqual(phones, { 1: '+72222222222', 2: '+74444444444' });
+});
+
+t.test('строки контактов → дни рождения и годовщины, по одной дате на вид и человека', function () {
+  var people = birthdays.fromRows([
+    { contact_id: 12, display_name: 'Аня Петрова', data1: '1996-11-15', data2: 3 },
+    { contact_id: 12, display_name: 'Аня Петрова', data1: '2020-06-14', data2: 1 },
+    { contact_id: 12, display_name: 'Аня Петрова', data1: '1990-01-01', data2: 3 },
+    { contact_id: 31, display_name: 'Петя', data1: '--03-02', data2: 3 },
+    { contact_id: 40, display_name: 'Коля', data1: 'когда-то', data2: 3 },
+    { contact_id: 41, display_name: 'Другое', data1: '2000-01-01', data2: 0 }
+  ], { 12: '+79990000000' });
+  assert.deepStrictEqual(people.map(function (p) { return p.id; }), ['12', '12:ann', '31']);
+  assert.strictEqual(people[0].kind, 'birthday');
+  assert.strictEqual(people[1].kind, 'anniversary');
+  assert.strictEqual(people[0].phone, '+79990000000');
+  assert.strictEqual(people[2].phone, '');
+  assert.deepStrictEqual(people.unreadable.map(function (p) { return p.id; }), ['40']);
+});
+
+t.test('даты, добавленные вручную: имя и дата обязательны, вид и номер чистятся', function () {
+  var entry = birthdays.cleanManual({ id: 'm1', name: '  Мама ', date: '02.03.1960', kind: 'birthday', phone: '+7 999 111-22-33' });
+  assert.deepStrictEqual(entry, { id: 'm1', name: 'Мама', kind: 'birthday', birthday: { year: 1960, month: 3, day: 2 }, phone: '+79991112233', source: 'manual' });
+  assert.strictEqual(birthdays.cleanManual({ name: '', date: '02.03' }), null);
+  assert.strictEqual(birthdays.cleanManual({ name: 'Х', date: '31.02' }), null);
+  assert.strictEqual(birthdays.cleanManual({ name: 'Х', date: '02.03', kind: 'зачем' }).kind, 'birthday');
+  assert.strictEqual(birthdays.fromManual([entry, { id: 'x', name: '', date: '' }]).length, 1);
+});
+
+var PEOPLE = [
+  { id: '12', name: 'Аня', kind: 'birthday', birthday: { year: 1996, month: 11, day: 15 }, phone: '+79990000000' },
+  { id: '31', name: 'Петя', kind: 'birthday', birthday: { year: null, month: 3, day: 2 }, phone: '' },
+  { id: '12:ann', name: 'Аня', kind: 'anniversary', birthday: { year: 2020, month: 11, day: 20 }, phone: '' }
 ];
 
-t.test('строки контактов → люди, по одному дню рождения на человека', function () {
-  var people = birthdays.fromRows(rows);
-  assert.deepStrictEqual(people.map(function (person) { return person.id; }), ['12', '31', '40']);
-  assert.strictEqual(people[0].starred, true);
-  assert.deepStrictEqual(people[2].birthday, { year: null, month: 5, day: 20 });
-  assert.strictEqual(people.unreadable.length, 1);
-  assert.strictEqual(people.unreadable[0].name, 'Сломанный');
+t.test('отметка «не напоминать» берётся из настроек', function () {
+  var marked = birthdays.markMuted(PEOPLE, { people: { 31: { mute: true } } });
+  assert.deepStrictEqual(marked.map(function (p) { return p.muted; }), [false, true, false]);
 });
 
-t.test('близкие: избранные плюс отмеченные, отметка сильнее звёздочки', function () {
-  var people = birthdays.fromRows(rows);
-  var settings = { closeStarred: true, remindDays: 1, people: { '31': { remind: true, days: 3 }, '40': { remind: false } } };
-  var marked = birthdays.markClose(people, settings);
-  var byId = {};
-  marked.forEach(function (person) { byId[person.id] = person; });
-  assert.strictEqual(byId['12'].close, true);
-  assert.strictEqual(byId['12'].days, 1);
-  assert.strictEqual(byId['31'].close, true);
-  assert.strictEqual(byId['31'].days, 3);
-  assert.strictEqual(byId['40'].close, false);
-  settings.closeStarred = false;
-  assert.strictEqual(birthdays.markClose(people, settings)[0].close, false);
-});
-
-t.test('кому напомнить сегодня', function () {
-  var people = birthdays.markClose(birthdays.fromRows(rows), { closeStarred: true, remindDays: 1, people: { '31': { remind: true, days: 3 } } });
-  assert.deepStrictEqual(birthdays.due(people, '2026-11-14').map(function (person) { return person.id; }), ['12']);
-  assert.deepStrictEqual(birthdays.due(people, '2027-02-27').map(function (person) { return person.id; }), ['31']);
-  assert.deepStrictEqual(birthdays.due(people, '2026-11-13'), []);
-});
-
-t.test('текст напоминания: с возрастом и без', function () {
-  var people = birthdays.markClose(birthdays.fromRows(rows), { closeStarred: true, remindDays: 1, people: { '31': { remind: true, days: 3 } } });
-  var anna = birthdays.due(people, '2026-11-14')[0];
-  assert.deepStrictEqual(birthdays.reminder(anna), { title: 'Завтра день рождения', text: 'Аня Петрова — исполняется 30 лет. Подготовить поздравление?' });
-  var petya = birthdays.due(people, '2027-02-27')[0];
-  assert.deepStrictEqual(birthdays.reminder(petya), { title: 'Через 3 дня день рождения', text: 'Петя. Подготовить поздравление?' });
-});
-
-t.test('расписание: ближайшие первыми', function () {
-  var list = birthdays.schedule(birthdays.fromRows(rows), '2026-11-14');
-  assert.deepStrictEqual(list.map(function (person) { return person.id; }), ['12', '31', '40']);
-  assert.strictEqual(list[0].inDays, 1);
+t.test('список: ближайшие первыми, возраст на дату, отметка «поздравлен»', function () {
+  var list = birthdays.schedule(PEOPLE, '2026-11-14', { sent: function (id, day) { return id === '12' && day === '2026-11-15'; } });
+  assert.deepStrictEqual(list.map(function (p) { return p.id + ':' + p.inDays; }), ['12:1', '12:ann:6', '31:108']);
   assert.strictEqual(list[0].age, 30);
+  assert.strictEqual(list[0].sent, true);
+  assert.strictEqual(list[1].sent, false);
 });
 
-t.test('календарь «Дни рождения» как запасной источник', function () {
-  var people = birthdays.fromCalendar([
-    { title: 'День рождения Ани', day: '2026-11-15', calendar: 'Дни рождения' },
-    { title: 'Пётр — день рождения', day: '2027-03-02', calendar: 'Мой' },
-    { title: "Anna's birthday", day: '2026-11-15', calendar: 'Contacts' },
-    { title: 'Встреча', day: '2026-11-16', calendar: 'Мой' }
-  ]);
-  assert.deepStrictEqual(people.map(function (person) { return person.name; }), ['Ани', 'Пётр', 'Anna']);
-  assert.deepStrictEqual(people[0].birthday, { year: null, month: 11, day: 15 });
+t.test('прошедший не поздравленный день рождения держится в списке до lateDays', function () {
+  var none = function () { return false; };
+  var list = birthdays.schedule(PEOPLE, '2026-11-17', { late: 7, sent: none });
+  assert.strictEqual(list[0].id, '12');
+  assert.strictEqual(list[0].inDays, -2);
+  assert.strictEqual(list[0].next, '2026-11-15');
+  var gone = birthdays.schedule(PEOPLE, '2026-11-17', { late: 1, sent: none });
+  assert.strictEqual(gone.filter(function (p) { return p.id === '12'; })[0].inDays, 363);
+  var greeted = birthdays.schedule(PEOPLE, '2026-11-17', { late: 7, sent: function (id, day) { return id === '12' && day === '2026-11-15'; } });
+  assert.strictEqual(greeted.filter(function (p) { return p.id === '12'; })[0].next, '2027-11-15');
+  assert.strictEqual(greeted.filter(function (p) { return p.id === '12'; })[0].sent, true);
 });
 
-t.test('шаблон поздравления без модели', function () {
-  assert.strictEqual(birthdays.template('Аня Петрова', 30), 'Аня, с днём рождения! 30 лет — отличный повод. Желаю здоровья, радости и побольше хороших дней.');
-  assert.ok(birthdays.template('Петя', null).indexOf('лет') < 0);
+t.test('кому напомнить сегодня: ровно за remindDays, не заглушённым и не поздравленным', function () {
+  var people = birthdays.markMuted(PEOPLE, { people: { 31: { mute: true } } });
+  assert.deepStrictEqual(birthdays.due(people, '2026-11-14', 1).map(function (p) { return p.id; }), ['12']);
+  assert.deepStrictEqual(birthdays.due(people, '2026-11-14', 0).map(function (p) { return p.id; }), []);
+  assert.deepStrictEqual(birthdays.due(people, '2026-11-14', 1, function () { return true; }).map(function (p) { return p.id; }), []);
+  assert.deepStrictEqual(birthdays.due(people, '2027-02-23', 7).map(function (p) { return p.id; }), [], 'Петя заглушён');
+});
+
+t.test('текст напоминания', function () {
+  var due = birthdays.schedule(PEOPLE, '2026-11-14', {});
+  assert.deepStrictEqual(birthdays.reminder(due[0]), { title: 'Завтра день рождения', text: 'Аня — исполняется 30 лет' });
+  assert.deepStrictEqual(birthdays.reminder(due[1]), { title: 'Через 6 дней годовщина', text: 'Аня — 6 лет' });
+  assert.deepStrictEqual(birthdays.reminder({ kind: 'other', name: 'Годовщина свадьбы', inDays: 3, age: null }), { title: 'Годовщина свадьбы', text: 'Через 3 дня' });
+});
+
+t.test('шаблон поздравления, когда модели нет', function () {
+  assert.strictEqual(birthdays.template({ name: 'Аня Петрова', kind: 'birthday', age: 30 }),
+    'Аня, с днём рождения! 30 лет — отличный повод. Желаю здоровья, радости и побольше хороших дней.');
+  assert.ok(/с годовщиной/.test(birthdays.template({ name: 'Аня', kind: 'anniversary', age: null })));
+  assert.ok(/Годовщина свадьбы/.test(birthdays.template({ name: 'Годовщина свадьбы', kind: 'other' })));
 });
 
 t.done('birthdays');

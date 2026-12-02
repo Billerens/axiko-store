@@ -2,61 +2,26 @@
 // The screen draws its «Настройки» tab from SCHEMA; every tunable number of the module is here.
 // Pure: runs in node (tests) and in the engine.
 
-/** Occasions that are off until the owner turns them on. */
-var OFF_BY_DEFAULT = ['defender-day', 'womens-day', 'russia-day', 'unity-day', 'mothers-day'];
-
-exports.OFF_BY_DEFAULT = OFF_BY_DEFAULT;
-
 exports.SCHEMA = [
-  { key: 'strength', group: 'Оформление', label: 'Сила декора', type: 'select', def: 'full',
-    options: [['full', 'Полный'], ['color', 'Только цвет'], ['off', 'Выключен']], hint: 'Полный — цвет, украшения и пасхалки.' },
-  { key: 'powerSave', group: 'Оформление', label: 'В режиме энергосбережения', type: 'select', def: 'color',
-    options: [['color', 'Только цвет'], ['full', 'Как обычно'], ['off', 'Без украшений']] },
-  { key: 'motionSeconds', group: 'Оформление', label: 'Движение при открытии экрана', type: 'number', def: 6, min: 0, max: 60, step: 1, unit: 'с',
-    hint: 'Потом украшения стоят неподвижно. 0 — без движения.' },
-  { key: 'particleCount', group: 'Оформление', label: 'Плотность фоновых украшений', type: 'number', def: 28, min: 8, max: 56, step: 4,
-    hint: 'Редкие частицы без повторяющихся узоров. Положение меняется каждый день.' },
-  { key: 'confettiSeconds', group: 'Оформление', label: 'Конфетти в день рождения', type: 'number', def: 4, min: 0, max: 20, step: 1, unit: 'с' },
-  { key: 'confettiPieces', group: 'Оформление', label: 'Конфетти, штук', type: 'number', def: 30, min: 5, max: 80, step: 1 },
-  { key: 'confettiWindowMinutes', group: 'Оформление', label: 'Конфетти показывать после первого открытия', type: 'number', def: 10, min: 1, max: 240, step: 1, unit: 'мин' },
-  { key: 'previewSeconds', group: 'Оформление', label: 'Предпросмотр праздника', type: 'number', def: 30, min: 5, max: 300, step: 5, unit: 'с' },
+  { key: 'remindDays', group: 'Напоминания', label: 'Напоминать', type: 'select', def: 1,
+    options: [[0, 'В сам день'], [1, 'За 1 день'], [3, 'За 3 дня'], [7, 'За 7 дней']] },
+  { key: 'remindTime', group: 'Напоминания', label: 'Время напоминания', type: 'time', def: '19:00' },
+  { key: 'soonDays', group: 'Напоминания', label: 'Сначала показывать ближайшие на', type: 'number', def: 30, min: 7, max: 90, step: 1, unit: 'дн.' },
+  { key: 'lateDays', group: 'Напоминания', label: 'Не поздравленных держать в списке после даты', type: 'number', def: 7, min: 0, max: 30, step: 1, unit: 'дн.' },
 
-  { key: 'off', group: 'Поводы', label: 'Поводы', type: 'list', def: OFF_BY_DEFAULT,
-    hint: 'Какие праздники Axiko отмечает. Свои поводы — на вкладке «Свои поводы».' },
-  { key: 'upcomingDays', group: 'Поводы', label: 'Показывать поводы вперёд на', type: 'number', def: 60, min: 7, max: 400, step: 1, unit: 'дн.' },
-  { key: 'dailyTime', group: 'Поводы', label: 'Время ежедневной проверки', type: 'time', def: '00:05' },
+  { key: 'greetModel', group: 'Поздравление', label: 'Черновик пишет модель', type: 'bool', def: true },
+  { key: 'tone', group: 'Поздравление', label: 'Тон поздравлений', type: 'text', def: 'Тепло, просто, на «ты»', max: 120 },
+  { key: 'toneSample', group: 'Поздравление', label: 'Пример, как вы поздравляете', type: 'area', def: '', max: 400 },
 
-  { key: 'remindDays', group: 'Дни рождения', label: 'Напоминать о днях рождения близких за', type: 'number', def: 1, min: 0, max: 30, step: 1, unit: 'дн.',
-    hint: 'У каждого человека можно задать своё на вкладке «Близкие».' },
-  { key: 'remindTime', group: 'Дни рождения', label: 'Время напоминания', type: 'time', def: '19:00' },
-  { key: 'closeStarred', group: 'Дни рождения', label: 'Близкие — контакты из «Избранного»', type: 'bool', def: true,
-    hint: 'Плюс те, кого вы отметили вручную.' },
-  { key: 'ownerBirthday', group: 'Дни рождения', label: 'Ваша дата рождения', type: 'text', def: '',
-    hint: 'Например, 15.11.1990. Пусто — из вашей карточки в контактах.' },
-  { key: 'greetModel', group: 'Дни рождения', label: 'Поздравления пишет модель', type: 'bool', def: true,
-    hint: 'Выключено — простой шаблон без модели.' },
-  { key: 'greetVoice', group: 'Дни рождения', label: 'Поздравить голосом при первой разблокировке', type: 'bool', def: false },
-  { key: 'draftKeepDays', group: 'Дни рождения', label: 'Хранить черновики поздравлений', type: 'number', def: 365, min: 7, max: 3650, step: 1, unit: 'дн.' },
+  { key: 'ownerBirthday', group: 'Ваш день рождения', label: 'Ваша дата рождения', type: 'text', def: '', max: 20 },
+  { key: 'ownerGreet', group: 'Ваш день рождения', label: 'Поздравлять вас', type: 'bool', def: true },
+  { key: 'ownerTime', group: 'Ваш день рождения', label: 'Время поздравления', type: 'time', def: '09:00' },
 
-  { key: 'awardYearDays', group: 'Ачивки', label: 'Ачивка «Не забыл»: поздравить всех близких за', type: 'number', def: 365, min: 30, max: 730, step: 1, unit: 'дн.',
-    hint: 'Поздравлением считается черновик, подготовленный здесь: модуль сам ничего не отправляет.' },
-  { key: 'awardEarlyDays', group: 'Ачивки', label: 'Черновик вовремя — если сделан не раньше чем за', type: 'number', def: 14, min: 0, max: 60, step: 1, unit: 'дн.',
-    hint: 'До дня рождения или в сам день.' },
-  { key: 'awardMinPeople', group: 'Ачивки', label: 'Близких с днём рождения за это время — хотя бы', type: 'number', def: 3, min: 1, max: 100, step: 1 },
+  { key: 'keepDays', group: 'Хранение', label: 'Хранить отметки и черновики', type: 'number', def: 800, min: 60, max: 3650, step: 1, unit: 'дн.' },
 
-  { key: 'firstSnow', group: 'Первый снег', label: 'Замечать первый снег', type: 'bool', def: true },
-  { key: 'firstSnowAfter', group: 'Первый снег', label: 'Не раньше (ММ-ДД)', type: 'text', def: '10-01' },
-  { key: 'firstSnowUntil', group: 'Первый снег', label: 'Не позже (ММ-ДД)', type: 'text', def: '12-31' },
-  { key: 'firstSnowDays', group: 'Первый снег', label: 'Зимнее оформление после первого снега', type: 'number', def: 3, min: 1, max: 60, step: 1, unit: 'дн.' },
-  { key: 'weatherEveryHours', group: 'Первый снег', label: 'Смотреть погоду не чаще, чем раз в', type: 'number', def: 6, min: 1, max: 48, step: 1, unit: 'ч' },
-  { key: 'weatherMaxAgeMinutes', group: 'Первый снег', label: 'Погода из «Обоев дня» годится, если не старше', type: 'number', def: 180, min: 10, max: 1440, step: 10, unit: 'мин' },
-  { key: 'weatherCity', group: 'Первый снег', label: 'Город для погоды', type: 'text', def: '',
-    hint: 'Нужен, если нет модуля «Обои дня» и доступа к местоположению.' },
-
-  { key: 'memoryLine', group: 'Ассистент', label: 'Говорить ассистенту о поводе дня', type: 'bool', def: false,
-    hint: 'В дни поводов модуль пишет одну строку в память ассистента (agent/memory.md) и убирает её на следующий день.' },
-  { key: 'aprilJoke', group: 'Ассистент', label: 'Шутка 1 апреля', type: 'bool', def: true,
-    hint: 'Одна безобидная шутка в первом ответе дня. Работает, только если включено «Говорить ассистенту о поводе дня».' }
+  { key: 'awardYearDays', group: 'Ачивки', label: 'Ачивка «Не забыл»: поздравить всех за', type: 'number', def: 365, min: 30, max: 730, step: 1, unit: 'дн.' },
+  { key: 'awardEarlyDays', group: 'Ачивки', label: 'Поздравление вовремя — не раньше чем за', type: 'number', def: 14, min: 0, max: 60, step: 1, unit: 'дн.' },
+  { key: 'awardMinPeople', group: 'Ачивки', label: 'Людей с датой за это время — хотя бы', type: 'number', def: 3, min: 1, max: 100, step: 1 }
 ];
 
 function byKey() {
@@ -84,25 +49,16 @@ function time(value, fallback) {
   return (hours < 10 ? '0' : '') + hours + ':' + found[2];
 }
 
-function monthDay(value, fallback) {
-  var found = /^(\d{1,2})-(\d{1,2})$/.exec(String(value || '').trim());
-  if (!found) return fallback;
-  var month = Number(found[1]);
-  var day = Number(found[2]);
-  if (month < 1 || month > 12 || day < 1 || day > 31) return fallback;
-  return (month < 10 ? '0' : '') + month + '-' + (day < 10 ? '0' : '') + day;
-}
-
+/** The owner's marks by person: { mute: true } and the name for the screen. An old `remind: false` means mute. */
 function people(value) {
   var out = {};
   if (!value || typeof value !== 'object') return out;
   Object.keys(value).forEach(function (id) {
     var mark = value[id] || {};
     var clean = {};
-    if (typeof mark.remind === 'boolean') clean.remind = mark.remind;
-    if (typeof mark.days === 'number' && isFinite(mark.days)) clean.days = Math.max(0, Math.min(30, Math.round(mark.days)));
+    if (mark.mute === true || mark.remind === false) clean.mute = true;
     if (mark.name) clean.name = String(mark.name).slice(0, 120);
-    out[String(id)] = clean;
+    if (clean.mute) out[String(id)] = clean;
   });
   return out;
 }
@@ -128,18 +84,12 @@ exports.normalize = function (raw) {
     } else if (item.type === 'time') {
       out[key] = time(value, item.def);
     } else if (item.type === 'select') {
-      if (item.options.some(function (option) { return option[0] === value; })) out[key] = value;
-    } else if (item.type === 'list') {
-      var list = Array.isArray(value) ? value : String(value).split(',');
-      out[key] = list.map(function (entry) { return String(entry).trim(); }).filter(function (entry, index, all) {
-        return entry && all.indexOf(entry) === index;
-      });
+      var chosen = item.options.filter(function (option) { return String(option[0]) === String(value); })[0];
+      if (chosen) out[key] = chosen[0];
     } else {
-      out[key] = String(value).trim().slice(0, 200);
+      out[key] = String(value).trim().slice(0, item.max || 200);
     }
   });
-  out.firstSnowAfter = monthDay(out.firstSnowAfter, '10-01');
-  out.firstSnowUntil = monthDay(out.firstSnowUntil, '12-31');
   out.people = people(raw.people);
   return out;
 };

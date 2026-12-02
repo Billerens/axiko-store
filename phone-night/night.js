@@ -304,6 +304,44 @@ exports.foregroundServices = function (events, window) {
     .sort(function (a, b) { return b.ms - a.ms; });
 };
 
+/**
+ * Time in the foreground per package inside the window, owner's sessions or not: from the app
+ * coming to the front to its pause or the screen going off. Launchers (skip) are not counted.
+ * -> [{ pkg, ms, opens }] longest first
+ */
+exports.frontTime = function (events, window, skip) {
+  var ignore = {};
+  (skip || []).forEach(function (pkg) { ignore[pkg] = true; });
+  var open = {};
+  var total = {};
+  function close(pkg, time) {
+    if (open[pkg] === undefined) return;
+    var a = Math.max(open[pkg], window.from);
+    var b = Math.min(time, window.to);
+    if (b > a) {
+      total[pkg] = total[pkg] || { pkg: pkg, ms: 0, opens: 0 };
+      total[pkg].ms += b - a;
+    }
+    delete open[pkg];
+  }
+  (events || []).forEach(function (event) {
+    if (event.at > window.to) return;
+    if (event.kind === 'resumed' && event.package && !ignore[event.package]) {
+      if (open[event.package] === undefined) open[event.package] = event.at;
+      if (event.at >= window.from) {
+        total[event.package] = total[event.package] || { pkg: event.package, ms: 0, opens: 0 };
+        total[event.package].opens++;
+      }
+    } else if (event.kind === 'paused' && event.package) {
+      close(event.package, event.at);
+    } else if (event.kind === 'screen_off') {
+      Object.keys(open).forEach(function (pkg) { close(pkg, event.at); });
+    }
+  });
+  Object.keys(open).forEach(function (pkg) { close(pkg, window.to); });
+  return Object.keys(total).map(function (pkg) { return total[pkg]; }).sort(function (a, b) { return b.ms - a.ms || b.opens - a.opens; });
+};
+
 /** Which app a uid is: the apps map from the engine, else the system / tethering / removed groups. */
 function appOfUid(uid, apps) {
   var known = apps && apps.byUid ? apps.byUid[uid] : null;
@@ -400,7 +438,15 @@ exports.buildFacts = function (input, s) {
   } else if (evening && morning && evening.battery !== null && evening.battery !== undefined && morning.battery !== null && morning.battery !== undefined) {
     battery = { start: evening.battery, end: morning.battery, source: 'battery', from: evening.at, to: morning.at };
   }
+  // The module's own samples of the night (kind 'battery'): the level and the charging.
+  var samples = events.filter(function (event) {
+    return event.kind === 'battery' && inside(event.at) && event.extra && typeof event.extra.level === 'number';
+  }).map(function (event) { return { at: event.at, level: event.extra.level, charging: Boolean(event.extra.charging) }; });
+  if (!battery && samples.length >= 2) {
+    battery = { start: samples[0].level, end: samples[samples.length - 1].level, source: 'samples', from: samples[0].at, to: samples[samples.length - 1].at };
+  }
   if (battery) {
+    battery.samples = samples.length;
     battery.drop = battery.start - battery.end;
     var plugged = [];
     if (history) {
@@ -412,7 +458,7 @@ exports.buildFacts = function (input, s) {
     } else {
       var on = evening && evening.charging ? window.from : null;
       events.forEach(function (event) {
-        if (event.kind !== 'power' || !inside(event.at)) return;
+        if ((event.kind !== 'power' && event.kind !== 'battery') || !inside(event.at)) return;
         var charging = event.extra && event.extra.charging;
         if (charging && on === null) on = event.at;
         if (!charging && on !== null) { plugged.push({ from: on, to: event.at }); on = null; }
@@ -445,6 +491,12 @@ exports.buildFacts = function (input, s) {
     facts.batteryPoints.push({ at: window.from, level: hStart });
     (history.points || []).forEach(function (point) { if (point.at > window.from && point.at < window.to) facts.batteryPoints.push(point); });
     facts.batteryPoints.push({ at: window.to, level: hEnd });
+  } else if (battery && samples.length) {
+    facts.batteryPoints.push({ at: battery.from, level: battery.start });
+    samples.forEach(function (point) {
+      if (point.at > battery.from && point.at < battery.to) facts.batteryPoints.push({ at: point.at, level: point.level });
+    });
+    facts.batteryPoints.push({ at: battery.to, level: battery.end });
   }
 
   // Screen and unlocks.
@@ -665,6 +717,16 @@ exports.buildFacts = function (input, s) {
   var offline = events.filter(function (event) { return event.kind === 'network' && inside(event.at) && event.extra && event.extra.online === false; });
   facts.network = { offline: offline.length };
 
+  // The apps in front at night (the owner's sessions or not) and what the battery did meanwhile.
+  var usageOk = input.usage ? input.usage.ok : true;
+  var fronts = exports.frontTime(events, window, s.launchers).filter(function (row) { return !hidden[row.pkg] && row.pkg !== input.selfPkg; });
+  facts.front = usageOk ? {
+    ok: true, note: '',
+    top: fronts.filter(function (row) { return row.ms >= 60000; }).slice(0, top)
+      .map(function (row) { return { app: appOfPkg(row.pkg, null, apps).app, pkg: row.pkg, minutes: Math.round(row.ms / 60000), opens: row.opens }; })
+  } : { ok: false, note: input.usage && input.usage.note ? input.usage.note : 'нет статистики использования', top: [] };
+  facts.drain = drainOf(facts, events, window, s, apps, hidden, input.selfPkg);
+
   // Gaps of the live journal (Axiko was restarted during the night).
   facts.gaps = events.filter(function (event) { return event.kind === 'axiko_start' && inside(event.at); }).map(function (event) { return event.at; });
 
@@ -676,8 +738,81 @@ exports.buildFacts = function (input, s) {
   facts.quiet = linked.quiet;
   facts.dayFocus = linked.dayFocus;
 
+  facts.culprit = exports.pickCulprit(facts, s, input.selfPkg);
   facts.marks = exports.marks(events, history, facts, apps, s);
   return facts;
+};
+
+/**
+ * Where the battery fell fastest: the segment between two levels (the history's or the samples')
+ * with the biggest drop outside the charger, and the apps that worked in it.
+ * -> { ok, source, from, to, drop, perHour, apps: [{ app, pkg, minutes }] }
+ */
+function drainOf(facts, events, window, s, apps, hidden, selfPkg) {
+  var points = facts.batteryPoints || [];
+  var b = facts.battery;
+  if (!b || points.length < 3) return { ok: false, note: 'мало снимков батареи за ночь' };
+  var plugged = b.charging && b.charging.parts ? b.charging.parts : [];
+  var best = null;
+  for (var i = 1; i < points.length; i++) {
+    var a = points[i - 1];
+    var z = points[i];
+    var drop = a.level - z.level;
+    if (drop < s.drainMinPercent || z.at <= a.at) continue;
+    var onCharger = plugged.some(function (part) { return a.at < part.to && z.at > part.from; });
+    if (onCharger) continue;
+    if (!best || drop > best.drop || (drop === best.drop && z.at - a.at > best.to - best.from)) best = { from: a.at, to: z.at, drop: drop };
+  }
+  if (!best) return { ok: false, note: 'батарея нигде не падала быстро' };
+  var span = { from: best.from, to: best.to };
+  var busy = {};
+  exports.frontTime(events, span, s.launchers).forEach(function (row) { busy[row.pkg] = (busy[row.pkg] || 0) + row.ms; });
+  exports.foregroundServices(events, span).forEach(function (row) { busy[row.pkg] = (busy[row.pkg] || 0) + row.ms; });
+  var rows = Object.keys(busy).filter(function (pkg) { return !hidden[pkg] && pkg !== selfPkg && busy[pkg] >= 60000; })
+    .sort(function (x, y) { return busy[y] - busy[x]; }).slice(0, 2)
+    .map(function (pkg) { return { app: appOfPkg(pkg, null, apps).app, pkg: pkg, minutes: Math.round(busy[pkg] / 60000) }; });
+  var hours = (best.to - best.from) / 36e5;
+  return {
+    ok: true, source: b.source === 'history' ? 'history' : 'samples', from: best.from, to: best.to, drop: best.drop,
+    perHour: Math.round(best.drop / hours * 10) / 10, apps: rows
+  };
+}
+
+/**
+ * The app to blame, by the strongest evidence there is: Android's own power estimate, wake-ups
+ * over the threshold, who worked while the battery fell fastest, the longest foreground service,
+ * the longest time in front, the most traffic. null when nothing stands out.
+ * -> { app, pkg, kind, value, minutes, why }
+ */
+exports.pickCulprit = function (facts, s, selfPkg) {
+  var skip = function (row) { return !row || !row.pkg || row.pkg === selfPkg; };
+  var minutes = function (n) { return n + ' ' + plural(n, 'минуту', 'минуты', 'минут'); };
+  var power = facts.cpu && facts.cpu.ok && facts.cpu.power ? facts.cpu.power[0] : null;
+  if (!skip(power)) return { app: power.app, pkg: power.pkg, kind: 'power', value: power.mah, why: 'По оценке Android израсходовал около ' + power.mah + ' мА·ч' };
+  var wake = facts.wakers && facts.wakers.ok ? (facts.wakers.top || []).filter(function (row) { return row.key !== 'system'; })[0] : null;
+  if (!skip(wake) && wake.wakeups >= s.wakeupThreshold) {
+    return { app: wake.app, pkg: wake.pkg, kind: 'wakeups', value: wake.wakeups, why: 'Будил телефон ' + wake.wakeups + ' ' + plural(wake.wakeups, 'раз', 'раза', 'раз') };
+  }
+  var drained = facts.drain && facts.drain.ok ? facts.drain.apps[0] : null;
+  if (!skip(drained) && drained.minutes >= s.culpritMinutes) {
+    return { app: drained.app, pkg: drained.pkg, kind: 'drain', value: drained.minutes, minutes: drained.minutes,
+      why: 'Работал ' + minutes(drained.minutes) + ', пока батарея таяла быстрее всего' };
+  }
+  var service = (facts.foreground || [])[0];
+  if (!skip(service) && service.minutes >= s.culpritMinutes) {
+    return { app: service.app, pkg: service.pkg, kind: 'service', value: service.minutes, minutes: service.minutes,
+      why: 'Работал в фоне ' + minutes(service.minutes) };
+  }
+  var front = facts.front && facts.front.ok ? facts.front.top[0] : null;
+  if (!skip(front) && front.minutes >= s.culpritMinutes) {
+    return { app: front.app, pkg: front.pkg, kind: 'front', value: front.minutes, minutes: front.minutes,
+      why: 'Был на экране ' + minutes(front.minutes) };
+  }
+  var traffic = facts.traffic && facts.traffic.ok ? facts.traffic.top[0] : null;
+  if (!skip(traffic) && s.trafficMb > 0 && traffic.mb >= s.trafficMb) {
+    return { app: traffic.app, pkg: traffic.pkg, kind: 'traffic', value: traffic.mb, why: 'Больше всех ходил в сеть: около ' + mbText(traffic.mb) + ' МБ' };
+  }
+  return null;
 };
 
 // ---- the neighbours ---------------------------------------------------------------------------------
@@ -888,6 +1023,21 @@ exports.templateReport = function (facts, s) {
       add('wakers', 'Будила только сама система: ' + times(system.wakeups) + ' будильниками.', w.source);
     }
   }
+  var dr = facts.drain;
+  if (dr && dr.ok) {
+    add('drain', 'Быстрее всего батарея таяла с ' + hhmm(dr.from) + ' до ' + hhmm(dr.to) + ': −' + dr.drop + '%, около ' + String(dr.perHour).replace('.', ',') + '% в час' +
+      (dr.apps.length ? '; в это время работали ' + dr.apps.map(function (row) { return quote(row.app) + ' (' + exports.duration(row.minutes * 60000) + ')'; }).join(', ') : '') + '.',
+    dr.source === 'history' ? 'history' : 'samples');
+  }
+  var svc = (facts.foreground || [])[0];
+  if (svc && svc.minutes >= s.culpritMinutes) {
+    add('service', 'Дольше всех работал в фоне: ' + quote(svc.app) + ' — ' + exports.duration(svc.minutes * 60000) + ' службой' +
+      (svc.starts > 1 ? ', запусков ' + svc.starts : '') + '.', 'usage');
+  }
+  var fr = facts.front && facts.front.ok ? facts.front.top[0] : null;
+  if (fr && fr.minutes >= s.culpritMinutes) {
+    add('front', 'Дольше всех на экране: ' + quote(fr.app) + ' — ' + exports.duration(fr.minutes * 60000) + ', открытий ' + fr.opens + '.', 'usage');
+  }
   var sc = facts.screen;
   var screenText = 'Экран включался ' + sc.on + ' ' + plural(sc.on, 'раз', 'раза', 'раз') + ', разблокировок ' + sc.unlocks;
   var owner = facts.owner;
@@ -971,6 +1121,7 @@ exports.templateReport = function (facts, s) {
 
 var SOURCE_TEXT = {
   battery: 'снимки батареи вечером и утром (ACTION_BATTERY_CHANGED)',
+  samples: 'уровень батареи, который модуль снимал сам за ночь (BatteryManager)',
   history: 'лента батареи: dumpsys batterystats --history',
   alarm: 'dumpsys alarm, разница вечер–утро',
   screen: 'журнал экрана Axiko и UsageStatsManager',
@@ -1016,6 +1167,7 @@ exports.whence = function (template, facts, story) {
 var MF_KEYS = {
   battery: 'battery', reboots: 'reboot', wakers: 'wakers', tip: 'wakers', screen: 'owner', ownerSessions: 'owner',
   notifications: 'notifications', notificationsTotal: 'notifications', traffic: 'traffic', trafficTotalMb: 'traffic',
+  drain: 'drain', foregroundServices: 'service', frontApps: 'front', culprit: 'culprit',
   doze: 'doze', jobs: 'jobs', cpu: 'cpu', powerEstimate: 'power', exemptFromDoze: 'exempt', networkLost: 'network',
   fellAsleep: 'asleep', nightPlay: 'play', nightPurchases: 'purchases', focusQuiet: 'quiet', dayFocus: 'focusDay', habitMarked: 'habit'
 };
@@ -1023,6 +1175,7 @@ var MF_KEYS = {
 var KEY_WORDS = [
   [/батаре|заряд|%/i, 'battery'], [/перезагру/i, 'reboot'], [/будил|пробужд|будильник/i, 'wakers'],
   [/экран|разблок|брали телефон/i, 'owner'], [/уведомлен/i, 'notifications'], [/трафик|\d\s*мб|мегабайт|в сеть/i, 'traffic'],
+  [/таяла|таял|быстрее всего батаре/i, 'drain'], [/в фоне|служб/i, 'service'], [/на экране|переднем плане/i, 'front'], [/виновник/i, 'culprit'],
   [/doze|спячк|глубок/i, 'doze'], [/фонов\S* задан/i, 'jobs'], [/процессор|wakelock/i, 'cpu'], [/ма·?ч|оценк\S* расход/i, 'power'],
   [/освобожд/i, 'exempt'], [/сеть пропада|без сети/i, 'network'], [/уснул|засыпа|засну/i, 'asleep'], [/играл|игр[аеуы](?![а-яё])|игрой/i, 'play'],
   [/покупк|купил|потрат/i, 'purchases'], [/не беспокоить/i, 'quiet'], [/отвлека|отвлечь|днём в фокусе/i, 'focusDay'], [/привычк/i, 'habit']
@@ -1044,6 +1197,7 @@ exports.storySources = function (story, template, facts) {
   var fallback = {
     battery: facts.battery && facts.battery.source ? facts.battery.source : 'battery', reboot: 'boot',
     wakers: facts.wakers && facts.wakers.source ? facts.wakers.source : 'alarm', owner: 'screen',
+    drain: facts.drain && facts.drain.source ? facts.drain.source : 'samples', service: 'usage', front: 'usage', culprit: 'usage',
     notifications: facts.notifications && facts.notifications.source === 'usage' ? 'usage' : 'live', traffic: 'netstats',
     doze: 'history', jobs: facts.jobs && facts.jobs.source ? facts.jobs.source : 'jobscheduler', cpu: 'checkin', power: 'checkin',
     exempt: 'deviceidle', network: 'live', asleep: 'series', play: 'games', purchases: 'spending', quiet: 'focus',
@@ -1108,7 +1262,7 @@ exports.tipText = function (tip, s) {
     plural(tip.nights, 'ночь', 'ночи', 'ночей') + ' подряд. Ограничить ему фоновую работу?';
 };
 
-var NOTICE_ORDER = ['battery', 'reboot', 'wakers', 'owner', 'notifications', 'traffic', 'cpu', 'power', 'doze', 'jobs', 'network',
+var NOTICE_ORDER = ['battery', 'reboot', 'wakers', 'owner', 'drain', 'service', 'notifications', 'traffic', 'cpu', 'power', 'doze', 'jobs', 'network',
   'quiet', 'asleep', 'play', 'purchases', 'habit'];
 // The owner's own life: not in a notification others may see, unless ownerInNotice.
 var OWNER_KEYS = ['asleep', 'play', 'purchases', 'habit'];
@@ -1173,6 +1327,19 @@ exports.modelFacts = function (facts) {
       apps: facts.cpu.power.map(function (row) { return { app: row.app, mah: row.mah }; })
     };
   }
+  if (facts.drain && facts.drain.ok) {
+    out.drain = {
+      from: hhmm(facts.drain.from), to: hhmm(facts.drain.to), percent: facts.drain.drop, perHour: facts.drain.perHour,
+      apps: facts.drain.apps.map(function (row) { return { app: row.app, minutes: row.minutes }; })
+    };
+  }
+  if (facts.foreground && facts.foreground.length) {
+    out.foregroundServices = facts.foreground.map(function (row) { return { app: row.app, minutes: row.minutes, starts: row.starts }; });
+  }
+  if (facts.front && facts.front.ok && facts.front.top.length) {
+    out.frontApps = facts.front.top.map(function (row) { return { app: row.app, minutes: row.minutes, opens: row.opens }; });
+  }
+  if (facts.culprit) out.culprit = { app: facts.culprit.app, reason: facts.culprit.why };
   if (facts.reboots.length) {
     out.reboots = facts.reboots.map(function (reboot) {
       var row = { at: hhmm(reboot.at), kind: exports.bootWord(reboot.kind) };
@@ -1231,7 +1398,8 @@ exports.storyPrompt = function (mf, style, s, errors) {
     '- Во всём рассказе не больше ' + s.storySentences + ' предложений. Без эмодзи. По-русски.\n' +
     '- Если говоришь о расходе батареи приложениями (powerEstimate, мА·ч) — прямо скажи, что это приблизительная оценка самого Android.\n' +
     'Ответ — только JSON: {"headline": "короткий заголовок", "lines": ["предложение", "…"], "tip": "совет или пустая строка"}. ' +
-    'Совет — только если в фактах есть tip: предложи ограничить фоновую работу этого приложения.';
+    'Совет — только если в фактах есть tip: предложи ограничить фоновую работу этого приложения. ' +
+    'Если в фактах есть culprit — назови это приложение главным виновником ночи и перескажи reason, не меняя чисел.';
   var prompt = 'Факты о ночи (JSON):\n' + JSON.stringify(mf, null, 1);
   if (errors && errors.length) {
     prompt += '\n\nПрошлый ответ не прошёл проверку: ' + errors.join('; ') + '. Напиши заново, только по фактам.';

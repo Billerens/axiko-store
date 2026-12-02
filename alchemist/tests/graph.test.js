@@ -22,10 +22,16 @@ function newItem(pair, result, more) {
   return Object.assign({ pair, kind: 'new', result, desc: 'Описание для проверки', category: 'вещество', glyph: 'blob', colors: [3, 7] }, more || {});
 }
 
-test('ручной набор: 92 элемента, 91 рецепт, ступени по таблице, дерево целое', () => {
+test('ручной набор: не меньше 300 элементов и 400 рецептов, ступени по таблице, дерево целое', () => {
   const c = sim.content();
-  assert.strictEqual(c.elements.filter((e) => e.src === 'base').length, 92);
-  assert.strictEqual(c.recipes.filter((r) => r.src === 'base').length, 91);
+  assert.ok(c.elements.filter((e) => e.src === 'base').length >= 300, 'элементов набора');
+  assert.ok(c.recipes.filter((r) => r.src === 'base').length >= 400, 'рецептов набора');
+  assert.ok(c.triples.length >= 12, 'троек');
+  // The first 92 elements and 91 recipes are the original set: saves refer to them.
+  assert.deepStrictEqual(c.elements.slice(0, 4).map((e) => e.key), ['огонь', 'вода', 'земля', 'воздух']);
+  assert.strictEqual(c.elements[91].key, 'свеча');
+  assert.strictEqual(c.recipes[0].r, 'пар');
+  assert.strictEqual(c.recipes[90].r, 'свет');
   assert.strictEqual(c.recipes.filter((r) => r.src === 'ether').length, 11);
   const t = sim.tree();
   const tiers = { 'пар': 1, 'гейзер': 2, 'стекло': 3, 'колба': 4, 'солнце': 5, 'книга': 6, 'поезд': 7, 'метро': 8, 'хлеб': 9, 'свеча': 9 };
@@ -78,16 +84,16 @@ test('плохие ответы: латиница, дубль, почти дуб
   const why = (item) => sim.validateAnswer(t, item, o).why || '';
   assert.ok(/кириллица/.test(why(newItem('вода+пар', 'Steam'))));
   assert.ok(/не спрашивали/.test(why({ pair: 'огонь+пар', kind: 'none' })), 'чужая пара');
-  assert.ok(/нет ингредиента/.test(why({ pair: 'вода+единорог', kind: 'none' })));
+  assert.ok(/нет ингредиента/.test(why({ pair: 'вода+нептуний', kind: 'none' })));
   assert.ok(/не читается/.test(why({ pair: 'вода', kind: 'none' })));
   assert.ok(/стихия/.test(why({ pair: 'вода+пар', kind: 'existing', result: 'Вода' })));
   assert.ok(/ингредиент/.test(why({ pair: 'вода+пар', kind: 'existing', result: 'Пар' })));
   assert.ok(/цикл/.test(why({ pair: 'ветер+гора', kind: 'existing', result: 'Камень' })));
   assert.ok(/уже есть рецепт/.test(why(Object.assign({}, newItem('вода+лава', 'Базальт')))), 'пара с рецептом ручного набора');
   assert.ok(/запрещённое/.test(why(newItem('вода+пар', 'Святой пар'))));
-  assert.ok(/категория/.test(why(newItem('вода+пар', 'Туман', { category: 'магия' }))));
-  assert.ok(/глиф/.test(why(newItem('вода+пар', 'Туман', { glyph: 'dragon' }))));
-  assert.ok(/цвет/.test(why(newItem('вода+пар', 'Туман', { colors: [3, 99] }))));
+  assert.ok(/категория/.test(why(newItem('вода+пар', 'Дымка', { category: 'магия' }))));
+  assert.ok(/глиф/.test(why(newItem('вода+пар', 'Дымка', { glyph: 'dragon' }))));
+  assert.ok(/цвет/.test(why(newItem('вода+пар', 'Дымка', { colors: [3, 99] }))));
   assert.ok(/вид ответа/.test(why({ pair: 'вода+пар', kind: 'maybe' })));
   assert.ok(/a и b/.test(why({ pair: 'вода+пар', a: 'Вода', b: 'Огонь', kind: 'none' })));
   // Exact duplicate: becomes «existing».
@@ -105,7 +111,7 @@ test('плохие ответы: латиница, дубль, почти дуб
   assert.strictEqual(near2.action, 'quarantine');
   assert.strictEqual(near2.like, 'кирпич');
   // A good one, with the description cut to 120 at a word.
-  const good = sim.validateAnswer(t, newItem('вода+пар', 'Туман', { desc: 'Белая пелена над водой '.repeat(10), category: 'погода', glyph: 'cloud' }), o);
+  const good = sim.validateAnswer(t, newItem('вода+пар', 'Дымка', { desc: 'Белая пелена над водой '.repeat(10), category: 'погода', glyph: 'cloud' }), o);
   assert.strictEqual(good.action, 'recipe');
   assert.strictEqual(good.el.tier, 2);
   assert.ok(good.el.desc.length <= 120, good.el.desc.length);
@@ -123,9 +129,9 @@ function pairsOf(text) {
   return out;
 }
 
-const NAMES = ['Туман', 'Морская пена', 'Иней', 'Роса', 'Ракушка', 'Янтарь', 'Мох', 'Гончар', 'Фонарь', 'Пряжа', 'Кузница', 'Плот',
-  'Компас', 'Колокол', 'Мельница', 'Корзина', 'Свирель', 'Пастух', 'Улей', 'Сыр', 'Варенье', 'Перо', 'Гнездо', 'Маяк', 'Ткач',
-  'Каравай', 'Подкова', 'Клад', 'Сундук', 'Скала', 'Овраг', 'Ручей', 'Пруд', 'Болото', 'Тростник', 'Камыш', 'Лодка', 'Весло', 'Сеть', 'Улов'];
+const NAMES = ['Дымка', 'Морская пена', 'Изморозь', 'Капель', 'Ракушка', 'Смола', 'Лишайник', 'Гончар', 'Фонарь', 'Пряжа', 'Мастерская', 'Плот',
+  'Астролябия', 'Набат', 'Жернова', 'Корзина', 'Свирель', 'Пастух', 'Борть', 'Простокваша', 'Повидло', 'Пух', 'Логово', 'Бакен', 'Ткач',
+  'Каравай', 'Стремя', 'Тайник', 'Сундук', 'Скала', 'Балка', 'Протока', 'Заводь', 'Топь', 'Тростник', 'Камыш', 'Челнок', 'Шест', 'Бредень', 'Улов'];
 
 let seenSent = null;
 
@@ -197,9 +203,9 @@ test('40 новых элементов в пачке: принято 15, ост�
   syncWith(t.list.filter((e) => e.tier <= 4).map((e) => e.key));
   const pairs = pairsOf(promptOf());
   assert.ok(pairs.length >= 40, 'пар ' + pairs.length);
-  const names = ['Арфа', 'Бочка', 'Валун', 'Гвоздь', 'Дудка', 'Ежевика', 'Жёлудь', 'Зонт', 'Изба', 'Йогурт', 'Кадка', 'Лапоть', 'Мост',
-    'Невод', 'Обруч', 'Пила', 'Рогатка', 'Самовар', 'Топор', 'Утюг', 'Фляга', 'Хомут', 'Цепь', 'Чайник', 'Шалаш', 'Щит', 'Эхо', 'Юла',
-    'Ярмарка', 'Брусника', 'Вьюга', 'Горшок', 'Дятел', 'Ёрш', 'Зола', 'Иголка', 'Кисель', 'Лукошко', 'Метла', 'Ножницы'];
+  const names = ['Арфа', 'Бочка', 'Валун', 'Скоба', 'Дудка', 'Ежевика', 'Жёлудь', 'Зонт', 'Изба', 'Йогурт', 'Кадка', 'Лапоть', 'Паром',
+    'Невод', 'Обруч', 'Рубанок', 'Рогатка', 'Самовар', 'Тесак', 'Утюг', 'Фляга', 'Хомут', 'Поводок', 'Чайник', 'Шалаш', 'Заслон', 'Эхо', 'Юла',
+    'Ярмарка', 'Брусника', 'Вьюга', 'Крынка', 'Дятел', 'Ёрш', 'Зола', 'Иголка', 'Кисель', 'Лукошко', 'Метла', 'Стамеска'];
   env.shell.ai = () => ({ items: pairs.slice(0, 40).map((k, i) => newItem(k, names[i])) });
   const before = JSON.parse(env.files.read('data/games/alchemist/graph.json')).elements.length;
   const r = w.graph().fill(false);
@@ -318,6 +324,61 @@ test('три состояния пары без сети: рецепт из за
   // The queue reaches the next request first.
   w.graph().sync(sim.seenOf(state));
   assert.strictEqual(pairsOf(promptOf()).filter((k) => !/^проверка/.test(k))[0], 'огонь+пар');
+});
+
+test('набор: все элементы достижимы от стихий, нет дублей пар и висячих id, цепи в 6–10 шагов', () => {
+  const c = sim.content();
+  const els = {};
+  c.elements.forEach((e) => {
+    assert.ok(!els[e.key], 'ключ дважды: ' + e.key);
+    els[e.key] = e;
+    assert.strictEqual(e.key, sim.compareKey(e.name), 'ключ по имени: ' + e.key);
+  });
+  const all = c.recipes.map((r) => [r.a, r.b].sort()).concat(c.triples.map((r) => r.parts.slice().sort()));
+  const results = c.recipes.map((r) => r.r).concat(c.triples.map((r) => r.r));
+  const seen = {};
+  all.forEach((ins, i) => {
+    const k = ins.join('+');
+    assert.ok(!seen[k], 'дубль пары: ' + k);
+    seen[k] = true;
+    ins.forEach((id) => assert.ok(els[id], 'висячий ингредиент ' + id + ' в ' + k));
+    assert.ok(els[results[i]], 'висячий результат ' + results[i] + ' у ' + k);
+    assert.ok(!ins.includes(results[i]), 'результат среди ингредиентов: ' + k);
+  });
+  // Reachable from the four elements, and the longest chain of steps (the tier is the depth).
+  const reach = {};
+  c.elements.filter((e) => e.tier === 0).forEach((e) => { reach[e.key] = true; });
+  for (let grew = true; grew;) {
+    grew = false;
+    all.forEach((ins, i) => {
+      if (!reach[results[i]] && ins.every((id) => reach[id])) { reach[results[i]] = true; grew = true; }
+    });
+  }
+  c.elements.forEach((e) => {
+    assert.ok(reach[e.key], 'недостижим от стихий: ' + e.key);
+    if (e.tier > 0) assert.ok(results.indexOf(e.key) >= 0, 'нет рецепта: ' + e.key);
+  });
+  // Only the tiers of ether and void are outside the plain set: the element made by them needs them.
+  const deep = c.elements.filter((e) => e.src === 'base' && e.tier >= 6).length;
+  assert.ok(deep >= 150, 'элементов ступени 6 и глубже: ' + deep);
+  assert.ok(Math.max.apply(null, c.elements.map((e) => e.tier)) >= 10, 'цепи не короче 10 шагов');
+  // Every branch has its elements, with the description and a glyph of its category.
+  const cats = {};
+  c.categories.forEach((k) => { cats[k.id] = k; });
+  const perCat = {};
+  c.elements.forEach((e, i) => {
+    assert.ok(cats[e.cat], 'категория ' + e.cat + ' у ' + e.key);
+    assert.ok(cats[e.cat].glyphs.indexOf(e.glyph) >= 0 || i < 122, 'глиф не из категории: ' + e.key);
+    assert.ok(e.desc && e.desc.length <= x.cfg['desc.max'], 'описание: ' + e.key);
+    assert.ok(e.colors.length === 2 && e.colors.every((n) => n >= 0 && n < c.palette.length), 'цвета: ' + e.key);
+    perCat[e.cat] = (perCat[e.cat] || 0) + 1;
+  });
+  for (const id in cats) assert.ok(perCat[id] >= 5, 'в ветке «' + id + '» мало элементов: ' + perCat[id]);
+  // Names: nothing banned, and no two elements the model could not tell apart.
+  c.elements.forEach((e) => c.banned.forEach((b) => assert.ok(e.key.indexOf(b) < 0, 'запрещённое в ' + e.key)));
+  const r = sim.checkTree(c, null, x.cfg);
+  assert.deepStrictEqual(r.problems, []);
+  assert.ok(r.near.length <= 12, 'почти дублей в наборе: ' + r.near.map((n) => n.join(' / ')).join('; '));
 });
 
 test('тройки: ключ — тройка, до 50 камней закрыто, после — рецепт набора', () => {

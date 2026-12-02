@@ -146,6 +146,37 @@ test('выросшее дерево (400 элементов модели): пе�
   }
 });
 
+test('находка модели: награда ×reward.modelMult, метка «Новое» в Книге до просмотра', () => {
+  const live = sim.graph();
+  const now = Date.UTC(2026, 10, 2, 8);
+  const model = { elements: [{ key: 'проверочный дым', name: 'Проверочный дым', tier: 3, cat: 'вещество', glyph: 'blob', colors: [1, 2], desc: 'Серый дым для проверки' }],
+    recipes: [{ k: 'гора+пар', r: 'проверочный дым', at: now, by: 'test' }] };
+  try {
+    sim.setGraph(model);
+    assert.deepStrictEqual(sim.checkTree(sim.content(), model, cfg).problems, []);
+    const st = Core.newState(game, sim, ctxOf(x, now, Rng.make(2)));
+    const hand = Core.clone(st);
+    ['гора', 'пар'].forEach((k) => { st.meta.book[k] = now; st.run.store[k] = 5; hand.meta.book[k] = now; hand.run.store[k] = 5; });
+    const d = sim.discover(st, cfg, 'проверочный дым', now, 1);
+    assert.strictEqual(d.model, true);
+    // The same tier from the hand-made set pays the base reward, the model's find pays more by the config.
+    const e = sim.discover(hand, cfg, 'кирпич', now, 1);
+    const baseReward = cfg['reward.base'] * Math.pow(cfg['reward.growth'], 3);
+    assert.ok(Math.abs(d.reward - baseReward * cfg['reward.modelMult']) < 1e-6, 'награда ' + d.reward);
+    assert.ok(cfg['reward.modelMult'] > 1 && e.reward === cfg['reward.base'] * Math.pow(cfg['reward.growth'], sim.tree().els['кирпич'].tier), 'ручной набор без множителя');
+    assert.strictEqual(e.model, false);
+    assert.strictEqual(sim.freshCount(st), 1);
+    assert.strictEqual(sim.freshCount(hand), 0, 'у ручного набора метки нет');
+    sim.seen(st, 'проверочный дым');
+    assert.strictEqual(sim.freshCount(st), 0, 'просмотр снимает метку');
+    assert.strictEqual(sim.discover(st, cfg, 'проверочный дым', now, 1), null, 'второй раз не награждается');
+    assert.strictEqual(Core.validate(st, game), null);
+    assert.strictEqual(sim.validate(st), null);
+  } finally {
+    sim.setGraph(live);
+  }
+});
+
 test('офлайн 12 ч: формула и шаги совпадают и после часа игры', () => {
   [600, 3600, 3 * 3600].forEach((setup) => {
     const r = kit.offlineAgree(game, sim, cfg, setup, (state, ctx, s) => s.bot(state, ctx));

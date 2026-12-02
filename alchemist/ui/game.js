@@ -112,6 +112,10 @@
     const node = h('button', { class: 'a-tile', 'data-key': key, 'aria-label': nameOf(key) + ', ' + n },
       glyphNode(key), h('span', { class: 'a-name' }, nameOf(key)), h('span', { class: 'a-count g-num' }, String(n)));
     if (n <= 0) node.classList.add('empty');
+    if (state.meta.fresh && state.meta.fresh[key]) {
+      node.classList.add('fresh');
+      node.appendChild(h('span', { class: 'a-new' }, ui.t('Новое')));
+    }
     press(node, onTap, onHold);
     return node;
   }
@@ -348,6 +352,7 @@
       h('p', {}, e.desc),
       Game.ui.line('Рецепт', r.k.split('+').map(nameOf).join(' + ')),
       Game.ui.line('Награда', g.fmt(r.discovery.reward) + ' эссенции'),
+      r.discovery.model ? Game.ui.line('Множитель за находку модели', '×' + g.config['reward.modelMult']) : null,
       rec && rec.src === 'model' ? h('p', { class: 'g-note' }, 'Не нравится этот рецепт? Долгое нажатие на него в Книге — «Убрать».') : null,
       h('button', { class: 'g-btn primary', onclick: () => close() }, 'Дальше')
     ]);
@@ -568,9 +573,11 @@
   }
 
   function elementSheet(key) {
+    if (sim.freshCount(g.state)) g.act((st) => sim.seen(st, key));
     const state = g.state;
     ui2.selected = key;
     tabKey = '';
+    gridKey = '';
     if (g.layout === 'wide') {
       view.panelKey = '';
       g.redraw();
@@ -730,6 +737,7 @@
       Game.ui.line('Элементов в Книге', String(keys.length)),
       Game.ui.line('Открыто рецептов', String(opened)),
       Game.ui.line('Пар ждут сети', String(asked)),
+      sim.freshCount(state) ? Game.ui.line('Новых находок модели', String(sim.freshCount(state))) : null,
       st ? Game.ui.line('Рецептов от модели в запасе', String(st.stock)) : null)];
     const byTier = {};
     keys.forEach((k) => { (byTier[t.els[k].tier] = byTier[t.els[k].tier] || []).push(k); });
@@ -813,7 +821,7 @@
       return state.run.orders.map((o) => o.k ? o.k + ':' + Math.min(o.n, amount(state, o.k)) : Math.max(0, Math.ceil((o.at - now) / 60000))).join(',') + '|' + sim.stones(state);
     }
     if (ui2.tab === 'up') return sim.upgradeList(state, cfg).map((u) => u.id + u.level + (u.can ? '+' : '-')).join(',');
-    if (ui2.tab === 'book') return String(view.stats ? view.stats.stock : '') + Object.keys(state.meta.asked).length;
+    if (ui2.tab === 'book') return String(view.stats ? view.stats.stock : '') + Object.keys(state.meta.asked).length + ':' + sim.freshCount(state);
     return '';
   }
 
@@ -870,7 +878,7 @@
     view.page.hidden = shelf;
     if (shelf) {
       drawCauldron(state);
-      const key = [layout, ui2.filter, ui2.search, state.meta.bookN, state.run.hint ? state.run.hint.k : '', ui2.selected, state.run.insightUntil > now, sim.lv(state, 'catalog'), sim.tree().version].join('|');
+      const key = [layout, ui2.filter, ui2.search, state.meta.bookN, sim.freshCount(state), state.run.hint ? state.run.hint.k : '', ui2.selected, state.run.insightUntil > now, sim.lv(state, 'catalog'), sim.tree().version].join('|');
       if (key !== gridKey) {
         gridKey = key;
         drawFilter(state);

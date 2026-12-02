@@ -1,19 +1,17 @@
-// Праздничные пасхалки: the engine side.
+// Праздники: birthdays and other yearly dates of people, with a greeting draft for each.
 //
-// Once a day (and at launch) the module looks at the calendar of occasions (occasions.json, the
-// owner's own in data/holidays/own.json, birthdays from contacts), picks the occasion of the day
-// and puts its look on: the shell's decoration layer when there is one (theme.decor), otherwise a
-// theme of its own, "holiday", made from the owner's theme — taken off again when the occasion is
-// over. It reminds of close people's birthdays and drafts greetings (the owner sends them), notices
-// the first snow, greets the owner on their birthday and sums up a year of Axiko on its anniversary.
+// Dates come from the contacts (birthday and anniversary events) and from the owner's own list
+// (data/holidays/people.json). Ahead of a date, at the time from the settings, the module reminds.
+// The greeting is a draft written by the model in the owner's tone; the owner edits it, and one
+// tap opens the message app with the contact's number and the text filled in. The module never
+// sends anything itself: the owner taps send there. What went out is remembered per year.
 //
 // The agent reaches it through tools/holidays.js, written on start (see "the agent's tool").
 //
-// Pure rules are in calendar.js, birthdays.js, decor.js, settings.js (tested in node).
+// Pure rules are in calendar.js, birthdays.js, settings.js, awards.js (tested in node).
 var axiko = require('lib/axiko');
 var calendar = require('./calendar');
 var birthdays = require('./birthdays');
-var decor = require('./decor');
 var config = require('./settings');
 var awards = require('./awards');
 var achieve = require('./achieve');
@@ -22,14 +20,16 @@ var DIR = 'modules/holidays';
 var MAIN = DIR + '/main.js';
 var SCREEN = DIR + '/ui/index.html';
 var DATA = 'data/holidays';
-var THEME = 'holiday';
-var DECOR_FILE = 'themes/_decor.css';
-var MEMORY = 'agent/memory.md';
-var MEMORY_MARK = '<!-- holidays -->';
-var DAY_MS = 86400000;
+var SETTINGS = DATA + '/settings.json';
+var STATE = DATA + '/state.json';
+var PEOPLE = DATA + '/people.json';
+var CONTACTS = DATA + '/contacts.json';
+var SENT = DATA + '/sent.json';
+var DRAFTS = DATA + '/drafts.json';
 var GREETED = DATA + '/greeted.json';
 var ACHIEVED = DATA + '/achievements.json';
 var AWARD_KEY = 'holidays/not-forgotten';
+var DAY_MS = 86400000;
 
 // Screens, jobs and phone events call in from several threads: state changes go one at a time.
 var lock = new java.util.concurrent.locks.ReentrantLock();
@@ -45,18 +45,13 @@ function locked(fn) {
 
 // ---- small things ---------------------------------------------------------------------------
 
-/** Shell features (docs/shell-changes.md in Axiko); none when the shell does not know the question. */
-function features() {
+function shellHas(name) {
   try {
     var list = native('shell.features');
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) && list.indexOf(name) >= 0;
   } catch (error) {
-    return [];
+    return false;
   }
-}
-
-function shellHas(name) {
-  return features().indexOf(name) >= 0;
 }
 
 function readJson(path, fallback) {
@@ -73,10 +68,6 @@ function writeJson(path, value) {
   axiko.files.writeJson(path, value);
 }
 
-function copy(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
 function today() {
   return calendar.today(new Date());
 }
@@ -86,21 +77,9 @@ function nowMinutes() {
   return date.getHours() * 60 + date.getMinutes();
 }
 
-function pad(number) {
-  return (number < 10 ? '0' : '') + number;
-}
-
 function granted(name) {
   try {
     return context.checkSelfPermission('android.permission.' + name) === 0;
-  } catch (error) {
-    return false;
-  }
-}
-
-function powerSave() {
-  try {
-    return Boolean(context.getSystemService('power').isPowerSaveMode());
   } catch (error) {
     return false;
   }
@@ -117,7 +96,6 @@ function safely(what, fn) {
 
 function notify(options) {
   var payload = { title: options.title, text: options.text, open: options.open || SCREEN };
-  if (options.silent) payload.silent = true;
   // Buttons in the shade only when the shell can run them; otherwise a tap opens the screen.
   if (options.actions && shellHas('notify.actions')) payload.actions = options.actions;
   return safely('уведомление', function () { return axiko.notify(payload); });
@@ -128,134 +106,144 @@ function changed() {
   safely('виджет', function () { axiko.widget.refresh('holidays'); });
 }
 
-/** Runs fn at a moment: an exact one-off job when the shell has it, else a waiting thread. */
-function later(key, at, fn) {
-  if (shellHas('job.once')) {
-    try {
-      job(key, { once: at }, fn);
-      return 'job';
-    } catch (error) {
-      console.warn('holidays: job.once: ' + error);
-    }
-  }
-  spawn(function () {
-    var wait = at - Date.now();
-    if (wait > 0) sleep(wait);
-    safely(key, fn);
-  });
-  return 'thread';
-}
-
-// ---- settings, state, occasions -------------------------------------------------------------
+// ---- settings, state, records -----------------------------------------------------------------
 
 function loadSettings() {
-  return config.normalize(readJson(DATA + '/settings.json', {}));
+  return config.normalize(readJson(SETTINGS, {}));
 }
 
 function loadState() {
-  var state = readJson(DATA + '/state.json', {});
+  var state = readJson(STATE, {});
   if (!state || typeof state !== 'object') state = {};
   state.sent = state.sent || {};
   return state;
 }
 
 function saveState(state) {
-  // What was sent is remembered for a year and a bit: enough to never repeat, small forever.
+  // What was reminded is remembered for a year and a bit: enough to never repeat, small forever.
   var horizon = calendar.addDays(today(), -400);
   Object.keys(state.sent).forEach(function (key) {
     if (String(state.sent[key]) < horizon) delete state.sent[key];
   });
-  writeJson(DATA + '/state.json', state);
+  writeJson(STATE, state);
 }
 
-function builtins() {
-  var list = readJson(DIR + '/occasions.json', []);
-  return Array.isArray(list) ? list : [];
+/** What went out: { 'personId:YYYY-MM-DD': { day, way, text } }. */
+function loadSent() {
+  var sent = readJson(SENT, {});
+  return sent && typeof sent === 'object' && !Array.isArray(sent) ? sent : {};
 }
 
-function ownList() {
-  var list = readJson(DATA + '/own.json', []);
-  return Array.isArray(list) ? list : [];
+function sentKey(id, date) {
+  return String(id) + ':' + date;
 }
 
-/** Every occasion (built-in, then the owner's own); without `all` only those switched on. */
-function occasions(settings, all) {
-  var list = builtins().concat(ownList().map(function (occasion) {
-    var own = copy(occasion);
-    own.own = true;
-    return own;
-  }));
-  if (all) return list;
-  return list.filter(function (occasion) { return settings.off.indexOf(occasion.id) < 0; });
+function isSent(id, date) {
+  return Boolean(loadSent()[sentKey(id, date)]);
 }
 
-function decorFiles() {
-  var files = {};
-  safely('украшения', function () {
-    axiko.files.list(DIR + '/decor').forEach(function (name) {
-      name = String(name);
-      if (/\.css$/.test(name)) files[name.replace(/\.css$/, '')] = axiko.files.read(DIR + '/decor/' + name);
-    });
+/** Drafts: { 'personId:YYYY-MM-DD': { text, by, at } }. */
+function loadDrafts() {
+  var drafts = readJson(DRAFTS, {});
+  return drafts && typeof drafts === 'object' && !Array.isArray(drafts) ? drafts : {};
+}
+
+function prune(map, settings, stamp) {
+  var horizon = Date.now() - settings.keepDays * DAY_MS;
+  Object.keys(map).forEach(function (key) {
+    if (Number(stamp(map[key])) < horizon) delete map[key];
   });
-  return files;
 }
 
-function known(files) {
-  return Object.keys(files).concat(['confetti']);
+function saveSent(sent, settings) {
+  prune(sent, settings, function (entry) { return Date.parse(entry.day); });
+  writeJson(SENT, sent);
 }
 
-// ---- what the phone knows: birthdays, install day, calendar ----------------------------------
+function saveDrafts(drafts, settings) {
+  prune(drafts, settings, function (entry) { return entry.at; });
+  writeJson(DRAFTS, drafts);
+}
+
+// ---- who has a date: contacts and the owner's own list ----------------------------------------
 
 function readContacts() {
   if (!granted('READ_CONTACTS')) return null;
   return safely('контакты', function () {
-    var rows = axiko.rows('content://com.android.contacts/data', ['contact_id', 'display_name', 'data1', 'data2', 'starred'],
-      "mimetype = 'vnd.android.cursor.item/contact_event' and data2 = 3", null, null, 5000);
-    return birthdays.fromRows(rows);
+    var events = axiko.rows('content://com.android.contacts/data', ['contact_id', 'display_name', 'data1', 'data2'],
+      "mimetype = 'vnd.android.cursor.item/contact_event' and (data2 = 3 or data2 = 1)", null, null, 5000);
+    var phones = axiko.rows('content://com.android.contacts/data', ['contact_id', 'data1', 'data2', 'is_primary', 'is_super_primary'],
+      "mimetype = 'vnd.android.cursor.item/phone_v2'", null, null, 20000);
+    return birthdays.fromRows(events, birthdays.pickPhones(phones));
   });
 }
 
-function calendarEvents(fromMs, toMs) {
-  if (!granted('READ_CALENDAR')) return [];
-  return safely('календарь', function () {
-    var rows = axiko.rows('content://com.android.calendar/instances/when/' + Math.round(fromMs) + '/' + Math.round(toMs),
-      ['title', 'begin', 'allDay', 'calendar_displayName'], null, null, 'begin asc', 5000);
-    return rows.map(function (row) {
-      // An all-day event starts at midnight UTC; a timed one is read in the phone's time zone.
-      var day = Number(row.allDay) === 1 ? calendar.fromNumber(Math.floor(Number(row.begin) / DAY_MS)) : calendar.today(Number(row.begin));
-      return { title: String(row.title || ''), day: day, calendar: String(row.calendar_displayName || '') };
-    });
-  }) || [];
+function manualList() {
+  var list = readJson(PEOPLE, []);
+  return birthdays.fromManual(Array.isArray(list) ? list : []);
 }
 
-/** { list: people with birthdays marked close or not, source, unreadable }. */
+function saveManual(list) {
+  writeJson(PEOPLE, list);
+}
+
+/** { list: everyone with a date (muted marked), source, unreadable }. options.cached: the saved contacts when there are. */
 function allPeople(settings, options) {
   options = options || {};
-  var list = options.cached ? null : readContacts();
-  var source = 'contacts';
+  var saved = readJson(CONTACTS, null);
+  var list = options.cached && saved && Array.isArray(saved.list) ? saved.list : null;
+  var source = list ? 'cache' : 'contacts';
   var unreadable = [];
-  if (list) {
-    unreadable = list.unreadable || [];
-    var plain = list.map(function (person) { return person; });
-    var cached = readJson(DATA + '/contacts.json', null);
-    if (!cached || JSON.stringify(cached.list) !== JSON.stringify(plain)) {
-      safely('кэш контактов', function () { writeJson(DATA + '/contacts.json', { at: Date.now(), list: plain }); });
-    }
-    list = plain;
-  } else {
-    var saved = readJson(DATA + '/contacts.json', null);
-    list = saved && Array.isArray(saved.list) ? saved.list : [];
-    source = saved ? 'cache' : 'none';
-  }
-  if (!list.length && !options.cached && granted('READ_CALENDAR')) {
-    // No birthdays in contacts: the "Birthdays" calendar (Google keeps one) as a fallback.
-    var found = birthdays.fromCalendar(calendarEvents(Date.now() - DAY_MS, Date.now() + 370 * DAY_MS));
-    if (found.length) {
-      list = found;
-      source = 'calendar';
+  if (!list) {
+    list = readContacts();
+    if (list) {
+      unreadable = list.unreadable || [];
+      var plain = list.map(function (person) { return person; });
+      if (!saved || JSON.stringify(saved.list) !== JSON.stringify(plain)) {
+        safely('кэш контактов', function () { writeJson(CONTACTS, { at: Date.now(), list: plain }); });
+      }
+      list = plain;
+    } else {
+      list = saved && Array.isArray(saved.list) ? saved.list : [];
+      source = saved ? 'cache' : 'none';
     }
   }
-  return { list: birthdays.markClose(list, settings), source: source, unreadable: unreadable };
+  list = list.map(function (person) {
+    var copy = {};
+    Object.keys(person).forEach(function (key) { copy[key] = person[key]; });
+    copy.kind = copy.kind || 'birthday';
+    copy.contact = copy.contact || copy.id;
+    copy.phone = copy.phone || '';
+    return copy;
+  });
+  return { list: birthdays.markMuted(list.concat(manualList()), settings), source: source, unreadable: unreadable };
+}
+
+/** Everyone with the date that matters now (next, inDays, age, sent). */
+function scheduled(settings, day, options) {
+  var found = allPeople(settings, options);
+  var sent = loadSent();
+  var list = birthdays.schedule(found.list, day, {
+    late: settings.lateDays,
+    sent: function (id, date) { return Boolean(sent[sentKey(id, date)]); }
+  });
+  return { list: list, source: found.source, unreadable: found.unreadable };
+}
+
+function findPerson(settings, who, options) {
+  var list = scheduled(settings, today(), options || { cached: true }).list;
+  var wanted = String(who === undefined || who === null ? '' : who).trim();
+  var lower = wanted.toLowerCase();
+  if (!wanted) return null;
+  return list.filter(function (person) { return person.id === wanted; })[0] ||
+    list.filter(function (person) { return person.name.toLowerCase() === lower; })[0] ||
+    list.filter(function (person) { return person.name.toLowerCase().indexOf(lower) === 0; })[0] || null;
+}
+
+function needPerson(settings, who) {
+  var person = findPerson(settings, who);
+  if (!person) throw new Error('Не нашёл человека: ' + who);
+  return person;
 }
 
 /** The owner's birthday: { birthday, source: 'settings' | 'profile' | null }. */
@@ -279,272 +267,14 @@ function ownerBirthday(settings) {
   return { birthday: null, source: null };
 }
 
-function installDay() {
-  return safely('дата установки', function () {
-    var info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-    return calendar.today(Number(info.firstInstallTime));
-  });
-}
+// ---- reminders, the owner's own day, the award --------------------------------------------------
 
-/** What the calendar rules need to know about this phone. */
-function buildCtx(settings, state, options) {
-  options = options || {};
-  var ctx = {
-    owner: ownerBirthday(settings).birthday,
-    installDay: installDay(),
-    weather: {},
-    weatherDays: settings.firstSnowDays,
-    people: [],
-    calendar: []
-  };
-  if (state.firstSnow && state.firstSnow.day) {
-    ctx.weather.snow = { day: state.firstSnow.day, accepted: state.firstSnow.accepted === true };
-  }
-  if (options.people !== false) ctx.people = allPeople(settings, { cached: options.cached }).list;
-  var wantsCalendar = occasions(settings).some(function (occasion) { return occasion.rule && occasion.rule.calendar !== undefined; });
-  if (wantsCalendar && !options.cached) ctx.calendar = calendarEvents(Date.now() - 400 * DAY_MS, Date.now() + 400 * DAY_MS);
-  return ctx;
-}
-
-// ---- the look of the day --------------------------------------------------------------------
-
-function confettiAllowed(settings, state, day) {
-  return Boolean(state.firstOpen && state.firstOpen.day === day && Date.now() < state.firstOpen.at + settings.confettiWindowMinutes * 60000);
-}
-
-function computePlan(settings, state, day, ctx, files) {
-  var active = calendar.activeOn(occasions(settings), day, ctx);
-  var plan = decor.plan(active, {
-    strength: settings.strength,
-    powerSaveMode: powerSave(),
-    powerSave: settings.powerSave,
-    confetti: confettiAllowed(settings, state, day),
-    known: known(files)
-  });
-  return { active: active, plan: plan };
-}
-
-function cssOptions(settings, files, tokens, withAccent, day) {
-  return {
-    files: files,
-    tokens: tokens || {},
-    motionSeconds: settings.motionSeconds,
-    particleCount: settings.particleCount,
-    confettiSeconds: settings.confettiSeconds,
-    confettiPieces: settings.confettiPieces,
-    seed: calendar.dayNumber(day),
-    withAccent: withAccent
-  };
-}
-
-function themeList() {
-  return safely('темы', function () { return native('theme.list') || []; }) || [];
-}
-
-function activeTheme(themes) {
-  var active = themes.filter(function (theme) { return theme.active; })[0];
-  return active ? String(active.id) : '';
-}
-
-function themeExists(themes, id) {
-  return themes.some(function (theme) { return theme.id === id; });
-}
-
-/** The owner's theme to put back, as written into the holiday theme itself (when the state is lost). */
-function holidayFilePrevious() {
-  var theme = readJson('themes/' + THEME + '.json', null);
-  return theme && theme.previous ? String(theme.previous) : '';
-}
-
-/** The owner's own theme (not the holiday one): { id, tokens, css }. */
-function ownerTheme(themes, state) {
-  var active = activeTheme(themes);
-  var id = active === THEME ? (state.previous || holidayFilePrevious()) : active;
-  return themes.filter(function (theme) { return theme.id === id; })[0] || { id: '', tokens: {}, css: '' };
-}
-
-/** Takes the holiday theme off: the owner's theme back, the file removed. */
-function undoTheme(state, themes) {
-  themes = themes || themeList();
-  if (activeTheme(themes) === THEME) {
-    var previous = state.previous || holidayFilePrevious();
-    if (previous && !themeExists(themes, previous)) previous = '';
-    native('theme.set', previous);
-  }
-  if (themeExists(themes, THEME)) native('theme.remove', THEME);
-  if (state.mode === 'theme') state.mode = null;
-  state.applied = null;
-  state.key = null;
-  state.css = '';
-  state.themeSig = null;
-}
-
-/** The decoration layer as it is now: '' when there is none, null when it cannot be read. */
-function readDecorLayer() {
-  return safely('слой украшений', function () { return axiko.files.exists(DECOR_FILE) ? axiko.files.read(DECOR_FILE) : ''; });
-}
-
-/**
- * Puts the plan on (null takes everything off). options.force: a preview the owner asked for —
- * it does not care whether the owner switched the occasion off.
- */
-function apply(plan, state, settings, day, options) {
-  options = options || {};
-  var files = decorFiles();
-  var themes = themeList();
-  var off = plan && !options.force && state.offKey === plan.key;
-
-  if (shellHas('theme.decor')) {
-    // The decoration layer: the owner's theme is never touched.
-    if (state.mode === 'theme') undoTheme(state, themes);
-    var css = plan && !off ? decor.css(plan, cssOptions(settings, files, ownerTheme(themes, state).tokens, true, day)) : '';
-    var current = readDecorLayer();
-    if (current === null) {
-      if ((state.css || '') !== css) native('theme.decor', css);
-    } else if (css) {
-      if (current !== css) native('theme.decor', css);
-    } else if (current && current.indexOf('/* holidays') === 0) {
-      native('theme.decor', '');
-    }
-    state.mode = css ? 'decor' : null;
-    state.css = css;
-    state.applied = css ? plan.id : null;
-    state.key = css ? plan.key : null;
-    state.at = Date.now();
-    return;
-  }
-
-  // Without the layer: a theme of our own made from the owner's.
-  if (!plan || off) {
-    undoTheme(state, themes);
-    return;
-  }
-  var active = activeTheme(themes);
-  if (!options.force) {
-    if (state.mode === 'theme' && state.key === plan.key && active !== THEME) {
-      // The owner put on another theme while the holiday was on: until it is over, that is theirs.
-      state.ownerChose = true;
-      state.ownerChoseKey = plan.key;
-      state.previous = active;
-      if (themeExists(themes, THEME)) native('theme.remove', THEME);
-      state.mode = null;
-      state.applied = null;
-      state.css = '';
-      state.themeSig = null;
-      return;
-    }
-    if (state.ownerChoseKey === plan.key) {
-      undoTheme(state, themes);
-      return;
-    }
-  }
-  var previous = active === THEME ? (state.previous || holidayFilePrevious()) : active;
-  if (previous && !themeExists(themes, previous)) previous = '';
-  var base = themes.filter(function (theme) { return theme.id === previous; })[0] || { tokens: {}, css: '' };
-  var css2 = decor.css(plan, cssOptions(settings, files, base.tokens || {}, false, day));
-  var theme = decor.theme(base, plan, css2, previous);
-  var signature = JSON.stringify(theme);
-  // Taken anew from the owner's file every time: their edits to it while the holiday is on count.
-  if (state.themeSig !== signature || active !== THEME || !themeExists(themes, THEME)) native('theme.save', THEME, theme);
-  if (active !== THEME) native('theme.set', THEME);
-  state.mode = 'theme';
-  state.previous = previous;
-  state.applied = plan.id;
-  state.key = plan.key;
-  state.css = css2;
-  state.themeSig = signature;
-  state.ownerChose = false;
-  state.at = Date.now();
-}
-
-// ---- history, memory, base ------------------------------------------------------------------
-
-function noteHistory(day, patch, settings) {
-  locked(function () {
-    settings = settings || loadSettings();
-    var list = readJson(DATA + '/history.json', []);
-    if (!Array.isArray(list)) list = [];
-    var before = JSON.stringify(list);
-    var entry = list.filter(function (item) { return item.day === day; })[0];
-    if (!entry) {
-      entry = { day: day, occasion: null, decor: [], greeted: false, drafts: [] };
-      list.push(entry);
-    }
-    if (patch.occasion !== undefined) entry.occasion = patch.occasion;
-    if (patch.decor) entry.decor = patch.decor;
-    if (patch.greeted) entry.greeted = true;
-    if (patch.draft) entry.drafts.push(patch.draft);
-    // Entries stay for ever (they are small); the drafts' texts only as long as the setting says.
-    var horizon = Date.now() - settings.draftKeepDays * DAY_MS;
-    list.forEach(function (item) {
-      item.drafts = (item.drafts || []).filter(function (draft) { return draft.at >= horizon; });
-    });
-    list.sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : 0; });
-    if (JSON.stringify(list) !== before) writeJson(DATA + '/history.json', list);
-  });
-}
-
-function recentDrafts(limit) {
-  var out = [];
-  readJson(DATA + '/history.json', []).forEach(function (entry) {
-    (entry.drafts || []).forEach(function (draft) { out.push(draft); });
-  });
-  return out.sort(function (a, b) { return b.at - a.at; }).slice(0, limit || 20);
-}
-
-/** The module's one line in the assistant's memory (agent/memory.md); null removes it. */
-function setMemoryLine(text) {
-  var body = axiko.files.exists(MEMORY) ? axiko.files.read(MEMORY) : '';
-  var had = body.indexOf(MEMORY_MARK) >= 0;
-  if (!text && !had) return;
-  var lines = body.split('\n').filter(function (line) { return line.indexOf(MEMORY_MARK) < 0; });
-  while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
-  if (text) lines.push('- ' + text + ' ' + MEMORY_MARK);
-  var next = lines.join('\n') + '\n';
-  if (next !== body) axiko.files.write(MEMORY, next);
-}
-
-function memoryLine(settings, active) {
-  var text = null;
-  if (settings.memoryLine) {
-    var ownerDay = active.some(function (item) { return item.occasion.rule && item.occasion.rule.owner; });
-    var aprilFirst = active.some(function (item) { return item.id === 'april-fools'; });
-    if (ownerDay) {
-      text = 'Сегодня у владельца день рождения: поздравьте его в первом разговоре дня, один раз.';
-    } else if (aprilFirst && settings.aprilJoke) {
-      text = 'Сегодня 1 апреля: в первом ответе дня можно одну безобидную шутку — только в чате, без действий в других приложениях и без сообщений другим людям.';
-    }
-  }
-  setMemoryLine(text);
-}
-
-function baseRecords(day, state, ctx) {
-  var base = null;
-  (ctx.people || []).forEach(function (person) {
-    if (!person.close || !person.birthday) return;
-    var next = birthdays.next(person.birthday, day);
-    if (next !== day) return;
-    var key = 'base:' + person.id + ':' + day.slice(0, 4);
-    if (state.sent[key]) return;
-    base = base || require('lib/base');
-    var age = birthdays.age(person.birthday, day);
-    base.add({
-      kind: 'event',
-      title: 'День рождения: ' + person.name,
-      at: new Date(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)), 12, 0).getTime(),
-      tags: ['праздник', 'день рождения'],
-      data: { contact_id: person.id, age: age },
-      source: 'holidays'
-    });
-    state.sent[key] = day;
-  });
-}
-
-// ---- reminders, the anniversary, greetings --------------------------------------------------
-
-function reminders(day, settings, state, ctx) {
-  if (nowMinutes() < config.minutes(settings.remindTime)) return;
-  birthdays.due(ctx.people, day).forEach(function (person) {
+/** Notifies of the dates exactly remindDays ahead (once each); → the names. */
+function reminders(day, settings, state, list) {
+  var names = [];
+  if (nowMinutes() < config.minutes(settings.remindTime)) return names;
+  var sent = loadSent();
+  birthdays.due(list, day, settings.remindDays, function (id, date) { return Boolean(sent[sentKey(id, date)]); }).forEach(function (person) {
     var key = 'remind:' + person.id + ':' + person.next;
     if (state.sent[key]) return;
     state.sent[key] = day;
@@ -552,260 +282,76 @@ function reminders(day, settings, state, ctx) {
     notify({
       title: words.title,
       text: words.text,
-      open: SCREEN + '?tab=people',
-      actions: [{ title: 'Подготовить поздравление', call: MAIN, fn: 'draftFromNotice', args: { contact: person.id } }]
+      open: SCREEN + '?person=' + encodeURIComponent(person.id),
+      actions: [{ title: 'Не напоминать', call: MAIN, fn: 'muteFromNotice', args: { person: person.id } }]
     });
+    names.push(person.name);
   });
-  // The owner's own occasions with a reminder.
-  occasions(settings).forEach(function (occasion) {
-    if (!occasion.own || !(occasion.remind > 0)) return;
-    calendar.upcoming([occasion], day, occasion.remind, ctx).forEach(function (item) {
-      if (item.inDays !== occasion.remind) return;
-      var key = 'own:' + occasion.id + ':' + item.anchor;
-      if (state.sent[key]) return;
-      state.sent[key] = day;
-      notify({ title: birthdays.when(item.inDays) + ': ' + occasion.title, text: 'Вы просили напомнить заранее.', open: SCREEN });
-    });
-  });
+  return names;
 }
 
-// ---- «Не забыл» for «Ачивки за жизнь» (without them — the shared box) ----------------------------
-
-/** A draft for a person: the greeting counts for its birthday when it is made in time (awards.js). */
-function rememberGreeting(person, day, next, settings) {
-  var record = awards.normalize(readJson(GREETED, null), day);
-  if (awards.remember(record, person.id, day, next, settings.awardEarlyDays)) writeJson(GREETED, record);
-}
-
-/** The daily check: every close person's birthday of the last year had a greeting in time. Once. */
-function forgotAward(day, settings, ctx) {
-  if (achieve.given(axiko.files, ACHIEVED, AWARD_KEY)) return null;
-  var record = awards.normalize(readJson(GREETED, null), day);
-  if (!axiko.files.exists(GREETED)) writeJson(GREETED, record);   // the counting begins today
-  var got = awards.check(ctx.people, record, day, settings.awardYearDays, settings.awardMinPeople);
-  if (!got.ok) return null;
-  return achieve.give(axiko.files, require, {
-    key: AWARD_KEY, source: 'holidays', category: 'Жизнь', title: 'Не забыл', icon: 'calendar', rarity: 'epic',
-    text: 'Поздравления всем близким за ' + settings.awardYearDays + ' дн. подготовлены вовремя — ' + got.due + ' из ' + got.due,
-    at: Date.now()
-  }, ACHIEVED);
-}
-
-function anniversary(day, state, ctx, active) {
-  if (!active.some(function (item) { return item.occasion.rule && item.occasion.rule.install !== undefined; })) return;
-  var key = 'anniversary:' + day.slice(0, 4);
-  if (state.sent[key]) return;
-  state.sent[key] = day;
-  var facts = yearFacts(ctx, day);
-  notify({ title: facts.years === 1 ? 'Год вместе' : birthdays.years(facts.years) + ' вместе', text: facts.text, open: SCREEN });
-}
-
-/** Honest numbers for the anniversary: only what the phone really keeps. */
-function yearFacts(ctx, day) {
-  var years = calendar.parse(day).year - calendar.parse(ctx.installDay || day).year;
-  var modules = safely('модули', function () { return (native('modules.list') || []).length; }) || 0;
-  var snapshots = safely('снимки', function () { return native('snap.list') || []; }) || [];
-  var since = Date.now() - 365 * DAY_MS;
-  var lastYear = snapshots.filter(function (snap) { return Number(snap.time) >= since; });
-  var rollbacks = lastYear.filter(function (snap) { return /^Перед откатом/.test(String(snap.label || '')); }).length;
-  var text = 'Сейчас у вас ' + modules + ' ' + birthdays.plural(modules, 'модуль', 'модуля', 'модулей') + '.';
-  if (lastYear.length) {
-    text += ' В сохранённой истории за год — ' + lastYear.length + ' ' + birthdays.plural(lastYear.length, 'снимок', 'снимка', 'снимков') +
-      ' изменений, откатов среди них: ' + rollbacks + '.';
-  }
-  return { years: Math.max(1, years), modules: modules, snapshots: lastYear.length, rollbacks: rollbacks, text: text };
-}
+var OWNER_SYSTEM = 'Ты — ассистент Axiko. Сегодня день рождения твоего владельца. Поздравь его в 2–3 предложениях, ' +
+  'по-русски, тепло и без пафоса. Ничего не выдумывай про его год и не додумывай причин. Ответь только текстом поздравления.';
 
 function cleanText(text) {
   var value = String(text || '').trim().replace(/^["«„“]+|["»“”]+$/g, '').trim();
   return value.length > 800 ? value.slice(0, 800) : value;
 }
 
-function ownerFacts() {
-  var facts = { modules: 0, records: 0, kinds: [], achievements: [] };
-  facts.modules = safely('модули', function () { return (native('modules.list') || []).length; }) || 0;
-  safely('база', function () {
-    var base = require('lib/base');
-    facts.kinds = base.kinds().slice(0, 6).map(function (kind) { return { kind: kind.kind, count: kind.count }; });
-    facts.records = facts.kinds.length ? (base.sql('select count(*) as n from records')[0] || {}).n || 0 : 0;
-  });
-  safely('память', function () {
-    facts.achievements = require('lib/memory').search('достижение', 6).filter(function (note) {
-      return String(note.tags || '').toLowerCase().indexOf('достижение') >= 0;
-    }).slice(0, 3).map(function (note) { return String(note.text).slice(0, 200); });
-  });
-  return facts;
-}
-
-function ownerTemplate(facts) {
-  var text = 'С днём рождения! Пусть этот год будет добрым, а задуманное — сбывается.';
-  if (facts.modules) {
-    text += ' В Axiko у вас уже ' + facts.modules + ' ' + birthdays.plural(facts.modules, 'модуль', 'модуля', 'модулей');
-    if (facts.records) text += ', а в общей базе — ' + facts.records + ' ' + birthdays.plural(facts.records, 'запись', 'записи', 'записей') + ' о вашей жизни';
-    text += '.';
-  }
-  return text;
-}
-
-var OWNER_SYSTEM = 'Ты — ассистент Axiko. Сегодня день рождения твоего владельца. Поздравь его в 2–3 предложениях, ' +
-  'по-русски, тепло и без пафоса. Можно упомянуть что-то из фактов о его годе, но только то, что в них есть: ' +
-  'ничего не выдумывай и не додумывай причин. Ответь только текстом поздравления.';
-
-var CONTACT_SYSTEM = 'Ты помогаешь владельцу поздравить близкого человека с днём рождения. Напиши черновик сообщения ' +
-  'от лица владельца: по-русски, 2–4 предложения, тепло и просто. Опирайся только на факты; не выдумывай общих ' +
-  'воспоминаний, событий и подробностей о человеке. Если в заметках сказано, как владелец обращается к этому ' +
-  'человеку, — обращайся так же. Ответь только текстом сообщения, без кавычек и пояснений.';
-
-function findPerson(settings, who) {
-  var list = allPeople(settings).list;
-  var wanted = String(who || '').trim();
-  var lower = wanted.toLowerCase();
-  return list.filter(function (person) { return person.id === wanted; })[0] ||
-    list.filter(function (person) { return person.name.toLowerCase() === lower; })[0] ||
-    list.filter(function (person) { return person.name.toLowerCase().indexOf(lower) === 0; })[0] || null;
-}
-
-function greetOwnerIfBirthday(voice) {
+/** The owner's own greeting: from the model when it is on, else a short line. */
+exports.greeting = function (kind) {
   var settings = loadSettings();
-  var day = today();
-  var go = locked(function () {
-    var state = loadState();
-    var owner = ownerBirthday(settings).birthday;
-    var list = occasions(settings).filter(function (occasion) { return occasion.rule && occasion.rule.owner; });
-    if (!owner || !calendar.activeOn(list, day, { owner: owner }).length) return false;
-    var key = 'greet:' + day.slice(0, 4);
-    if (state.sent[key]) return false;
-    state.sent[key] = day;
-    saveState(state);
-    return true;
-  });
-  if (!go) return false;
-  var text = exports.greeting('owner');
-  notify({ title: 'С днём рождения!', text: text, open: SCREEN });
-  if (voice && settings.greetVoice) safely('голос', function () { native('speech.say', text, 'local'); });
-  noteHistory(day, { greeted: true }, settings);
+  var owner = ownerBirthday(settings).birthday;
+  var age = owner ? birthdays.age(owner, today()) : null;
+  var text = null;
+  if (settings.greetModel) {
+    text = safely('модель', function () {
+      return cleanText(require('lib/ai').ask({ role: 'holidays.greeting', system: OWNER_SYSTEM, prompt: 'Факты: ' + JSON.stringify({ turns: age }) }));
+    });
+  }
+  return text || 'С днём рождения! Пусть этот год будет добрым, а задуманное — сбывается.';
+};
+
+function greetOwner(day, settings, state) {
+  if (!settings.ownerGreet) return false;
+  if (nowMinutes() < config.minutes(settings.ownerTime)) return false;
+  var owner = ownerBirthday(settings).birthday;
+  if (!owner || calendar.onYear(owner.month, owner.day, calendar.parse(day).year) !== day) return false;
+  var key = 'greet:' + day.slice(0, 4);
+  if (state.sent[key]) return false;
+  state.sent[key] = day;
+  notify({ title: 'С днём рождения!', text: exports.greeting('owner'), open: SCREEN });
   return true;
 }
 
-// ---- weather: the first snow ----------------------------------------------------------------
-
-function inSnowWindow(settings, day) {
-  var monthDay = calendar.monthDay(day);
-  var from = settings.firstSnowAfter;
-  var to = settings.firstSnowUntil;
-  return from <= to ? monthDay >= from && monthDay <= to : monthDay >= from || monthDay <= to;
+/** A greeting went out for a date: counts for «Не забыл» when it is in time (awards.js). */
+function rememberGreeting(person, day, date, settings) {
+  var record = awards.normalize(readJson(GREETED, null), day);
+  if (awards.remember(record, person.id, day, date, settings.awardEarlyDays)) writeJson(GREETED, record);
 }
 
-/** Where to ask the weather for: the owner's city, else the last known coarse location. */
-function placeFor(settings) {
-  if (settings.weatherCity) {
-    var state = loadState();
-    if (state.geo && state.geo.city === settings.weatherCity) return state.geo;
-    var response = axiko.http.get('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(settings.weatherCity) + '&count=1&language=ru&format=json');
-    var hit = response.ok ? (response.json().results || [])[0] : null;
-    if (!hit) return null;
-    var geo = { city: settings.weatherCity, name: String(hit.name), latitude: Number(hit.latitude), longitude: Number(hit.longitude) };
-    locked(function () {
-      var fresh = loadState();
-      fresh.geo = geo;
-      saveState(fresh);
-    });
-    return geo;
-  }
-  if (!granted('ACCESS_COARSE_LOCATION') && !granted('ACCESS_FINE_LOCATION')) return null;
-  return safely('местоположение', function () {
-    var manager = context.getSystemService('location');
-    var best = null;
-    ['network', 'passive', 'fused', 'gps'].forEach(function (provider) {
-      try {
-        var seen = manager.getLastKnownLocation(provider);
-        if (seen && (!best || seen.getTime() > best.getTime())) best = seen;
-      } catch (ignored) {
-        // that provider is not there or not allowed
-      }
-    });
-    return best ? { name: 'местоположение', latitude: Number(best.getLatitude()), longitude: Number(best.getLongitude()) } : null;
+/** The daily check: every person's date of the last year had a greeting in time. Once. */
+function forgotAward(day, settings, list) {
+  if (achieve.given(axiko.files, ACHIEVED, AWARD_KEY)) return null;
+  var record = awards.normalize(readJson(GREETED, null), day);
+  if (!axiko.files.exists(GREETED)) writeJson(GREETED, record);   // the counting begins today
+  var people = list.filter(function (person) { return person.kind === 'birthday'; }).map(function (person) {
+    return { id: person.id, name: person.name, birthday: person.birthday, close: !person.muted };
   });
-}
-
-/** The weather now: from «Обои дня» when it is installed and fresh, else Open-Meteo. */
-function weatherNow(settings) {
-  var fromWallpapers = null;
-  try {
-    var wallpapers = require('modules/wallpapers/main.js');
-    if (wallpapers && typeof wallpapers.weatherNow === 'function') fromWallpapers = wallpapers.weatherNow(settings.weatherMaxAgeMinutes);
-  } catch (absent) {
-    fromWallpapers = null;
-  }
-  if (fromWallpapers && fromWallpapers.code !== undefined && fromWallpapers.code !== null) {
-    return {
-      at: fromWallpapers.at || Date.now(),
-      code: Number(fromWallpapers.code),
-      snow: fromWallpapers.snow === undefined ? calendar.isSnowCode(fromWallpapers.code) : Boolean(fromWallpapers.snow),
-      source: 'Обои дня'
-    };
-  }
-  var place = placeFor(settings);
-  if (!place) return null;
-  var response = axiko.http.get('https://api.open-meteo.com/v1/forecast?latitude=' + place.latitude.toFixed(3) +
-    '&longitude=' + place.longitude.toFixed(3) + '&current=weather_code,temperature_2m,is_day');
-  if (!response.ok) return null;
-  var current = response.json().current || {};
-  return {
-    at: Date.now(),
-    code: Number(current.weather_code),
-    snow: calendar.isSnowCode(current.weather_code),
-    temperature: current.temperature_2m,
-    source: 'Open-Meteo',
-    place: place.name
-  };
-}
-
-function askSnow(settings) {
-  notify({
-    title: 'Первый снег',
-    text: 'Погода показывает первый снег в этом сезоне. Включить зимнее оформление на ' + settings.firstSnowDays + ' ' +
-      birthdays.plural(settings.firstSnowDays, 'день', 'дня', 'дней') + '?',
-    open: SCREEN,
-    actions: [
-      { title: 'Включить зимнее', call: MAIN, fn: 'answerSnow', args: { yes: true } },
-      { title: 'Не надо', call: MAIN, fn: 'answerSnow', args: { yes: false } }
-    ]
-  });
-}
-
-/** Looks at the weather (not more often than the setting allows) and asks about the first snow once a season. */
-function weatherCheck(force) {
-  var settings = loadSettings();
-  if (!settings.firstSnow || settings.off.indexOf('first-snow') >= 0) return null;
-  var day = today();
-  if (!inSnowWindow(settings, day)) return null;
-  var season = calendar.season(day);
-  var state = loadState();
-  if (state.firstSnow && state.firstSnow.season === season) return null;
-  if (!force && state.weatherAt && Date.now() - state.weatherAt < settings.weatherEveryHours * 3600000) return null;
-  var weather = safely('погода', function () { return weatherNow(settings); });
-  var asked = locked(function () {
-    var fresh = loadState();
-    fresh.weatherAt = Date.now();
-    if (weather) fresh.weather = weather;
-    var ask = Boolean(weather && weather.snow && !(fresh.firstSnow && fresh.firstSnow.season === season));
-    if (ask) fresh.firstSnow = { season: season, day: day, at: Date.now(), accepted: null, source: weather.source };
-    saveState(fresh);
-    return ask;
-  });
-  if (asked) {
-    askSnow(settings);
-    changed();
-  }
-  return weather;
+  var got = awards.check(people, record, day, settings.awardYearDays, settings.awardMinPeople);
+  if (!got.ok) return null;
+  return achieve.give(axiko.files, require, {
+    key: AWARD_KEY, source: 'holidays', category: 'Жизнь', title: 'Не забыл', icon: 'calendar', rarity: 'epic',
+    text: 'Поздравления всем близким за ' + settings.awardYearDays + ' дн. отправлены вовремя — ' + got.due + ' из ' + got.due,
+    at: Date.now()
+  }, ACHIEVED);
 }
 
 // ---- the daily check ------------------------------------------------------------------------
 
 /**
- * Looks at the day and puts its look on or off; on the real today also reminds, greets, sums up
- * and records. dateIso — another day (for checks); options.silent — no notifications and records.
+ * Reminds of what is due, greets the owner on their day and looks at the award. dateIso — another
+ * day (for checks); options.silent — nothing is notified; options.cached — contacts as last saved.
  */
 exports.check = function (dateIso, options) {
   options = options || {};
@@ -816,177 +362,124 @@ exports.check = function (dateIso, options) {
     var day = dateIso ? String(dateIso).slice(0, 10) : now;
     if (!calendar.parse(day)) throw new Error('Не дата: ' + dateIso);
     var live = day === now && !options.silent;
-    var ctx = buildCtx(settings, state);
-    var files = decorFiles();
-    var computed = computePlan(settings, state, day, ctx, files);
-    var plan = computed.plan;
-    var previewing = Boolean(state.preview && state.preview.until > Date.now());
-    if (state.preview && !previewing) state.preview = null;
-    if (!previewing) {
-      // A switch-off or the owner's own theme lasts until the occasion is over.
-      if (state.offKey && (!plan || plan.key !== state.offKey)) state.offKey = null;
-      if (state.ownerChoseKey && (!plan || plan.key !== state.ownerChoseKey)) {
-        state.ownerChoseKey = null;
-        state.ownerChose = false;
-      }
-      safely('оформление', function () { apply(plan, state, settings, day, {}); });
-      state.confettiOn = Boolean(plan && plan.layers.indexOf('confetti') >= 0 && state.mode);
-    }
+    var list = allPeople(settings, { cached: options.cached }).list;
+    var reminded = [];
+    var owner = false;
     if (live) {
-      safely('напоминания', function () { reminders(day, settings, state, ctx); });
-      safely('общая база', function () { baseRecords(day, state, ctx); });
-      safely('годовщина', function () { anniversary(day, state, ctx, computed.active); });
-      safely('память ассистента', function () { memoryLine(settings, computed.active); });
-      safely('ачивки', function () { forgotAward(day, settings, ctx); });
-      if (plan) noteHistory(day, { occasion: plan.id, decor: plan.layers.concat(plan.eggs) }, settings);
+      reminded = safely('напоминания', function () { return reminders(day, settings, state, list); }) || [];
+      owner = Boolean(safely('поздравление', function () { return greetOwner(day, settings, state); }));
+      safely('ачивки', function () { forgotAward(day, settings, list); });
     }
     saveState(state);
-    return {
-      day: day,
-      active: computed.active.map(function (item) { return { id: item.id, title: item.title, consent: item.consent }; }),
-      plan: plan ? { key: plan.key, id: plan.id, title: plan.title, accent: plan.accent, layers: plan.layers, eggs: plan.eggs, strength: plan.strength } : null,
-      mode: state.mode || null,
-      applied: state.applied || null,
-      ownerChose: Boolean(state.ownerChose),
-      off: Boolean(state.offKey),
-      preview: previewing
-    };
+    return { day: day, reminded: reminded, owner: owner, people: list.length };
   });
   changed();
   return result;
 };
 
-function daily() {
-  exports.check();
-  weatherCheck(false);
-}
-
-function evening() {
-  exports.check();
-  greetOwnerIfBirthday(false);
-  weatherCheck(false);
-}
-
 function registerJobs(settings) {
-  job('holidays.daily', { at: settings.dailyTime }, function () { safely('ежедневная проверка', daily); });
-  job('holidays.evening', { at: settings.remindTime }, function () { safely('вечерняя проверка', evening); });
+  var run = function () { safely('проверка', function () { exports.check(); }); };
+  job('holidays.remind', { at: settings.remindTime }, run);
+  job('holidays.owner', { at: settings.ownerTime }, run);
 }
 
-/** After a restart: the moments that were waited for are waited for again. */
-function rearm() {
+// ---- what the version before did, taken off -----------------------------------------------------
+// The first versions dressed the screens for the seasons. A phone that updates may still wear one:
+// the decoration layer, a theme of the module's own, a line in the assistant's memory.
+
+function dropLegacy() {
   var state = loadState();
-  if (state.confettiOn && state.firstOpen) {
-    var until = state.firstOpen.at + loadSettings().confettiWindowMinutes * 60000;
-    if (until > Date.now()) later('holidays.confetti', until + 1000, function () { exports.check(); });
-  }
-  if (state.preview && state.preview.until > Date.now()) later('holidays.preview', state.preview.until + 500, function () { exports.endPreview(false); });
-}
-
-/**
- * The first time Axiko is opened in a day: confetti on a birthday (for the set minutes) and the
- * greeting. voice — the greeting may be said aloud (the first unlock, when the setting allows).
- */
-exports.opened = function (voice) {
-  var settings = loadSettings();
-  var day = today();
-  var first = locked(function () {
-    var state = loadState();
-    if (state.firstOpen && state.firstOpen.day === day) return false;
-    state.firstOpen = { day: day, at: Date.now() };
-    saveState(state);
-    return true;
+  if (state.legacyDone) return;
+  safely('украшения', function () {
+    if (axiko.files.exists('themes/_decor.css') && String(axiko.files.read('themes/_decor.css')).indexOf('/* holidays') === 0) native('theme.decor', '');
   });
-  if (!first) return { first: false };
-  var result = exports.check();
-  if (result.plan && result.plan.layers.indexOf('confetti') >= 0) {
-    later('holidays.confetti', Date.now() + settings.confettiWindowMinutes * 60000 + 1000, function () { exports.check(); });
-  }
-  spawn(function () { safely('поздравление', function () { greetOwnerIfBirthday(voice === true); }); });
-  return { first: true };
-};
-
-function unlocked() {
-  var day = today();
-  var info = locked(function () {
-    var state = loadState();
-    var first = state.unlockDay !== day;
-    if (first) {
-      state.unlockDay = day;
-      saveState(state);
+  safely('тема праздника', function () {
+    var themes = native('theme.list') || [];
+    var has = themes.some(function (theme) { return theme.id === 'holiday'; });
+    if (!has) return;
+    var active = themes.filter(function (theme) { return theme.active; })[0];
+    if (active && active.id === 'holiday') {
+      var previous = String(state.previous || '');
+      if (!themes.some(function (theme) { return theme.id === previous; })) previous = '';
+      native('theme.set', previous);
     }
-    var settings = loadSettings();
-    var stale = (state.confettiOn && !confettiAllowed(settings, state, day)) || Boolean(state.preview && state.preview.until < Date.now());
-    return { first: first, stale: stale };
+    native('theme.remove', 'holiday');
   });
-  // Without the shell telling when Axiko itself is opened, the first unlock of the day stands in for it.
-  var openedNow = !shellHas('app.visible') && exports.opened(true).first;
-  if (info.first) {
-    if (!openedNow) exports.check();
-    greetOwnerIfBirthday(true);
-    weatherCheck(false);
-  } else if (info.stale) {
-    exports.check();
-  }
+  safely('память ассистента', function () {
+    var memory = 'agent/memory.md';
+    if (!axiko.files.exists(memory)) return;
+    var body = axiko.files.read(memory);
+    if (body.indexOf('<!-- holidays -->') < 0) return;
+    var lines = body.split('\n').filter(function (line) { return line.indexOf('<!-- holidays -->') < 0; });
+    axiko.files.write(memory, lines.join('\n'));
+  });
+  safely('свои поводы', function () {
+    // The owner's own occasions that came every year become dates in the new list.
+    var own = readJson(DATA + '/own.json', []);
+    var list = readJson(PEOPLE, []);
+    (Array.isArray(own) ? own : []).forEach(function (occasion) {
+      var found = occasion && occasion.rule && /^(\d{2})-(\d{2})$/.exec(String(occasion.rule.fixed || ''));
+      if (!found) return;
+      var entry = birthdays.cleanManual({
+        id: String(occasion.id), name: occasion.title, kind: 'other',
+        date: found[2] + '.' + found[1] + (occasion.since ? '.' + occasion.since : '')
+      });
+      if (entry && !list.some(function (item) { return item.id === entry.id; })) list.push(entry);
+    });
+    if (list.length) saveManual(list);
+    ['own.json', 'history.json'].forEach(function (name) {
+      if (axiko.files.exists(DATA + '/' + name)) axiko.files.remove(DATA + '/' + name);
+    });
+  });
+  ['mode', 'css', 'applied', 'key', 'themeSig', 'previous', 'preview', 'offKey', 'ownerChose', 'ownerChoseKey', 'confettiOn',
+    'firstOpen', 'unlockDay', 'firstSnow', 'weather', 'weatherAt', 'geo', 'at'].forEach(function (name) { delete state[name]; });
+  state.legacyDone = true;
+  saveState(state);
 }
 
 exports.start = function () {
   var settings = loadSettings();
+  safely('прежнее оформление', function () { locked(dropLegacy); });
   registerJobs(settings);
+  // The phone may have slept through the job: the first unlock of the evening catches up.
   on('screen', function (event) {
-    if (event && event.state === 'unlocked') spawn(function () { safely('разблокировка', unlocked); });
+    if (event && event.state === 'unlocked') spawn(function () { safely('разблокировка', function () { exports.check(null, { cached: true }); }); });
   }, 'holidays.screen');
-  if (shellHas('app.visible')) {
-    on('app.visible', function (event) {
-      if (event && event.on) spawn(function () { safely('открытие', exports.opened); });
-    }, 'holidays.visible');
-  }
   safely('инструмент агента', writeTool);
-  // Also mends what a crash could leave: a holiday theme after its occasion, a preview never ended.
-  spawn(function () {
-    safely('запуск', function () { exports.check(); });
-    safely('ожидания', rearm);
-  });
+  spawn(function () { safely('запуск', function () { exports.check(); }); });
   return true;
 };
 
-/** Takes everything off and stops the jobs (before removing the module). */
+/** Stops the jobs and removes the agent's tool (before removing the module). */
 exports.stop = function () {
   safely('задачи', function () {
-    unjob('holidays.daily');
-    unjob('holidays.evening');
+    unjob('holidays.remind');
+    unjob('holidays.owner');
   });
-  locked(function () {
-    var state = loadState();
-    apply(null, state, loadSettings(), today(), { force: true });
-    state.preview = null;
-    saveState(state);
-  });
-  safely('память ассистента', function () { setMemoryLine(null); });
   safely('инструмент агента', function () { if (axiko.files.exists(TOOL_FILE)) axiko.files.remove(TOOL_FILE); });
   changed();
   return true;
 };
 
 // ---- the agent's tool ------------------------------------------------------------------------
-// The agent on the phone never sees this module's README: what it can ask for by voice («выключи
-// снег», «какие праздники на этой неделе», «напомни про день рождения Пети за три дня») it learns
-// from tools/holidays.js, written on every start when missing or different.
+// The agent on the phone never sees this module's README: what it can ask for by voice («какие дни
+// рождения на этой неделе», «не напоминай про Петю», «напиши поздравление Ане») it learns from
+// tools/holidays.js, written on every start when missing or different.
 
 var TOOL_FILE = 'tools/holidays.js';
 
 var TOOL = [
   '// Written by modules/holidays on start: the agents\' way to the holidays module.',
   "exports.name = 'holidays';",
-  "exports.description = 'Праздники и дни рождения близких. «Выключи снег» и любое праздничное оформление — decor_off (до конца повода), вернуть — decor_on. «Какие праздники на этой неделе» — upcoming с days 7 (без days — на срок из настроек). «Напомни про день рождения Пети за три дня» — remind с who и days; «не напоминай про Петю» — remind с who и off true. Свой повод («годовщина свадьбы 14.06, напомни за три дня») — add с title, date и remind. Модуль никому не пишет: поздравления отправляет владелец.';",
+  "exports.description = 'Дни рождения и другие даты людей. «Какие дни рождения на этой неделе» — upcoming с days 7 (без days — на срок из настроек). «Напиши поздравление Ане» — draft с who: черновик по тону владельца, он ничего не отправляет; текст владелец правит и отправляет сам на экране модуля. «Не напоминай про Петю» — mute с who, вернуть — unmute. «Поздравил Аню» — sent с who. Новая дата («день рождения Пети 02.03», «годовщина свадьбы 14.06») — add с name, date, kind (birthday, anniversary, other) и по желанию phone. Модуль никому не пишет сам.';",
   "exports.parameters = { type: 'object', properties: {",
-  "  action: { type: 'string', enum: ['decor_off', 'decor_on', 'upcoming', 'remind', 'add'] },",
-  "  days: { type: 'integer', description: 'upcoming: на сколько дней вперёд; remind: за сколько дней напомнить' },",
-  "  who: { type: 'string', description: 'remind: имя человека из контактов' },",
-  "  remind: { type: 'integer', description: 'add: за сколько дней напомнить о своём поводе' },",
-  "  off: { type: 'boolean', description: 'remind: true — не напоминать об этом человеке' },",
-  "  title: { type: 'string', description: 'add: название повода' },",
-  "  date: { type: 'string', description: 'add: дата 14.06 (каждый год) или 14.06.2027' },",
-  "  yearly: { type: 'boolean', description: 'add: false — разовый повод (нужен год)' }",
+  "  action: { type: 'string', enum: ['upcoming', 'draft', 'mute', 'unmute', 'sent', 'add'] },",
+  "  days: { type: 'integer', description: 'upcoming: на сколько дней вперёд' },",
+  "  who: { type: 'string', description: 'draft, mute, unmute, sent: имя человека' },",
+  "  name: { type: 'string', description: 'add: имя человека или название даты' },",
+  "  date: { type: 'string', description: 'add: дата 14.06 (каждый год) или 14.06.1990 (с годом)' },",
+  "  kind: { type: 'string', enum: ['birthday', 'anniversary', 'other'], description: 'add: что за дата (по умолчанию день рождения)' },",
+  "  phone: { type: 'string', description: 'add: номер для SMS (по желанию)' }",
   "}, required: ['action'] };",
   'exports.run = function (args) {',
   "  if (!require('lib/axiko').files.exists('modules/holidays/main.js')) return 'Модуль «Праздники» не установлен';",
@@ -999,157 +492,75 @@ function writeTool() {
   if (!axiko.files.exists(TOOL_FILE) || axiko.files.read(TOOL_FILE) !== TOOL) axiko.files.write(TOOL_FILE, TOOL);
 }
 
-/** What the tool says about an occasion: short, without the look's details. */
-function brief(item) {
-  var out = { title: item.title, when: item.when, date: item.anchor, inDays: item.inDays, kind: item.kind };
-  if (item.active) out.active = true;
-  if (item.age) out.age = item.age;
-  if (item.about) out.about = item.about;
+/** What the tool says about a date: short. */
+function brief(person) {
+  var out = { name: person.name, kind: person.kind, date: person.next, inDays: person.inDays, when: birthdays.when(person.inDays) };
+  if (person.age) out.age = person.age;
+  if (person.sent) out.sent = true;
+  if (person.muted) out.muted = true;
   return out;
 }
 
-/** tools/holidays.js: { action: 'decor_off' | 'decor_on' | 'upcoming' | 'remind' | 'add', … }. */
+/** tools/holidays.js: { action: 'upcoming' | 'draft' | 'mute' | 'unmute' | 'sent' | 'add', … }. */
 exports.tool = function (args) {
   args = args || {};
   var days = args.days === undefined || args.days === null || args.days === '' || isNaN(Number(args.days)) ? null : Math.max(0, Math.round(Number(args.days)));
   switch (args.action) {
-    case 'decor_off':
-      return exports.decorOff();
-    case 'decor_on':
-      var result = exports.decorOn();
-      return { on: true, title: result.plan ? result.plan.title : null };
     case 'upcoming':
-      return exports.upcoming(days || null).map(brief);
-    case 'remind':
+      return exports.upcoming(days);
+    case 'draft':
       if (!args.who) return 'Нужно имя: who';
-      if (args.off === true) return exports.setPerson(args.who, { remind: false });
-      return exports.setPerson(args.who, days === null ? { remind: true } : { days: days });
+      var entry = exports.draft(args.who);
+      return { name: entry.name, text: entry.text, note: 'Черновик не отправлен: владелец правит и отправляет его на экране «Праздники».' };
+    case 'mute':
+    case 'unmute':
+      if (!args.who) return 'Нужно имя: who';
+      return exports.mute(args.who, args.action === 'mute');
+    case 'sent':
+      if (!args.who) return 'Нужно имя: who';
+      return exports.markSent(args.who, 'manual');
     case 'add':
-      return exports.addOccasion({ title: args.title, date: args.date, yearly: args.yearly, remind: args.remind });
+      return exports.addPerson({ name: args.name, date: args.date, kind: args.kind, phone: args.phone });
   }
   return 'Неизвестное действие: ' + args.action;
 };
 
 // ---- what the screen and the agent call ----------------------------------------------------
 
-function describe(item, ctx, files) {
-  var occasion = item.occasion;
-  var rule = occasion.rule || {};
-  var kind = occasion.own ? 'own' : rule.contact !== undefined ? 'birthday' : rule.owner !== undefined ? 'owner'
-    : rule.install !== undefined ? 'install' : rule.weather !== undefined ? 'weather' : 'holiday';
-  var year = calendar.parse(item.anchor).year;
-  var age = null;
-  if (occasion.person && occasion.person.year) age = year - occasion.person.year;
-  if (rule.owner !== undefined && ctx.owner && ctx.owner.year) age = year - ctx.owner.year;
-  if (occasion.since) age = year - occasion.since;
-  if (rule.install !== undefined && ctx.installDay) age = year - calendar.parse(ctx.installDay).year;
-  var look = decor.plan([{ id: item.id, title: item.title, occasion: occasion, anchor: item.anchor, egg: true, consent: true, priority: 1 }],
-    { strength: 'full', confetti: true, known: known(files) });
+/** Dates from today for that many days (the setting when not given), soonest first. */
+exports.upcoming = function (days) {
+  var settings = loadSettings();
+  var limit = days === null || days === undefined ? settings.soonDays : days;
+  return scheduled(settings, today()).list.filter(function (person) { return person.inDays <= limit; }).map(brief);
+};
+
+/** One row for the screen: the facts a card needs. */
+function row(person, sent) {
+  var year = calendar.parse(person.next).year;
+  var mark = sent[sentKey(person.id, person.next)] || sent[sentKey(person.id, calendar.onYear(person.birthday.month, person.birthday.day, year))] || null;
   return {
-    id: item.id,
-    title: item.title,
-    anchor: item.anchor,
-    start: item.start,
-    end: item.end,
-    inDays: item.inDays,
-    active: Boolean(item.active),
-    when: item.active && item.inDays !== 0 ? 'Идёт сейчас' : birthdays.when(item.inDays),
-    icon: occasion.icon || (kind === 'birthday' ? 'heart' : 'calendar'),
-    kind: kind,
-    about: occasion.about || '',
-    accent: decor.isHex(occasion.accent) ? occasion.accent : null,
-    look: look ? decor.describe(look) : '',
-    hasLook: Boolean(look),
-    ask: Boolean(occasion.ask),
-    consent: item.consent !== false,
-    solemn: Boolean(occasion.solemn),
-    contact: occasion.person ? occasion.person.id : null,
-    age: age && age > 0 ? age : null,
-    own: Boolean(occasion.own)
+    id: person.id,
+    name: person.name,
+    kind: person.kind,
+    birthday: person.birthday,
+    next: person.next,
+    inDays: person.inDays,
+    when: birthdays.when(person.inDays),
+    age: person.age,
+    muted: Boolean(person.muted),
+    sent: Boolean(person.sent),
+    way: mark ? mark.way : null,
+    hasPhone: Boolean(person.phone),
+    source: person.source
   };
 }
 
-/** Occasions from today for that many days (the setting when not given), with what is on now. */
-exports.upcoming = function (days) {
-  var settings = loadSettings();
-  var state = loadState();
-  var day = today();
-  var ctx = buildCtx(settings, state);
-  var files = decorFiles();
-  return calendar.upcoming(occasions(settings), day, days || settings.upcomingDays, ctx).map(function (item) {
-    return describe(item, ctx, files);
-  });
-};
-
-/**
- * The occasion of a day for other modules (Обои дня: the theme of the wallpaper):
- * null | { id, title, decor, wallpaper } — only switched-on occasions that have a wallpaper phrase.
- */
-exports.occasionToday = function (dateIso) {
-  var settings = loadSettings();
-  var state = loadState();
-  var day = dateIso ? String(dateIso).slice(0, 10) : today();
-  var ctx = buildCtx(settings, state, { people: false });
-  var active = calendar.activeOn(occasions(settings), day, ctx).filter(function (item) { return item.occasion.wallpaper; });
-  if (!active.length) return null;
-  var main = active[0];
-  return { id: main.id, title: main.title, decor: [].concat(main.occasion.decor || [])[0] || null, wallpaper: String(main.occasion.wallpaper) };
-};
-
-/** The state of things for the screen. */
-exports.status = function () {
-  var settings = loadSettings();
-  var state = loadState();
-  var day = today();
-  var ctx = buildCtx(settings, state, { cached: true });
-  var files = decorFiles();
-  var computed = computePlan(settings, state, day, ctx, files);
-  var plan = computed.plan;
-  var shell = features();
-  return {
-    day: day,
-    plan: plan ? { key: plan.key, id: plan.id, title: plan.title, accent: plan.accent, layers: plan.layers, eggs: plan.eggs, strength: plan.strength, look: decor.describe(plan) } : null,
-    active: computed.active.map(function (item) { return { id: item.id, title: item.title, consent: item.consent }; }),
-    mode: state.mode || null,
-    applied: state.applied || null,
-    off: Boolean(plan && state.offKey === plan.key),
-    ownerChose: Boolean(plan && state.ownerChoseKey === plan.key),
-    preview: state.preview && state.preview.until > Date.now() ? state.preview : null,
-    firstSnow: state.firstSnow || null,
-    weather: state.weather || null,
-    features: {
-      decor: shell.indexOf('theme.decor') >= 0,
-      actions: shell.indexOf('notify.actions') >= 0,
-      once: shell.indexOf('job.once') >= 0,
-      visible: shell.indexOf('app.visible') >= 0
-    },
-    powerSave: powerSave(),
-    activeTheme: activeTheme(themeList()),
-    permissions: { contacts: granted('READ_CONTACTS'), calendar: granted('READ_CALENDAR'), location: granted('ACCESS_COARSE_LOCATION') }
-  };
-};
-
-/** People with birthdays (from contacts, or the Birthdays calendar), the owner, recent drafts. */
+/** The list for the screen, the owner's own date and the settings that shape the list. */
 exports.people = function () {
   var settings = loadSettings();
   var day = today();
-  var found = allPeople(settings);
-  var list = birthdays.schedule(found.list, day).map(function (person) {
-    return {
-      id: person.id,
-      name: person.name,
-      birthday: person.birthday,
-      next: person.next,
-      inDays: person.inDays,
-      when: birthdays.when(person.inDays),
-      age: person.age,
-      starred: Boolean(person.starred),
-      close: Boolean(person.close),
-      marked: Boolean(person.marked),
-      days: person.days,
-      source: person.source || found.source
-    };
-  });
+  var found = scheduled(settings, day);
+  var sent = loadSent();
   var owner = ownerBirthday(settings);
   var ownerInfo = { birthday: owner.birthday, source: owner.source };
   if (owner.birthday) {
@@ -1158,122 +569,184 @@ exports.people = function () {
     ownerInfo.age = birthdays.age(owner.birthday, ownerInfo.next);
   }
   return {
-    permission: { contacts: granted('READ_CONTACTS'), calendar: granted('READ_CALENDAR') },
+    day: day,
+    permission: { contacts: granted('READ_CONTACTS') },
     source: found.source,
-    people: list,
+    people: found.list.map(function (person) { return row(person, sent); }),
     unreadable: found.unreadable,
     owner: ownerInfo,
-    drafts: recentDrafts(20),
+    soonDays: settings.soonDays,
     remindDays: settings.remindDays,
     remindTime: settings.remindTime
   };
 };
 
-/** Asks for access (from the screen only — the system dialog needs it): 'contacts', 'calendar', 'location'. */
-exports.requestAccess = function (what) {
-  var names = { contacts: 'READ_CONTACTS', calendar: 'READ_CALENDAR', location: 'ACCESS_COARSE_LOCATION' };
-  var wanted = what ? [].concat(what) : ['contacts', 'calendar'];
-  var out = {};
-  wanted.forEach(function (kind) {
-    if (!names[kind]) return;
-    out[kind] = Boolean(safely('разрешение', function () { return axiko.permission([names[kind]]); }));
-  });
-  spawn(function () { safely('проверка', function () { exports.check(); }); });
-  return out;
+/** Asks for access to the contacts (from the screen only — the system dialog needs it). */
+exports.requestAccess = function () {
+  var ok = Boolean(safely('разрешение', function () { return axiko.permission(['READ_CONTACTS']); }));
+  if (ok) spawn(function () { safely('проверка', function () { exports.check(null, { silent: true }); }); });
+  return { contacts: ok };
 };
 
-/**
- * Who to remind and how early: setPerson('Петя', { days: 3 }) or setPerson(id, { remind: false }).
- * Days without `remind` means "remind".
- */
-exports.setPerson = function (who, options) {
-  options = options || {};
+/** Mutes the reminders of a person (or brings them back). */
+exports.mute = function (who, on) {
   var settings = loadSettings();
-  var person = findPerson(settings, who);
-  if (!person) throw new Error('Не нашёл человека с днём рождения: ' + who);
+  var person = needPerson(settings, who);
   locked(function () {
-    var raw = readJson(DATA + '/settings.json', {});
-    raw.people = raw.people || {};
-    var mark = raw.people[person.id] || {};
-    if (typeof options.remind === 'boolean') mark.remind = options.remind;
-    if (options.days !== undefined && options.days !== null && options.days !== '') {
-      mark.days = Number(options.days);
-      if (typeof options.remind !== 'boolean') mark.remind = true;
-    }
-    mark.name = person.name;
-    raw.people[person.id] = mark;
-    writeJson(DATA + '/settings.json', config.normalize(raw));
+    var raw = readJson(SETTINGS, {});
+    raw.people = config.normalize(raw).people;
+    if (on === false) delete raw.people[person.id];
+    else raw.people[person.id] = { mute: true, name: person.name };
+    writeJson(SETTINGS, config.normalize(raw));
   });
   changed();
-  var marked = birthdays.markClose([person], loadSettings())[0];
-  return { id: marked.id, name: marked.name, close: marked.close, days: marked.days };
+  return { id: person.id, name: person.name, muted: on !== false };
 };
 
-/** A greeting: kind 'owner' (for the owner's birthday) or 'contact' with a person (its draft text). */
-exports.greeting = function (kind, who) {
-  if (kind === 'contact' || who) return exports.draft(who).text;
-  var settings = loadSettings();
-  var facts = ownerFacts();
-  var text = null;
-  if (settings.greetModel) {
-    text = safely('модель', function () {
-      return cleanText(require('lib/ai').ask({ role: 'holidays.greeting', system: OWNER_SYSTEM, prompt: 'Факты: ' + JSON.stringify(facts) }));
-    });
-  }
-  return text || ownerTemplate(facts);
+/** The button of a reminder in the shade: no more reminders about this person. */
+exports.muteFromNotice = function (args) {
+  return exports.mute(args && args.person, true);
 };
 
-/** A draft greeting for a person: { contact, name, text, by: 'model' | 'template', at }. Never sent by the module. */
-exports.draft = function (who) {
+// ---- the greeting ----------------------------------------------------------------------------
+
+var GREETING_SYSTEM = 'Ты помогаешь владельцу поздравить человека. Напиши черновик сообщения от лица владельца: ' +
+  'по-русски, 2–4 предложения. Пиши в тоне владельца: он описан в поле tone; если есть toneSample — подражай манере ' +
+  'владельца (длина, обращение, пунктуация), но не копируй пример. Опирайся только на факты; не выдумывай общих ' +
+  'воспоминаний, событий и подробностей о человеке. Если в notes сказано, как владелец обращается к этому человеку, — ' +
+  'обращайся так же. Если есть lastYear — не повторяй его. Если есть avoid — напиши иначе. Ответь только текстом сообщения, ' +
+  'без кавычек и пояснений.';
+
+var OCCASIONS = { birthday: 'день рождения', anniversary: 'годовщина', other: 'другой праздник' };
+
+/** The text last year (or earlier) that went to this person, to not repeat it. */
+function lastSentText(id, date) {
+  var sent = loadSent();
+  var best = null;
+  Object.keys(sent).forEach(function (key) {
+    var at = key.lastIndexOf(':');
+    if (key.slice(0, at) !== String(id) || key.slice(at + 1) >= date || !sent[key].text) return;
+    if (!best || key > best.key) best = { key: key, text: sent[key].text };
+  });
+  return best ? best.text : null;
+}
+
+function modelText(person, settings, avoid) {
+  var first = person.name.split(/\s+/)[0];
+  var notes = [];
+  safely('память', function () {
+    notes = require('lib/memory').search(first, 5).map(function (note) { return String(note.text); })
+      .filter(function (note) { return note.toLowerCase().indexOf(first.toLowerCase()) >= 0; }).slice(0, 3);
+  });
+  var facts = { who: person.name, occasion: OCCASIONS[person.kind] || OCCASIONS.birthday, turns: person.age, date: person.next, tone: settings.tone, notes: notes };
+  if (settings.toneSample) facts.toneSample = settings.toneSample;
+  var last = lastSentText(person.id, person.next);
+  if (last) facts.lastYear = last;
+  if (avoid) facts.avoid = avoid;
+  return cleanText(require('lib/ai').ask({ role: 'holidays.greeting', system: GREETING_SYSTEM, prompt: 'Факты: ' + JSON.stringify(facts) }));
+}
+
+function entryOf(person, draft) {
+  return {
+    id: person.id,
+    name: person.name,
+    kind: person.kind,
+    date: person.next,
+    text: draft.text,
+    by: draft.by,
+    at: draft.at,
+    hasPhone: Boolean(person.phone),
+    sent: Boolean(person.sent)
+  };
+}
+
+/**
+ * The draft for a person's date: the saved one, or a new one (options.again — another variant than
+ * the saved). { id, name, kind, date, text, by: 'model' | 'template' | 'owner', at, hasPhone, sent }.
+ * Never sent by the module.
+ */
+exports.draft = function (who, options) {
+  options = options || {};
   var settings = loadSettings();
-  var person = findPerson(settings, who);
-  if (!person) throw new Error('Не нашёл человека с днём рождения: ' + who);
-  var day = today();
-  var next = birthdays.next(person.birthday, day);
-  var age = birthdays.age(person.birthday, next);
+  var person = needPerson(settings, who);
+  var key = sentKey(person.id, person.next);
+  var drafts = loadDrafts();
+  if (drafts[key] && !options.again) return entryOf(person, drafts[key]);
   var text = null;
   var by = 'template';
   if (settings.greetModel) {
-    text = safely('модель', function () {
-      var first = person.name.split(/\s+/)[0];
-      var notes = [];
-      safely('память', function () {
-        notes = require('lib/memory').search(first, 5).map(function (note) { return String(note.text); })
-          .filter(function (note) { return note.toLowerCase().indexOf(first.toLowerCase()) >= 0; }).slice(0, 3);
-      });
-      var facts = { name: person.name, turns: age, birthday: next, notes: notes };
-      return cleanText(require('lib/ai').ask({ role: 'holidays.greeting', system: CONTACT_SYSTEM, prompt: 'Факты: ' + JSON.stringify(facts) }));
-    });
+    text = safely('модель', function () { return modelText(person, settings, drafts[key] ? drafts[key].text : null); });
     if (text) by = 'model';
   }
-  if (!text) text = birthdays.template(person.name, age);
-  var entry = { contact: person.id, name: person.name, text: text, by: by, at: Date.now() };
-  noteHistory(day, { draft: entry }, settings);
-  safely('ачивки', function () { rememberGreeting(person, day, next, settings); });
-  // «Входящие», when installed, keep it in the person's chat too (nothing is sent, nothing opens).
-  var inbox = null;
-  try {
-    inbox = require('modules/inbox/main.js');
-  } catch (absent) {
-    inbox = null;
-  }
-  if (inbox && typeof inbox.draftFor === 'function') {
-    var put = safely('входящие', function () {
-      return inbox.draftFor(person.name, text, by === 'model' ? 'model' : 'owner', { notify: false, open: false, copy: false });
-    });
-    if (put && put.ok) entry.inbox = String(put.title || person.name);
-  }
-  changed();
-  return entry;
+  if (!text) text = birthdays.template(person);
+  var draft = { text: text, by: by, at: Date.now() };
+  locked(function () {
+    var fresh = loadDrafts();
+    fresh[key] = draft;
+    saveDrafts(fresh, settings);
+  });
+  return entryOf(person, draft);
 };
 
-/** The button of a birthday reminder: makes the draft, copies it, shows it in a notification. */
-exports.draftFromNotice = function (args) {
-  var entry = exports.draft(args && args.contact);
-  safely('буфер обмена', function () { axiko.clipboard.set(entry.text); });
-  var where = entry.inbox ? ' Черновик лежит и во «Входящих», в беседе «' + entry.inbox + '».' : '';
-  notify({ title: 'Черновик: ' + entry.name, text: entry.text + '\n\nТекст скопирован — вставьте его в чат сами.' + where, open: SCREEN + '?tab=people' });
-  return entry;
+/** The owner's own wording of a draft is kept for the date. */
+exports.saveDraft = function (who, text) {
+  var settings = loadSettings();
+  var person = needPerson(settings, who);
+  var clean = String(text || '').trim().slice(0, 1000);
+  if (!clean) throw new Error('Текст пустой');
+  locked(function () {
+    var drafts = loadDrafts();
+    drafts[sentKey(person.id, person.next)] = { text: clean, by: 'owner', at: Date.now() };
+    saveDrafts(drafts, settings);
+  });
+  return true;
+};
+
+/** Opens the message app with the number and the text filled in. The owner taps send there. */
+function composeSms(phone, text) {
+  try {
+    var intent = new android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse('smsto:' + phone));
+    intent.putExtra('sms_body', String(text));
+    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+    context.startActivity(intent);
+  } catch (error) {
+    axiko.openUrl('sms:' + phone + '?body=' + encodeURIComponent(String(text)));
+  }
+}
+
+/** Remembers that a greeting went out for the person's current date (the list marks «поздравлен»). */
+function remember(person, way, text, settings) {
+  var day = today();
+  locked(function () {
+    var sent = loadSent();
+    sent[sentKey(person.id, person.next)] = { day: day, way: way, text: String(text || '') };
+    saveSent(sent, settings);
+  });
+  if (person.kind === 'birthday' && !person.muted) safely('ачивки', function () { rememberGreeting(person, day, person.next, settings); });
+  changed();
+}
+
+/** The message app with the draft: { ok, phone }. The owner taps send; the date is marked as greeted. */
+exports.sendSms = function (who, text) {
+  var settings = loadSettings();
+  var person = needPerson(settings, who);
+  if (!person.phone) throw new Error('У человека нет номера');
+  var body = String(text || '').trim();
+  if (!body) throw new Error('Текст пустой');
+  composeSms(person.phone, body);
+  remember(person, 'sms', body, settings);
+  return { ok: true, phone: person.phone };
+};
+
+/** The system «share» sheet with the draft; the date is marked as greeted. */
+exports.share = function (who, text) {
+  var settings = loadSettings();
+  var person = needPerson(settings, who);
+  var body = String(text || '').trim();
+  if (!body) throw new Error('Текст пустой');
+  axiko.share(body, person.name);
+  remember(person, 'share', body, settings);
+  return { ok: true };
 };
 
 exports.copy = function (text) {
@@ -1281,241 +754,117 @@ exports.copy = function (text) {
   return true;
 };
 
-/** Opens the person's card in Contacts: from there the owner picks the chat and sends it. */
+/** Marks the date as greeted without sending anything from here (a call, a visit, another app). */
+exports.markSent = function (who, way) {
+  var settings = loadSettings();
+  var person = needPerson(settings, who);
+  var drafts = loadDrafts();
+  var draft = drafts[sentKey(person.id, person.next)];
+  remember(person, way || 'manual', draft ? draft.text : '', settings);
+  return { id: person.id, name: person.name, date: person.next, sent: true };
+};
+
+/** Takes the «поздравлен» mark off the person's current date. */
+exports.unmarkSent = function (who) {
+  var settings = loadSettings();
+  var person = needPerson(settings, who);
+  locked(function () {
+    var sent = loadSent();
+    var year = calendar.parse(person.next).year;
+    delete sent[sentKey(person.id, person.next)];
+    delete sent[sentKey(person.id, calendar.onYear(person.birthday.month, person.birthday.day, year))];
+    saveSent(sent, settings);
+  });
+  changed();
+  return { id: person.id, name: person.name, sent: false };
+};
+
+/** Opens the person's card in Contacts. */
 exports.openContact = function (id) {
-  id = String(id || '');
+  id = String(id || '').split(':')[0];
   if (!/^\d+$/.test(id)) return false;
   axiko.openUrl('content://com.android.contacts/contacts/' + id);
   return true;
 };
 
-/** The answer to «Первый снег. Включить зимнее оформление?»: { yes: true|false } or a boolean. */
-exports.answerSnow = function (args) {
-  var yes = args && typeof args === 'object' ? Boolean(args.yes) : Boolean(args);
-  locked(function () {
-    var state = loadState();
-    if (!state.firstSnow) throw new Error('Первого снега в этом сезоне ещё не было');
-    state.firstSnow.accepted = yes;
-    state.firstSnow.answered = Date.now();
-    saveState(state);
-  });
-  return exports.check();
-};
-
-/** Looks at the weather now, whatever the setting's pause says (for the screen and the agent). */
-exports.checkWeather = function () {
-  return weatherCheck(true);
-};
-
-/** Switches the look off until the current occasion is over ("выключи снег"). */
-exports.decorOff = function () {
-  var result = locked(function () {
-    var settings = loadSettings();
-    var state = loadState();
-    var day = today();
-    var computed = computePlan(settings, state, day, buildCtx(settings, state, { cached: true }), decorFiles());
-    state.offKey = computed.plan ? computed.plan.key : null;
-    state.preview = null;
-    apply(null, state, settings, day, { force: true });
-    saveState(state);
-    return { off: true, title: computed.plan ? computed.plan.title : null };
-  });
-  changed();
-  return result;
-};
-
-/** Puts the look back on (after decorOff, or after the owner chose another theme). */
-exports.decorOn = function () {
-  locked(function () {
-    var state = loadState();
-    state.offKey = null;
-    state.ownerChoseKey = null;
-    state.ownerChose = false;
-    saveState(state);
-  });
-  return exports.check();
-};
-
-function previewPlan(occasion, day, files) {
-  var plan = decor.plan([{ id: occasion.id, title: occasion.title, occasion: occasion, anchor: day, start: day, end: day, egg: true, consent: true, priority: 100 }],
-    { strength: 'full', confetti: true, known: known(files) });
-  if (plan) plan.key = 'preview:' + occasion.id;
-  return plan;
-}
-
-function occasionById(settings, id) {
-  id = String(id || '');
-  var all = occasions(settings, true);
-  var found = all.filter(function (occasion) { return occasion.id === id; })[0];
-  if (!found && id.indexOf('birthday:') === 0) found = all.filter(function (occasion) { return occasion.rule && occasion.rule.contact === '*'; })[0];
-  return found || null;
-}
-
-/** The look of an occasion on the phone for a while (the setting when seconds are not given). */
-exports.preview = function (id, seconds) {
-  var settings = loadSettings();
-  var occasion = occasionById(settings, id);
-  if (!occasion) throw new Error('Нет повода ' + id);
-  var files = decorFiles();
-  var day = today();
-  var plan = previewPlan(occasion, day, files);
-  if (!plan) throw new Error('У повода «' + occasion.title + '» нет оформления — показывать нечего');
-  var span = Math.max(5, Math.min(600, Number(seconds) || settings.previewSeconds));
-  var until = Date.now() + span * 1000;
-  locked(function () {
-    var state = loadState();
-    apply(plan, state, settings, day, { force: true });
-    state.preview = { id: occasion.id, title: occasion.title, until: until };
-    saveState(state);
-  });
-  changed();
-  later('holidays.preview', until + 500, function () { exports.endPreview(false); });
-  return { id: occasion.id, title: occasion.title, until: until, seconds: span };
-};
-
-/** Ends the preview; a timer of an older preview (force false) leaves a newer one alone. */
-exports.endPreview = function (force) {
-  var ended = locked(function () {
-    var state = loadState();
-    if (!state.preview) return true;
-    if (force !== true && state.preview.until > Date.now() + 1000) return false;
-    state.preview = null;
-    saveState(state);
-    return true;
-  });
-  return ended ? exports.check() : { preview: true };
-};
-
-/** For the mock-up on the screen: the CSS of an occasion's look and the owner's colours under it. */
-exports.previewCss = function (id) {
-  var settings = loadSettings();
-  var occasion = occasionById(settings, id);
-  if (!occasion) throw new Error('Нет повода ' + id);
-  var files = decorFiles();
-  var day = today();
-  var plan = previewPlan(occasion, day, files);
-  var themes = themeList();
-  var state = loadState();
-  var owner = ownerTheme(themes, state);
-  var base = {};
-  Object.keys(decor.KIT).forEach(function (key) { base[key] = decor.KIT[key]; });
-  Object.keys(owner.tokens || {}).forEach(function (key) { base[key] = owner.tokens[key]; });
-  return {
-    id: occasion.id,
-    title: occasion.title,
-    about: occasion.about || '',
-    look: plan ? decor.describe(plan) : '',
-    css: plan ? decor.css(plan, cssOptions(settings, files, base, true, day)) : '',
-    base: base,
-    seconds: settings.previewSeconds
-  };
-};
+// ---- the owner's own dates ---------------------------------------------------------------------
 
 /**
- * The owner's own occasion: { title, date: '14.06' | '14.06.2027' | '2027-06-14', yearly (true),
- * remind (days ahead), accent ('#RRGGBB'), decor ('snow' …), wallpaper (English words) } — or
- * { title, rule } with any rule of calendar.js. Kept in data/holidays/own.json.
+ * Adds a date: { name, date: '14.06' | '14.06.1990', kind: 'birthday' | 'anniversary' | 'other',
+ * phone }. Kept in data/holidays/people.json.
  */
-exports.addOccasion = function (input) {
+exports.addPerson = function (input) {
   input = input || {};
-  var title = String(input.title || '').trim();
-  if (!title) throw new Error('Нужно название повода');
-  var rule = input.rule;
-  var since = null;
-  if (!rule) {
-    var date = calendar.parseUserDate(input.date);
-    if (!date) throw new Error('Не понимаю дату «' + (input.date || '') + '». Пример: 14.06 или 14.06.2027');
-    var yearly = input.yearly !== false;
-    if (!yearly && !date.year) throw new Error('Для разового повода нужен год: 14.06.2027');
-    rule = yearly ? { fixed: pad(date.month) + '-' + pad(date.day) } : { date: calendar.iso(date.year, date.month, date.day) };
-    if (yearly && date.year) since = date.year;
+  var entry = birthdays.cleanManual({ id: 'm-' + Date.now().toString(36), name: input.name, date: input.date, kind: input.kind, phone: input.phone });
+  if (!entry) {
+    if (!String(input.name || '').trim()) throw new Error('Нужно имя');
+    throw new Error('Не понимаю дату «' + (input.date || '') + '». Пример: 14.06 или 14.06.1990');
   }
-  if (!calendar.validRule(rule) || rule.contact === '*') throw new Error('Непонятное правило повода');
-  var files = decorFiles();
-  var occasion = {
-    id: 'own-' + Date.now().toString(36),
-    title: title.slice(0, 80),
-    rule: rule,
-    priority: Number(input.priority) || 60,
-    icon: input.icon && /^[a-z]+$/.test(input.icon) ? input.icon : 'heart',
-    remind: Math.max(0, Math.min(60, Math.round(Number(input.remind) || 0))),
-    about: String(input.about || '').slice(0, 300)
-  };
-  if (decor.isHex(input.accent)) occasion.accent = String(input.accent).toUpperCase();
-  var decorNames = [].concat(input.decor || []).filter(function (name) { return known(files).indexOf(name) >= 0; });
-  if (decorNames.length) occasion.decor = decorNames.length === 1 ? decorNames[0] : decorNames;
-  if (input.wallpaper) occasion.wallpaper = String(input.wallpaper).replace(/[^a-zA-Z ]/g, '').trim().slice(0, 60);
-  if (since) occasion.since = since;
   locked(function () {
-    var list = ownList();
-    list.push(occasion);
-    writeJson(DATA + '/own.json', list);
+    var list = readJson(PEOPLE, []);
+    list.push(entry);
+    saveManual(list);
   });
-  spawn(function () { safely('проверка', function () { exports.check(); }); });
-  return occasion;
+  changed();
+  return { id: entry.id, name: entry.name, kind: entry.kind };
 };
 
-/** Removes the owner's own occasion; a built-in one is switched off instead. */
-exports.removeOccasion = function (id) {
-  var outcome = locked(function () {
-    var list = ownList();
-    var left = list.filter(function (occasion) { return occasion.id !== id; });
-    if (left.length !== list.length) {
-      writeJson(DATA + '/own.json', left);
-      return { removed: true };
-    }
-    if (builtins().some(function (occasion) { return occasion.id === id; })) {
-      var raw = readJson(DATA + '/settings.json', {});
-      var values = config.normalize(raw);
-      if (values.off.indexOf(id) < 0) values.off.push(id);
-      raw.off = values.off;
-      writeJson(DATA + '/settings.json', config.normalize(raw));
-      return { disabled: true };
-    }
-    return null;
+/** Changes a date the owner added. */
+exports.updatePerson = function (id, input) {
+  var done = locked(function () {
+    var list = readJson(PEOPLE, []);
+    var at = -1;
+    list.forEach(function (item, index) { if (item.id === id) at = index; });
+    if (at < 0) return null;
+    var old = list[at];
+    var date = input && input.date !== undefined ? input.date : (old.birthday.year ? old.birthday.day + '.' + old.birthday.month + '.' + old.birthday.year : old.birthday.day + '.' + old.birthday.month);
+    var entry = birthdays.cleanManual({
+      id: id,
+      name: input && input.name !== undefined ? input.name : old.name,
+      date: date,
+      kind: input && input.kind !== undefined ? input.kind : old.kind,
+      phone: input && input.phone !== undefined ? input.phone : old.phone
+    });
+    if (!entry) return false;
+    list[at] = entry;
+    saveManual(list);
+    return true;
   });
-  if (!outcome) throw new Error('Нет повода ' + id);
-  spawn(function () { safely('проверка', function () { exports.check(); }); });
-  return outcome;
+  if (done === null) throw new Error('Нет такой даты');
+  if (done === false) throw new Error('Не понимаю дату «' + (input.date || '') + '». Пример: 14.06 или 14.06.1990');
+  changed();
+  return true;
 };
 
-/** Switches an occasion (built-in or own) on or off. */
-exports.setOccasion = function (id, on) {
-  locked(function () {
-    var raw = readJson(DATA + '/settings.json', {});
-    var values = config.normalize(raw);
-    var off = values.off.filter(function (other) { return other !== id; });
-    if (!on) off.push(id);
-    raw.off = off;
-    writeJson(DATA + '/settings.json', config.normalize(raw));
+exports.removePerson = function (id) {
+  var removed = locked(function () {
+    var list = readJson(PEOPLE, []);
+    var left = list.filter(function (item) { return item.id !== id; });
+    if (left.length === list.length) return false;
+    saveManual(left);
+    return true;
   });
-  spawn(function () { safely('проверка', function () { exports.check(); }); });
-  return { id: id, on: Boolean(on) };
+  if (!removed) throw new Error('Нет такой даты');
+  changed();
+  return true;
 };
 
-exports.ownOccasions = function () {
-  return ownList();
+/** The dates the owner added, as they are kept (for editing). */
+exports.manual = function () {
+  return manualList();
 };
 
-/** { values, schema, occasions, decors } for the «Настройки» and «Свои поводы» tabs. */
+// ---- settings, the widget, other modules ---------------------------------------------------------
+
+/** { values, schema } for the «Настройки» tab. */
 exports.settings = function () {
-  var values = loadSettings();
-  return {
-    values: values,
-    schema: config.SCHEMA,
-    occasions: occasions(values, true).map(function (occasion) {
-      return { id: occasion.id, title: occasion.title, own: Boolean(occasion.own), on: values.off.indexOf(occasion.id) < 0, about: occasion.about || '' };
-    }),
-    decors: known(decorFiles()).map(function (name) {
-      return { id: name, title: decor.DECORS[name] ? decor.DECORS[name].title : name };
-    })
-  };
+  return { values: loadSettings(), schema: config.SCHEMA };
 };
 
-/** Saves the settings (people marks stay unless given), re-arms the jobs, checks the day anew. */
+/** Saves the settings (the muted people stay unless given) and sets the jobs anew. */
 exports.saveSettings = function (values) {
   var merged = locked(function () {
-    var raw = readJson(DATA + '/settings.json', {});
+    var raw = readJson(SETTINGS, {});
     var next = {};
     Object.keys(raw).forEach(function (key) { next[key] = raw[key]; });
     Object.keys(values || {}).forEach(function (key) {
@@ -1523,23 +872,27 @@ exports.saveSettings = function (values) {
       next[key] = values[key];
     });
     var clean = config.normalize(next);
-    writeJson(DATA + '/settings.json', clean);
+    writeJson(SETTINGS, clean);
     return clean;
   });
   registerJobs(merged);
-  spawn(function () { safely('проверка', function () { exports.check(); }); });
+  changed();
   return merged;
 };
 
-/** The home-screen widget: what is on now and what is coming. */
+/** The home-screen widget: the next dates. */
 exports.widget = function () {
   var settings = loadSettings();
-  var state = loadState();
-  var day = today();
-  var ctx = buildCtx(settings, state, { cached: true });
-  var list = calendar.upcoming(occasions(settings), day, Math.min(settings.upcomingDays, 31), ctx).slice(0, 4);
-  var lines = list.map(function (item) {
-    return (item.active && item.inDays !== 0 ? 'Сейчас' : birthdays.when(item.inDays)) + ': ' + item.title;
-  });
-  return { title: 'Праздники', text: lines.length ? lines.join('\n') : 'В ближайший месяц поводов нет', open: SCREEN };
+  var list = scheduled(settings, today(), { cached: true }).list.filter(function (person) { return !person.muted; }).slice(0, 4);
+  var lines = list.map(function (person) { return birthdays.when(person.inDays) + ': ' + person.name; });
+  return { title: 'Праздники', text: lines.length ? lines.join('\n') : 'Дат пока нет', open: SCREEN };
+};
+
+/** For other modules (Обои дня, Сказки на ночь): the owner's own birthday is the occasion of the day. */
+exports.occasionToday = function (dateIso) {
+  var settings = loadSettings();
+  var day = dateIso ? String(dateIso).slice(0, 10) : today();
+  var owner = ownerBirthday(settings).birthday;
+  if (!owner || !calendar.parse(day) || calendar.onYear(owner.month, owner.day, calendar.parse(day).year) !== day) return null;
+  return { id: 'birthday-owner', title: 'Ваш день рождения', decor: null, wallpaper: 'festive lights bokeh' };
 };

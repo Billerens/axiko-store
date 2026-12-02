@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/train-switches",
-  "requires": [],
+  "worksWith": [],
   "shell": []
 }

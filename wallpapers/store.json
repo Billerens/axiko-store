@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/wallpapers",
-  "requires": [],
+  "worksWith": [],
   "shell": ["notify.actions", "widget.image", "job.once"]
 }

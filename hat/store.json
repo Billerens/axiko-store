@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/hat",
-  "requires": [],
+  "worksWith": [],
   "shell": ["speech.stream", "vibrate.pattern", "app.visible"]
 }

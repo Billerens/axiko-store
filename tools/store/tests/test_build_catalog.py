@@ -50,10 +50,10 @@ class CatalogBuildTests(unittest.TestCase):
         path.write_bytes(raw if isinstance(raw, bytes) else raw.encode('utf-8'))
         return path
 
-    def package(self, folder='clock', identity=None, kind='module', target=None, requires=None, version='0.1.0', descriptor_name=None):
+    def package(self, folder='clock', identity=None, kind='module', target=None, requires=None, version='0.1.0', descriptor_name=None, works_with=None):
         identity = identity or folder
         target = target or ('modules/' if kind == 'module' else 'modules/' + kind + 's/') + identity
-        described = {'id': identity, 'kind': kind, 'title': 'Clock', 'target': target, 'requires': requires or []}
+        described = {'id': identity, 'kind': kind, 'title': 'Clock', 'target': target, 'requires': requires or [], 'worksWith': works_with or []}
         if version is not None:
             described['version'] = version
         self.write(folder + '/store.json', json.dumps(described))
@@ -133,7 +133,7 @@ class CatalogBuildTests(unittest.TestCase):
 
     def test_runtime_id_alias_maps_dependencies_and_preserves_save_version(self):
         self.package('life-rpg', 'rpg', version='0.3.2')
-        self.package('puzzle', kind='game', requires=['life-rpg'], version='1.4.0')
+        self.package('puzzle', kind='game', works_with=['life-rpg'], version='1.4.0')
         self.build()
         manifest = json.loads((self.out / 'puzzle-1.4.0.package.json').read_bytes())
         # Each package has its own version; an optional neighbour is named as it is in the store now.
@@ -154,6 +154,54 @@ class CatalogBuildTests(unittest.TestCase):
             versions.compare('0.1.9', '0.1.10'), versions.compare('1.0.0', '1.0.0'), versions.compare('1.0.0', '1.0.0-rc.1'),
             versions.compare('1.0.0-alpha', '1.0.0-alpha.1'), versions.compare('1.0.0-alpha.2', '1.0.0-alpha.10'),
             versions.compare('1.0.0-beta', '1.0.0-alpha.1'), versions.compare('1.0.0+build.1', '1.0.0+build.2')])
+
+    def test_required_and_optional_dependencies_reach_the_manifest_and_the_card(self):
+        self.package('engine', version='0.2.0')
+        self.package('pet', version='0.1.3')
+        self.package('series', requires=['engine'], works_with=['pet'], version='1.0.0')
+        self.build()
+        manifest = json.loads((self.out / 'series-1.0.0.package.json').read_bytes())
+        self.assertEqual([{'id': 'engine', 'version': '>=0.2.0'}], manifest['dependencies'])
+        self.assertEqual([{'id': 'pet', 'version': '>=0.1.3'}], manifest['optionalDependencies'])
+        cards = {card['id']: card for card in self.cards()}
+        # The card repeats the manifest, so a client knows the whole set before it downloads anything.
+        self.assertEqual(manifest['dependencies'], cards['series']['dependencies'])
+        self.assertEqual(manifest['optionalDependencies'], cards['series']['optionalDependencies'])
+        self.assertNotIn('dependencies', cards['engine'])
+        self.assertNotIn('optionalDependencies', cards['engine'])
+
+    def test_a_required_dependency_must_be_offered_and_must_not_go_round(self):
+        self.package('series', requires=['engine'])
+        self.assertIn('series: requires engine', self.build(False)['blocked'][-1]['error'])
+        self.package('engine', requires=['series'])
+        self.assertIn('circle', self.build(False)['blocked'][-1]['error'])
+        self.package('engine')
+        self.package('series', requires=['engine'], works_with=['engine'])
+        self.assertIn('both in requires and in worksWith', self.build(False)['blocked'][0]['error'])
+        self.package('series', requires=['series'])
+        self.assertIn('itself', self.build(False)['blocked'][0]['error'])
+
+    def test_a_changed_dependency_list_needs_a_new_version(self):
+        self.args.base_download_url = None
+        self.args.download_url_template = 'https://example.test/releases/{id}-v{version}'
+        self.package('engine', version='0.2.0')
+        self.package('series', works_with=['engine'])
+        self.build()
+        self.publish()
+        # The files are the same, but what a client must install with the package is not.
+        self.package('series', requires=['engine'])
+        self.assertIn('raise the version', self.build(False)['blocked'][0]['error'])
+        self.package('series', requires=['engine'], version='0.1.1')
+        self.build()
+        card = {card['id']: card for card in self.cards()}['series']
+        self.assertEqual([{'id': 'engine', 'version': '>=0.2.0'}], card['dependencies'])
+        self.assertNotIn('optionalDependencies', card)
+        # Unchanged again: the card keeps the lists of the published manifest.
+        self.publish()
+        self.package('engine', version='0.3.0')
+        self.write('engine/main.js', "exports.start = function () { return 'newer'; };\n")
+        self.build()
+        self.assertEqual([{'id': 'engine', 'version': '>=0.2.0'}], {card['id']: card for card in self.cards()}['series']['dependencies'])
 
     def publish(self):
         """What an author does after uploading a build: the index goes to the store and the build is recorded."""

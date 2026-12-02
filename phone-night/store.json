@@ -1,18 +1,18 @@
 {
   "id": "phone-night",
   "kind": "module",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "title": "The Secret Life of the Phone",
-  "summary": "A morning report on what the phone did at night: who woke it, who used the network, where the battery went — with a smile, but every number is real",
+  "summary": "A morning report on what the phone did at night: who woke it, what drained the battery, and a tap to rein that app in — with a smile, but every number is real",
   "tags": ["phone", "reports"],
   "locales": {
     "ru": {
       "title": "Тайная жизнь телефона",
-      "summary": "Утренний отчёт о том, что телефон делал ночью: кто его будил, кто ходил в сеть, куда ушла батарея — с улыбкой, но каждая цифра настоящая",
+      "summary": "Утренний отчёт о том, что телефон делал ночью: кто его будил, что посадило батарею, и кнопка, чтобы унять это приложение — с улыбкой, но каждая цифра настоящая",
       "tags": ["телефон", "отчёты"]
     }
   },
   "target": "modules/phone-night",
-  "requires": [],
+  "worksWith": [],
   "shell": ["notify.actions", "notice.full"]
 }

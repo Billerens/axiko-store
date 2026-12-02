@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/minesweeper-rogue",
-  "requires": [],
+  "worksWith": [],
   "shell": []
 }

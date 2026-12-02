@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/merge-forge",
-  "requires": [],
+  "worksWith": [],
   "shell": ["vibrate.pattern", "app.visible"]
 }

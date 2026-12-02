@@ -81,5 +81,12 @@ test('links: on by default, the habit off until the owner turns it on; the habit
   assert.strictEqual(settings.normalize({ habitName: '   ' }).habitName, 'Ночь без телефона');
 });
 
+test('sampling and culprit settings: numbers clamped, the restrict button on', function () {
+  var d = settings.defaults();
+  assert.deepStrictEqual([d.sampleMinutes, d.drainMinPercent, d.culpritMinutes, d.restrictBackground], [30, 2, 10, true]);
+  var n = settings.normalize({ sampleMinutes: 1, drainMinPercent: 999, culpritMinutes: '15', restrictBackground: 'false' });
+  assert.deepStrictEqual([n.sampleMinutes, n.drainMinPercent, n.culpritMinutes, n.restrictBackground], [10, 50, 15, false]);
+});
+
 console.log((count - failed) + ' из ' + count + ' прошли');
 if (failed) process.exitCode = 1;

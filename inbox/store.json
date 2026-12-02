@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/inbox",
-  "requires": [],
+  "worksWith": [],
   "shell": ["notice.full", "notice.removed", "notice.open", "notify.actions", "dnd"]
 }

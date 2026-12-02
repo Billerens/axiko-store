@@ -67,6 +67,12 @@ exports.usageKind = function (type) {
   return USAGE[Number(type)] || null;
 };
 
+/** `cmd appops get <pkg> RUN_ANY_IN_BACKGROUND` -> 'allow' | 'ignore' | 'deny' | 'default' | 'foreground' (default when it says nothing). */
+exports.appopMode = function (text) {
+  var match = /RUN_ANY_IN_BACKGROUND\s*:\s*([a-z_]+)/i.exec(String(text || ''));
+  return match ? match[1].toLowerCase() : 'default';
+};
+
 // ---- dumpsys alarm ----------------------------------------------------------------------------
 
 /**

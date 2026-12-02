@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/health",
-  "requires": [],
+  "worksWith": [],
   "shell": ["notify.actions", "job.once", "usage", "off"]
 }

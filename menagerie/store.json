@@ -13,7 +13,7 @@
     }
   },
   "target": "modules/games/menagerie",
-  "requires": [],
+  "worksWith": [],
   "shell": [
     "app.visible",
     "job.once",

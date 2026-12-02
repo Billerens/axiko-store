@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/garden",
-  "requires": [],
+  "worksWith": [],
   "shell": ["app.visible", "job.once", "vibrate.pattern"]
 }

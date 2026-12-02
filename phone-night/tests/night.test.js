@@ -450,5 +450,103 @@ test('links: no neighbours — no lines, the rest of the report as before', func
   assert.ok(night.templateReport(old, s).lines.length > 3);
 });
 
+// A night without Shizuku: no history, alarms, checkin, jobs; the module's own samples and the usage journal only.
+function bare(key) {
+  return scenario(key, function (made) {
+    var i = made.input;
+    var t = function (hhmm) { return night.at(i.night, hhmm, s.dayBoundary); };
+    i.history = null;
+    i.alarmDiff = null;
+    i.checkinDiff = null;
+    i.jobs = null;
+    i.deviceIdle = null;
+    i.historyNote = 'нет прав ADB';
+    var levels = { '23:30': 91, '00:00': 90, '01:00': 89, '02:00': 88, '03:00': 87, '04:00': 81, '05:00': 80, '06:00': 79 };
+    var extra = Object.keys(levels).map(function (hhmm) {
+      return { at: t(hhmm), kind: 'battery', src: 'live', extra: { level: levels[hhmm], charging: false } };
+    });
+    extra.push({ at: t('03:05'), kind: 'resumed', package: 'ru.marketplace.app', src: 'usage' });
+    extra.push({ at: t('03:35'), kind: 'paused', package: 'ru.marketplace.app', src: 'usage' });
+    i.events = night.mergeEvents([i.events, extra], s.mergeSeconds * 1000);
+  });
+}
+
+test('without Shizuku: the battery curve from the samples, the apps in front, where it fell fastest', function () {
+  var f = facts(bare());
+  assert.strictEqual(f.battery.source, 'battery');
+  assert.strictEqual(f.battery.samples, 7, 'снимок 23:30 — до окна ночи');
+  assert.ok(f.batteryPoints.length >= 8, 'линия батареи — по снимкам модуля');
+  assert.strictEqual(f.wakers.ok, false);
+  assert.strictEqual(f.drain.ok, true);
+  assert.deepStrictEqual([night.hhmm(f.drain.from), night.hhmm(f.drain.to), f.drain.drop, f.drain.perHour], ['03:00', '04:00', 6, 6]);
+  assert.deepStrictEqual(f.drain.apps, [{ app: 'Маркетплейс', pkg: 'ru.marketplace.app', minutes: 30 }]);
+  assert.deepStrictEqual(f.front.top.map(function (r) { return [r.app, r.minutes]; }), [['Маркетплейс', 30], ['Telegram', 6]]);
+  assert.strictEqual(f.front.top[0].opens, 1);
+});
+
+test('culprit: power, wake-ups, the fall, a service, the screen, traffic — the strongest first', function () {
+  var f = facts(bare());
+  assert.deepStrictEqual([f.culprit.app, f.culprit.kind, f.culprit.pkg], ['Маркетплейс', 'drain', 'ru.marketplace.app']);
+  // Without the fall the longest service takes it.
+  var calm = bare();
+  calm.input.events = calm.input.events.filter(function (e) { return e.kind !== 'battery'; });
+  var g = facts(calm);
+  assert.strictEqual(g.drain.ok, false);
+  assert.deepStrictEqual([g.culprit.app, g.culprit.kind, g.culprit.minutes], ['Telegram', 'service', 30]);
+  // The whole night with all of Shizuku: Android's estimate wins.
+  var h = facts(scenario());
+  assert.strictEqual(h.culprit.kind, 'power');
+  // The threshold is a setting.
+  var strict = facts(calm, Object.assign({}, s, { culpritMinutes: 60, trafficMb: 100 }));
+  assert.strictEqual(strict.culprit, null);
+  // Hidden apps and Axiko itself are never named.
+  var hidden = facts(calm, Object.assign({}, s, { hidden: ['org.telegram.messenger'] }));
+  assert.notStrictEqual(hidden.culprit && hidden.culprit.pkg, 'org.telegram.messenger');
+  calm.input.selfPkg = 'org.telegram.messenger';
+  assert.notStrictEqual((facts(calm).culprit || {}).pkg, 'org.telegram.messenger');
+});
+
+test('culprit: lines of the template, the model\'s facts, and the check passes', function () {
+  var f = facts(bare());
+  var report = night.templateReport(f, s);
+  var byKey = {};
+  report.lines.forEach(function (line) { byKey[line.key] = line.text; });
+  assert.strictEqual(byKey.drain, 'Быстрее всего батарея таяла с 03:00 до 04:00: −6%, около 6% в час; в это время работали «Маркетплейс» (30 мин).');
+  assert.strictEqual(byKey.service, 'Дольше всех работал в фоне: «Telegram» — 30 мин службой.');
+  assert.strictEqual(byKey.front, 'Дольше всех на экране: «Маркетплейс» — 30 мин, открытий 1.');
+  assert.ok(!byKey.wakers, 'без Shizuku будильников нет — и строки нет');
+  var mf = night.modelFacts(f);
+  assert.strictEqual(mf.culprit.app, 'Маркетплейс');
+  assert.strictEqual(mf.drain.percent, 6);
+  var check = night.checkStory({ headline: report.headline, lines: report.lines.map(function (l) { return l.text; }), tip: '' }, mf,
+    Object.assign({}, s, { storySentences: 40 }));
+  assert.deepStrictEqual(check.errors, []);
+  var story = { headline: 'Кто съел батарею', lines: ['Главный виновник — «Маркетплейс»: работал 30 минут, пока батарея таяла быстрее всего.'], tip: '' };
+  assert.deepStrictEqual(night.checkStory(story, mf, s).errors, []);
+  var invented = { headline: 'x', lines: ['«Маркетплейс» съел 17% батареи.'], tip: '' };
+  assert.ok(night.checkStory(invented, mf, s).errors.length > 0);
+  var sources = night.storySources({ by: 'model', lines: story.lines }, report, f);
+  assert.ok(/UsageStatsManager|BatteryManager/.test(sources[0].from), sources[0].from);
+});
+
+test('charging samples: a fall on the charger is not blamed on anyone', function () {
+  var made = bare();
+  made.input.events.forEach(function (e) { if (e.kind === 'battery') e.extra.charging = true; });
+  var f = facts(made);
+  assert.strictEqual(f.battery.charging.any, true);
+  assert.ok(!f.drain.ok || night.hhmm(f.drain.from) !== '03:00', 'падение на зарядке — не виновник');
+});
+
+test('frontTime: a pause or the screen going off closes the app; launchers are skipped', function () {
+  var w = { from: 1000, to: 100000 };
+  var rows = night.frontTime([
+    { at: 500, kind: 'resumed', package: 'a' }, { at: 2000, kind: 'paused', package: 'a' },
+    { at: 3000, kind: 'resumed', package: 'b' }, { at: 9000, kind: 'screen_off' },
+    { at: 10000, kind: 'resumed', package: 'home' }, { at: 20000, kind: 'paused', package: 'home' },
+    { at: 30000, kind: 'resumed', package: 'a' }
+  ], w, ['home']);
+  assert.deepStrictEqual(rows, [{ pkg: 'a', ms: 71000, opens: 1 }, { pkg: 'b', ms: 6000, opens: 1 }]);
+});
+
 console.log((count - failed) + ' из ' + count + ' прошли');
 if (failed) process.exitCode = 1;

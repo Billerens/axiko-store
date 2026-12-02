@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/pet",
-  "requires": ["health"],
+  "worksWith": ["health"],
   "shell": ["widget.image", "home.cards", "notify.actions", "off"]
 }

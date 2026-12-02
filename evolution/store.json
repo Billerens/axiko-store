@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/evolution",
-  "requires": [],
+  "worksWith": [],
   "shell": []
 }

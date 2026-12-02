@@ -392,6 +392,43 @@ exports.openAppSettings = function (pkg) {
     android.net.Uri.parse('package:' + String(pkg))));
 };
 
+/**
+ * The app's battery page (the advanced power usage detail where the system has it), else its
+ * system page. -> 'battery' | 'app'
+ */
+exports.openAppBattery = function (pkg) {
+  try {
+    var intent = new android.content.Intent('android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL', android.net.Uri.parse('package:' + String(pkg)));
+    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+    var found = intent.resolveActivity(context.getPackageManager());
+    if (found) {
+      (host.activity || context).startActivity(intent);
+      return 'battery';
+    }
+  } catch (error) { /* the system page below */ }
+  exports.openAppSettings(pkg);
+  return 'app';
+};
+
+exports.selfPackage = function () {
+  return String(context.getPackageName());
+};
+
+/** The background mode of an app (appops RUN_ANY_IN_BACKGROUND) through Shizuku: { ok, mode, note }. */
+exports.backgroundMode = function (pkg, s) {
+  var result = exports.run('cmd appops get ' + String(pkg) + ' RUN_ANY_IN_BACKGROUND', true, s);
+  return { ok: result.ok, mode: result.ok ? parse.appopMode(result.out) : null, note: result.ok ? '' : result.note || firstLine(result.out) };
+};
+
+/** Sets it: mode 'ignore' restricts the background work, 'allow' / 'default' gives it back. */
+exports.setBackground = function (pkg, mode, s) {
+  if (!/^[A-Za-z0-9_.]+$/.test(String(pkg)) || !/^[a-z]+$/.test(String(mode))) return { ok: false, note: 'не то имя пакета или режима' };
+  if (String(pkg) === exports.selfPackage()) return { ok: false, note: 'Axiko себя не ограничивает' };
+  var result = exports.run('cmd appops set ' + String(pkg) + ' RUN_ANY_IN_BACKGROUND ' + String(mode), true, s);
+  var failed = !result.ok || /exception|error|unknown|invalid/i.test(result.out);
+  return { ok: !failed, note: failed ? result.note || firstLine(result.out) : '' };
+};
+
 exports.openUsageAccess = function () {
   return startScreen(new android.content.Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
 };

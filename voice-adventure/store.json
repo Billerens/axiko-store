@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/voice-adventure",
-  "requires": [],
+  "worksWith": [],
   "shell": ["speech.render", "notify.actions", "app.visible"]
 }

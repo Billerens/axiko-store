@@ -91,7 +91,7 @@
   // Defaults of the settings the graph checks need when no config comes (node tools).
   var GRAPH_DEFAULTS = {
     'name.min': 2, 'name.max': 24, 'name.words': 3, 'desc.max': 120, 'near.minLen': 6, 'near.distance': 1,
-    'batch.size': 40, 'batch.maxNew': 15, 'reaction.noneShare': 0.4, 'pool.recent': 30, 'triple.share': 0.1
+    'batch.size': 40, 'batch.maxNew': 15, 'reaction.noneShare': 0.4, 'pool.recent': 30, 'triple.share': 0.1, 'reward.modelMult': 2
   };
 
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -422,8 +422,14 @@
     var reward = cfg['reward.base'] * Math.pow(cfg['reward.growth'], e.tier) * Math.pow(cfg['retort.mult'], lv(state, 'retort')) *
       Math.pow(cfg['tincture.mult'], tinctures(state)) * (mult || 1);
     if (e.cat === 'небо' && eventOn(state, 'comet', now)) reward *= cfg['comet.mult'];
+    // The model's own element: a bigger reward, and a mark in the Book until the owner looks at it.
+    if (e.src === 'model') {
+      reward *= opt(cfg, 'reward.modelMult');
+      if (!state.meta.fresh) state.meta.fresh = {};
+      state.meta.fresh[key] = now;
+    }
     gain(state, reward);
-    var out = { key: key, name: e.name, tier: e.tier, reward: reward, desc: e.desc, src: e.src };
+    var out = { key: key, name: e.name, tier: e.tier, reward: reward, desc: e.desc, src: e.src, model: e.src === 'model' };
     if (eventOn(state, 'scholar', now) && !state.run.event.done) {
       var bonus = incomeRate(state, cfg) * cfg['scholar.rewardMin'] * 60 * (mult || 1);
       gain(state, bonus);
@@ -433,6 +439,16 @@
     }
     state.run.found = (state.run.found || 0) + 1;
     return out;
+  }
+
+  /** The owner looked at a new find of the model: the mark in the Book goes. */
+  function seen(state, key) {
+    if (state.meta.fresh && state.meta.fresh[key]) delete state.meta.fresh[key];
+  }
+
+  /** How many finds of the model wait to be looked at. */
+  function freshCount(state) {
+    return state.meta.fresh ? Object.keys(state.meta.fresh).length : 0;
   }
 
   function open(state, k, now) {
@@ -1865,7 +1881,7 @@
     useHint: useHint, useLoupe: useLoupe, hintPick: hintPick, frontier: frontier, stockCount: stockCount, stockOf: stockOf,
     highlights: highlights, upgradeList: upgradeList, costOf: costOf, capOf: capOf, value: value, sellPrice: sellPrice,
     incomeRate: incomeRate, sourceRate: sourceRate, power: power, cubePeriod: cubePeriod, orderReward: orderReward,
-    orderSlots: orderSlots, unlocked: unlocked, unlocksOf: unlocksOf, stones: stones, tinctures: tinctures, discover: discover,
+    orderSlots: orderSlots, unlocked: unlocked, unlocksOf: unlocksOf, stones: stones, tinctures: tinctures, discover: discover, seen: seen, freshCount: freshCount,
     eventOn: eventOn, have: have, lv: lv, bot: bot,
     SOURCES: SOURCES, UPGRADES: UPGRADES, UNLOCKS: UNLOCKS, EVENTS: EVENTS, STONE: STONE, TINCT: TINCT
   };

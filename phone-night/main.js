@@ -23,10 +23,11 @@ var SCREEN = 'modules/phone-night/ui/index.html';
 var SETTINGS_PATH = 'data/phone-night/settings.json';
 var RAW = 'data/phone-night/raw';
 var BOOT_PATH = 'data/phone-night/boot.json';
+var RESTRICTED_PATH = 'data/phone-night/restricted.json';
 var ROLE = 'phone-night.story';
 var TOOL_PATH = 'tools/phone_night.js';
 var TOOL_MARK = '// Инструмент модуля «Тайная жизнь телефона»';
-var JOBS = ['phone-night.evening', 'phone-night.morning', 'phone-night.late'];
+var JOBS = ['phone-night.evening', 'phone-night.morning', 'phone-night.late', 'phone-night.sample'];
 var DAY = 864e5;
 var HOUR = 36e5;
 
@@ -116,6 +117,7 @@ function register(s) {
   job('phone-night.evening', { at: s.nightStart }, function () { require(MAIN).snapshotEvening(); });
   job('phone-night.morning', { at: s.nightEnd }, function () { require(MAIN).morning('time'); });
   job('phone-night.late', { at: s.lateReportAt }, function () { require(MAIN).morning('late'); });
+  job('phone-night.sample', { every: s.sampleMinutes }, function () { require(MAIN).sample(); });
 }
 
 /** The night the screen shows now: the one going on (from the evening) or the last one. */
@@ -169,6 +171,8 @@ exports.handle = function (name, data, options) {
   } else if (name === 'power') {
     kind = 'power';
     extra = { charging: Boolean(data.charging) };
+    var level = phone.battery();
+    if (level && level.ok) extra.level = level.level;
   } else if (name === 'network') {
     kind = 'network';
     extra = { online: Boolean(data.online), wifi: Boolean(data.wifi) };
@@ -192,6 +196,21 @@ function maybeMorning(now, s) {
     }
   });
 }
+
+/**
+ * The job that samples the battery in the night's window: the level and the charging, into the
+ * journal as kind 'battery'. -> { id, level, charging } or { skipped }
+ */
+exports.sample = function () {
+  var s = values();
+  var now = Date.now();
+  if (!s.enabled) return { skipped: 'журнал выключен' };
+  if (!night.logging(now, s)) return { skipped: 'не ночь' };
+  var battery = phone.battery();
+  if (!battery.ok) return { skipped: battery.note || 'батарея не ответила' };
+  var id = record('battery', null, { level: battery.level, charging: Boolean(battery.charging), temp: battery.temp }, now);
+  return { id: id, level: battery.level, charging: Boolean(battery.charging) };
+};
 
 /** Removes events the checks made (by id). */
 exports.dropEvents = function (ids) {
@@ -398,7 +417,7 @@ function gather(key, s, now) {
   var apps = phone.apps(unique(pkgs), unique(uids), names);
 
   var notices = phone.noticesOn();
-  var liveCount = live.filter(function (event) { return event.kind !== 'axiko_start'; }).length;
+  var liveCount = live.filter(function (event) { return event.kind !== 'axiko_start' && event.kind !== 'battery'; }).length;
   var liveNote = !s.enabled ? 'журнал выключен в настройках'
     : notices === false ? 'нет доступа к уведомлениям — журнал видит только экран, зарядку и сеть'
       : liveCount ? '' : 'журнал за эту ночь пуст: Axiko не работал или был выключен';
@@ -431,7 +450,8 @@ function gather(key, s, now) {
     evening: evening, morning: morning,
     history: history, historyNote: morning && morning.extra ? morning.extra.historyNote || '' : 'утреннего снимка ещё не было',
     alarmDiff: alarmDiff, checkinDiff: checkinDiff, traffic: traffic, jobs: jobs, deviceIdle: deviceIdle, boot: boot,
-    apps: apps, sources: sources
+    apps: apps, sources: sources,
+    selfPkg: typeof phone.selfPackage === 'function' ? phone.selfPackage() : null
   };
 }
 
@@ -641,7 +661,8 @@ function lite(facts) {
     traffic: { ok: Boolean(facts.traffic && facts.traffic.ok), totalMb: facts.traffic ? facts.traffic.totalMb : null, top: facts.traffic ? facts.traffic.top : [] },
     notifications: { total: facts.notifications ? facts.notifications.total : 0 },
     doze: { ok: Boolean(facts.doze && facts.doze.ok), fullMinutes: facts.doze ? facts.doze.fullMinutes : null },
-    reboots: (facts.reboots || []).length
+    reboots: (facts.reboots || []).length,
+    culprit: facts.culprit ? { app: facts.culprit.app, pkg: facts.culprit.pkg, kind: facts.culprit.kind } : null
   };
 }
 
@@ -895,6 +916,7 @@ exports.nights = function (limit) {
         night: row.night, title: f.title, battery: f.battery, window: f.window,
         topWaker: top ? { app: top.app, pkg: top.pkg, wakeups: top.wakeups } : null,
         wakeups: f.wakers && f.wakers.ok ? f.wakers.total : null,
+        culprit: f.culprit ? { app: f.culprit.app, pkg: f.culprit.pkg, kind: f.culprit.kind } : null,
         screens: f.screen ? f.screen.on : null, unlocks: f.screen ? f.screen.unlocks : null,
         ownerMinutes: f.owner ? f.owner.minutes : null, reboots: f.reboots || 0,
         by: story.by || (row.template ? 'template' : 'model'), headline: story.headline || f.title
@@ -967,7 +989,7 @@ exports.status = function () {
     shizuku: phone.shizuku(), usage: phone.usageAccess(), notices: phone.noticesOn(), doze: phone.dozeExempt(),
     dump: phone.selfDump(), features: phone.features(), model: modelReady(), useModel: s.useModel,
     evening: snapshotSummary(snapshotOf(key, 'evening')), morning: snapshotSummary(snapshotOf(key, 'morning')),
-    morningFrom: night.morningFrom(key, s), reportWhen: s.reportWhen
+    morningFrom: night.morningFrom(key, s), reportWhen: s.reportWhen, restrict: s.restrictBackground
   };
 };
 
@@ -985,6 +1007,62 @@ exports.sources = function () {
 exports.openAppSettings = function (pkg) {
   if (!pkg || !/^[A-Za-z0-9_.]+$/.test(String(pkg))) throw new Error('Нет такого пакета: ' + pkg);
   return phone.openAppSettings(String(pkg));
+};
+
+/** The app's battery page (its system page where the phone has none). -> 'battery' | 'app' */
+exports.openAppBattery = function (pkg) {
+  if (!pkg || !/^[A-Za-z0-9_.]+$/.test(String(pkg))) throw new Error('Нет такого пакета: ' + pkg);
+  return phone.openAppBattery(String(pkg));
+};
+
+function restricted() {
+  try {
+    return axiko.files.readJson(RESTRICTED_PATH, {}) || {};
+  } catch (error) {
+    return {};
+  }
+}
+
+/** The apps whose background work the owner restricted from here: { pkg: { app, was, at } }. */
+exports.restrictions = function () {
+  return restricted();
+};
+
+/**
+ * Forbids the app's background work (appops RUN_ANY_IN_BACKGROUND ignore) through Shizuku, by the
+ * owner's button; the mode it had is kept for the undo. -> { ok, note }
+ */
+exports.restrictBackground = function (pkg) {
+  var s = values();
+  if (!pkg || !/^[A-Za-z0-9_.]+$/.test(String(pkg))) return { ok: false, note: 'Нет такого пакета: ' + pkg };
+  pkg = String(pkg);
+  if (!s.restrictBackground) return { ok: false, note: 'кнопка выключена в настройках' };
+  if (!phone.shizuku().ready) return { ok: false, note: phone.shizuku().note || 'Shizuku не готов' };
+  var list = restricted();
+  var before = phone.backgroundMode(pkg, s);
+  var was = before.ok && before.mode && before.mode !== 'ignore' ? before.mode : 'allow';
+  var done = phone.setBackground(pkg, 'ignore', s);
+  if (!done.ok) return done;
+  var named = phone.apps([pkg], [], {}).byPkg[pkg] || pkg;
+  list[pkg] = { app: named, was: list[pkg] ? list[pkg].was : was, at: Date.now() };
+  axiko.files.writeJson(RESTRICTED_PATH, list);
+  changed('restrict');
+  return { ok: true, note: '' };
+};
+
+/** The undo: the mode the app had before comes back. -> { ok, note } */
+exports.restoreBackground = function (pkg) {
+  var s = values();
+  pkg = String(pkg || '');
+  var list = restricted();
+  var mode = list[pkg] && list[pkg].was ? list[pkg].was : 'allow';
+  if (!phone.shizuku().ready) return { ok: false, note: phone.shizuku().note || 'Shizuku не готов' };
+  var done = phone.setBackground(pkg, mode, s);
+  if (!done.ok) return done;
+  delete list[pkg];
+  axiko.files.writeJson(RESTRICTED_PATH, list);
+  changed('restrict');
+  return { ok: true, note: '' };
 };
 
 exports.openUsageAccess = function () { return phone.openUsageAccess(); };

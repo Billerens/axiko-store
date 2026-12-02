@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/focus",
-  "requires": ["inbox"],
+  "worksWith": ["inbox"],
   "shell": ["dnd", "notify.actions", "off", "job.once", "vibrate.pattern", "usage"]
 }

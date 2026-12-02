@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/rpg",
-  "requires": ["health", "pet", "achievements", "spending"],
+  "worksWith": ["health", "pet", "achievements", "spending"],
   "shell": []
 }

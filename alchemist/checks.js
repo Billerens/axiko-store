@@ -58,16 +58,16 @@ exports['дерево: ацикличное, достижимое, ступен�
   var x = load();
   var r = x.sim.checkTree(x.sim.content(), x.sim.graph(), x.cfg);
   t.ok(r.ok, 'ошибки дерева: ' + r.problems.slice(0, 5).join('; '));
-  t.ok(r.counts.elements >= 122, 'элементов ' + r.counts.elements);
+  t.ok(r.counts.elements >= 300, 'элементов ' + r.counts.elements);
 };
 
-exports['ручной набор: 92 элемента и 91 рецепт'] = function (t) {
+exports['ручной набор: от 300 элементов и 400 рецептов'] = function (t) {
   var x = load();
   var c = x.sim.content();
   var base = c.elements.filter(function (e) { return e.src === 'base'; });
   var recipes = c.recipes.filter(function (r) { return r.src === 'base'; });
-  t.equal(base.length, 92, 'элементов ручного набора');
-  t.equal(recipes.length, 91, 'рецептов ручного набора');
+  t.ok(base.length >= 300, 'элементов ручного набора: ' + base.length);
+  t.ok(recipes.length >= 400, 'рецептов ручного набора: ' + recipes.length);
 };
 
 exports['ответ модели: латиница, стихия, цикл и чужая пара отвергнуты'] = function (t) {

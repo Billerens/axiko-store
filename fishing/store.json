@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/games/fishing",
-  "requires": [],
+  "worksWith": [],
   "shell": ["vibrate.pattern", "app.visible"]
 }

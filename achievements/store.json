@@ -1,7 +1,7 @@
 {
   "id": "achievements",
   "kind": "module",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Life Achievements",
   "summary": "Achievements for real life: sleep, steps, habits, places, spending, screen and games. The format for the agent is AGENT.md",
   "tags": ["life", "achievements"],
@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/achievements",
-  "requires": ["health", "pet", "spending"],
+  "worksWith": ["health", "pet", "spending"],
   "shell": ["home.cards"]
 }

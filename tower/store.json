@@ -13,7 +13,7 @@
     }
   },
   "target": "modules/games/tower",
-  "requires": [],
+  "worksWith": [],
   "shell": [
     "vibrate.pattern",
     "app.visible"

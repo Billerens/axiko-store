@@ -1,5 +1,5 @@
-// A pretend Axiko engine for main.js under node: the workspace files in memory, themes, notifications,
-// jobs and a clock that the test moves. Only what main.js touches is here.
+// A pretend Axiko engine for main.js under node: the workspace files in memory, notifications,
+// jobs, the message app and a clock that the test moves. Only what main.js touches is here.
 var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
@@ -12,21 +12,16 @@ function plain(value) {
 
 /**
  * options: features ([] or null — null: the shell does not know the question), now ('2026-12-20T12:00'),
- * granted (permissions), contacts (rows), profile (rows), weatherCode, powerSave, inbox (true),
- * model (text the model answers, or null — no model).
+ * granted (permissions), contacts (event rows), phones (phone rows), profile (rows), model (text the
+ * model answers, a function of the request, or null — no model), memory (notes the memory finds),
+ * nativeSms (false — the Android intent is missing, the link is opened instead).
  */
 exports.make = function (options) {
   options = options || {};
   var now = Date.parse(options.now || '2026-11-14T12:00:00');
   var disk = {};
-  disk['modules/holidays/occasions.json'] = fs.readFileSync(path.join(ROOT, 'occasions.json'), 'utf8');
-  fs.readdirSync(path.join(ROOT, 'decor')).forEach(function (name) {
-    disk['modules/holidays/decor/' + name] = fs.readFileSync(path.join(ROOT, 'decor', name), 'utf8');
-  });
-  var themes = { midnight: { name: 'Полночь', tokens: { bg: '#000000', surface: '#0E0E0E', accent: '#8B7CFF' }, css: '.card { border-radius: 4px; }' } };
-  var active = 'midnight';
   var queue = [];
-  var log = { notify: [], native: [], jobs: {}, on: {}, emits: [], base: [], clip: null, opened: null, said: [], inbox: [], granted: [] };
+  var log = { notify: [], native: [], jobs: {}, on: {}, emits: [], clip: null, opened: null, shared: null, sms: null, asked: [], granted: [], permission: [] };
 
   function native(method) {
     var args = Array.prototype.slice.call(arguments, 1);
@@ -36,31 +31,10 @@ exports.make = function (options) {
         if (!options.features) throw new Error('Нет операции shell.features');
         return plain(options.features);
       case 'theme.list':
-        return plain(Object.keys(themes).map(function (id) {
-          return { id: id, name: themes[id].name, tokens: themes[id].tokens, css: themes[id].css, active: id === active };
-        }));
+        return plain(options.themes || []);
       case 'theme.set':
-        active = args[0] || '';
-        return true;
-      case 'theme.save':
-        themes[args[0]] = plain(args[1]);
-        disk['themes/' + args[0] + '.json'] = JSON.stringify(args[1]);
-        return true;
       case 'theme.remove':
-        delete themes[args[0]];
-        delete disk['themes/' + args[0] + '.json'];
-        if (active === args[0]) active = '';
-        return true;
       case 'theme.decor':
-        if (args[0]) disk['themes/_decor.css'] = String(args[0]);
-        else delete disk['themes/_decor.css'];
-        return true;
-      case 'modules.list':
-        return [{ id: 'holidays' }, { id: 'inbox' }, { id: 'notes' }];
-      case 'snap.list':
-        return [{ time: now - 86400000, label: 'Модуль' }, { time: now - 2 * 86400000, label: 'Перед откатом: x' }];
-      case 'speech.say':
-        log.said.push(args[0]);
         return true;
       default:
         throw new Error('Нет операции ' + method);
@@ -91,46 +65,37 @@ exports.make = function (options) {
   var mocks = {
     'lib/axiko': {
       files: files,
-      rows: function (uri) {
+      rows: function (uri, columns, where) {
         if (uri.indexOf('profile') >= 0) return plain(options.profile || []);
-        if (uri.indexOf('contacts/data') >= 0) return plain(options.contacts || []);
+        if (uri.indexOf('contacts/data') >= 0) {
+          if (/phone/.test(where)) return plain(options.phones || []);
+          return plain(options.contacts || []);
+        }
         return [];
       },
-      permission: function () { return true; },
+      permission: function (names) {
+        log.permission.push(names);
+        return true;
+      },
       notify: function (payload) {
         log.notify.push(plain(payload));
         return log.notify.length;
       },
       clipboard: { set: function (text) { log.clip = String(text); } },
       openUrl: function (url) { log.opened = url; },
-      http: {
-        get: function () {
-          return { ok: true, json: function () { return { current: { weather_code: options.weatherCode || 0, temperature_2m: -2, is_day: 1 } }; } };
-        }
-      },
+      share: function (text, title) { log.shared = { text: text, title: title }; },
       widget: { refresh: function () {} }
     },
     'lib/ai': {
-      ask: function () {
+      ask: function (request) {
+        log.asked.push(plain(request));
         if (options.model === null) throw new Error('нет модели');
+        if (typeof options.model === 'function') return options.model(request);
         return options.model || '«С днём рождения!»';
       }
     },
-    'lib/memory': { search: function () { return []; } },
-    'lib/base': {
-      add: function (record) { log.base.push(plain(record)); },
-      kinds: function () { return [{ kind: 'sleep', count: 120 }]; },
-      sql: function () { return [{ n: 340 }]; }
-    }
+    'lib/memory': { search: function () { return plain(options.memory || []); } }
   };
-  if (options.inbox) {
-    mocks['modules/inbox/main.js'] = {
-      draftFor: function (name, text, source) {
-        log.inbox.push({ name: name, text: text, source: source });
-        return { ok: true, title: name };
-      }
-    };
-  }
 
   if (options.achievements) {
     // «Ачивки за жизнь» installed: achieve.js finds main.js on the disk and calls its grant().
@@ -156,25 +121,33 @@ exports.make = function (options) {
   var granted = options.granted || [];
   var context = {
     checkSelfPermission: function (name) { return granted.indexOf(name.replace('android.permission.', '')) >= 0 ? 0 : -1; },
-    getSystemService: function (name) {
-      if (name === 'power') return { isPowerSaveMode: function () { return Boolean(options.powerSave); } };
-      if (name === 'location') return { getLastKnownLocation: function () { return { getTime: function () { return now; }, getLatitude: function () { return 55.75; }, getLongitude: function () { return 37.62; } }; } };
-      return null;
-    },
-    getPackageManager: function () {
-      return { getPackageInfo: function () { return { firstInstallTime: Date.parse(options.installed || '2025-11-10T10:00:00') }; } };
-    },
-    getPackageName: function () { return 'app.axiko'; }
+    startActivity: function (intent) { log.sms = intent; }
   };
+
+  // The Android classes the message app needs: an intent that remembers what was put into it.
+  var android = {
+    content: {
+      Intent: function (action, uri) {
+        this.action = action;
+        this.uri = uri;
+        this.extras = {};
+        this.putExtra = function (key, value) { this.extras[key] = value; };
+        this.addFlags = function () {};
+      }
+    },
+    net: { Uri: { parse: function (text) { return String(text); } } }
+  };
+  android.content.Intent.ACTION_SENDTO = 'android.intent.action.SENDTO';
+  android.content.Intent.FLAG_ACTIVITY_NEW_TASK = 268435456;
 
   var sandbox = {
     console: { log: function () {}, warn: function () {}, error: function (text) { log.errors = (log.errors || []).concat([String(text)]); } },
     Date: FakeDate,
     JSON: JSON,
     Math: Math,
+    encodeURIComponent: encodeURIComponent,
     native: native,
     context: context,
-    host: { activity: {} },
     java: { util: { concurrent: { locks: { ReentrantLock: function () { this.lock = function () {}; this.unlock = function () {}; } } } } },
     job: function (key, when, fn) { log.jobs[key] = { when: when, fn: fn }; },
     unjob: function (key) { delete log.jobs[key]; },
@@ -183,6 +156,7 @@ exports.make = function (options) {
     sleep: function () {},
     emit: function (name, data) { log.emits.push([name, data]); }
   };
+  if (options.nativeSms !== false) sandbox.android = android;
   sandbox.require = function (name) {
     if (mocks[name]) return mocks[name];
     if (/^\.\//.test(name)) return require(path.join(ROOT, name.slice(2) + (/\.js(on)?$/.test(name) ? '' : '.js')));
@@ -197,10 +171,7 @@ exports.make = function (options) {
     main: sandbox.exports,
     disk: disk,
     files: files,
-    themes: themes,
     log: log,
-    active: function () { return active; },
-    setTheme: function (id) { active = id; },
     at: function (iso) { now = Date.parse(iso); },
     /** Runs what was spawned, as the engine's threads would. */
     drain: function () {

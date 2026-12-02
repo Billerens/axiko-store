@@ -1,5 +1,9 @@
 # Bedtime Series: what’s new
 
+## 0.1.5 — 2026-12-03
+
+- Voice Adventure is now a required dependency: the Store installs it together with the series, because the series is told by its story engine.
+
 ## 0.1.3 — 2026-11-18
 
 - The module API is now called `axiko`; this version needs a build of Axiko with that API.

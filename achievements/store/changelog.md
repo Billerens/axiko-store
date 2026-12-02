@@ -1,5 +1,9 @@
 # Life Achievements: what’s new
 
+## 0.1.5 — 2026-12-03
+
+- The «Critic» and «Artist» achievements are gone together with Game of the Day and Draw and Guess, which left the Store.
+
 ## 0.1.3 — 2026-11-18
 
 - The module API is now called `axiko`; this version needs a build of Axiko with that API.

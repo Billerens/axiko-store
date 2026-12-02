@@ -13,6 +13,6 @@
     }
   },
   "target": "modules/recorder",
-  "requires": ["inbox", "spending"],
+  "worksWith": ["inbox", "spending"],
   "shell": ["notify.actions", "transcribe.segments", "job.once", "speech.render"]
 }

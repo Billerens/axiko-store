@@ -3,7 +3,7 @@ var assert = require('assert');
 var settings = require('../settings.js');
 var t = require('./harness.js');
 
-var TYPES = ['number', 'bool', 'select', 'time', 'text', 'list'];
+var TYPES = ['number', 'bool', 'select', 'time', 'text', 'area'];
 
 t.test('схема: у каждой настройки ключ, группа, подпись, тип и значение по умолчанию', function () {
   var seen = {};
@@ -24,64 +24,55 @@ t.test('схема: у каждой настройки ключ, группа, �
 });
 
 t.test('все числа модуля вынесены в настройки', function () {
-  ['motionSeconds', 'confettiSeconds', 'confettiPieces', 'confettiWindowMinutes', 'previewSeconds', 'upcomingDays',
-    'remindDays', 'draftKeepDays', 'firstSnowDays', 'weatherEveryHours', 'weatherMaxAgeMinutes'].forEach(function (key) {
-    assert.ok(settings.SCHEMA.some(function (item) { return item.key === key && item.type === 'number'; }), key);
+  ['remindDays', 'soonDays', 'lateDays', 'keepDays', 'awardYearDays', 'awardEarlyDays', 'awardMinPeople'].forEach(function (key) {
+    assert.ok(settings.SCHEMA.some(function (item) { return item.key === key && (item.type === 'number' || item.type === 'select'); }), key);
   });
 });
 
-t.test('по умолчанию: полный декор, 60 дней вперёд, напоминание за день в 19:00, первый снег на 3 дня', function () {
+t.test('по умолчанию: напоминание за день в 19:00, ближайшие на 30 дней, тон задан', function () {
   var values = settings.defaults();
-  assert.strictEqual(values.strength, 'full');
-  assert.strictEqual(values.powerSave, 'color');
-  assert.strictEqual(values.upcomingDays, 60);
   assert.strictEqual(values.remindDays, 1);
   assert.strictEqual(values.remindTime, '19:00');
-  assert.strictEqual(values.firstSnowDays, 3);
-  assert.strictEqual(values.memoryLine, false);
+  assert.strictEqual(values.soonDays, 30);
+  assert.strictEqual(values.greetModel, true);
+  assert.ok(values.tone);
   assert.deepStrictEqual(values.people, {});
-  assert.deepStrictEqual(values.off, ['defender-day', 'womens-day', 'russia-day', 'unity-day', 'mothers-day']);
 });
 
-t.test('defaults() отдаёт копию: правка не портит схему', function () {
-  var values = settings.defaults();
-  values.off.push('new-year');
-  assert.strictEqual(settings.defaults().off.indexOf('new-year'), -1);
+t.test('напомнить можно в сам день, за 1, 3 или 7 дней; остальное — по умолчанию', function () {
+  [0, 1, 3, 7].forEach(function (days) {
+    assert.strictEqual(settings.normalize({ remindDays: days }).remindDays, days);
+    assert.strictEqual(settings.normalize({ remindDays: String(days) }).remindDays, days);
+  });
+  assert.strictEqual(settings.normalize({ remindDays: 5 }).remindDays, 1);
+  assert.strictEqual(settings.normalize({ remindDays: 'скоро' }).remindDays, 1);
 });
 
 t.test('числа зажимаются в границы, мусор — значение по умолчанию', function () {
-  var values = settings.normalize({ motionSeconds: 500, confettiPieces: 1, upcomingDays: 'много', remindDays: '3', previewSeconds: 12.6 });
-  assert.strictEqual(values.motionSeconds, 60);
-  assert.strictEqual(values.confettiPieces, 5);
-  assert.strictEqual(values.upcomingDays, 60);
-  assert.strictEqual(values.remindDays, 3);
-  assert.strictEqual(values.previewSeconds, 13);
+  var values = settings.normalize({ soonDays: 500, lateDays: -4, keepDays: 'много', awardMinPeople: 2.6 });
+  assert.strictEqual(values.soonDays, 90);
+  assert.strictEqual(values.lateDays, 0);
+  assert.strictEqual(values.keepDays, 800);
+  assert.strictEqual(values.awardMinPeople, 3);
 });
 
-t.test('время, выбор, флаги', function () {
-  var values = settings.normalize({ remindTime: '7:30', dailyTime: '25:00', strength: 'loud', powerSave: 'off', greetVoice: 'true', closeStarred: 0 });
+t.test('время и флаги', function () {
+  var values = settings.normalize({ remindTime: '7:30', ownerTime: '25:00', greetModel: 'false', ownerGreet: 0 });
   assert.strictEqual(values.remindTime, '07:30');
-  assert.strictEqual(values.dailyTime, '00:05');
-  assert.strictEqual(values.strength, 'full');
-  assert.strictEqual(values.powerSave, 'off');
-  assert.strictEqual(values.greetVoice, true);
-  assert.strictEqual(values.closeStarred, false);
+  assert.strictEqual(values.ownerTime, '09:00');
+  assert.strictEqual(values.greetModel, false);
+  assert.strictEqual(values.ownerGreet, false);
 });
 
-t.test('список выключенных поводов: строкой или массивом, без пустых и повторов', function () {
-  assert.deepStrictEqual(settings.normalize({ off: 'halloween, easter,,halloween' }).off, ['halloween', 'easter']);
-  assert.deepStrictEqual(settings.normalize({ off: [] }).off, []);
+t.test('тексты обрезаются по своему пределу', function () {
+  var values = settings.normalize({ tone: new Array(300).join('я'), toneSample: new Array(900).join('я') });
+  assert.strictEqual(values.tone.length, 120);
+  assert.strictEqual(values.toneSample.length, 400);
 });
 
-t.test('окно первого снега: ММ-ДД, ошибка — по умолчанию', function () {
-  var values = settings.normalize({ firstSnowAfter: '9-15', firstSnowUntil: '13-40' });
-  assert.strictEqual(values.firstSnowAfter, '09-15');
-  assert.strictEqual(values.firstSnowUntil, '12-31');
-});
-
-t.test('отметки людей: только известные поля, дни в границах', function () {
-  var values = settings.normalize({ people: { 12: { remind: true, days: 99, name: 'Аня', extra: 'x' }, 13: { remind: 'yes' } } });
-  assert.deepStrictEqual(values.people, { '12': { remind: true, days: 30, name: 'Аня' }, '13': {} });
+t.test('отметки людей: «не напоминать» и имя; прежнее remind: false тоже', function () {
+  var values = settings.normalize({ people: { 12: { mute: true, name: 'Аня', extra: 'x' }, 13: { remind: false }, 14: { remind: true, days: 3 } } });
+  assert.deepStrictEqual(values.people, { '12': { mute: true, name: 'Аня' }, '13': { mute: true } });
 });
 
 t.test('пустой или сломанный файл — значения по умолчанию', function () {

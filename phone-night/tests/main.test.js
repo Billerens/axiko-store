@@ -194,6 +194,16 @@ var phoneMock = {
   noticesOn: function () { return true; },
   dozeExempt: function () { return true; },
   openAppSettings: function (pkg) { world.opened = pkg; return true; },
+  openAppBattery: function (pkg) { world.openedBattery = pkg; return 'battery'; },
+  selfPackage: function () { return 'app.axiko'; },
+  backgroundMode: function (pkg) { world.modes = world.modes || {}; return { ok: true, mode: world.modes[pkg] || 'allow', note: '' }; },
+  setBackground: function (pkg, mode) {
+    if (pkg === 'app.axiko') return { ok: false, note: 'Axiko себя не ограничивает' };
+    world.modes = world.modes || {};
+    world.modes[pkg] = mode;
+    world.appops = (world.appops || []).concat([pkg + ' ' + mode]);
+    return { ok: true, note: '' };
+  },
   openUsageAccess: function () { return true; },
   openNotices: function () { return true; },
   openBatterySettings: function () { return true; },
@@ -270,12 +280,13 @@ function liveTheNight(m, options) {
 
 // ---- the checks ----------------------------------------------------------------------------------------
 
-test('start: subscriptions, three jobs at the set times, the agent tool', function () {
+test('start: subscriptions, four jobs at the set times, the agent tool', function () {
   fresh();
   var m = main();
   clock.now = t('15:00');
   m.start();
-  assert.deepStrictEqual(Object.keys(world.jobs).sort(), ['phone-night.evening', 'phone-night.late', 'phone-night.morning']);
+  assert.deepStrictEqual(Object.keys(world.jobs).sort(), ['phone-night.evening', 'phone-night.late', 'phone-night.morning', 'phone-night.sample']);
+  assert.deepStrictEqual(world.jobs['phone-night.sample'].when, { every: 30 });
   assert.strictEqual(world.jobs['phone-night.evening'].when.at, '23:00');
   assert.strictEqual(world.jobs['phone-night.morning'].when.at, '07:00');
   assert.strictEqual(world.jobs['phone-night.late'].when.at, '12:00');
@@ -654,6 +665,76 @@ test('checks.js passes on the pretend phone (the screen check is left to the pho
   assert.strictEqual(world.dbs['phone-night'].query('select count(*) as n from reports')[0].n, 0, 'проверки убрали за собой отчёт');
   assert.strictEqual(world.dbs['phone-night'].query('select count(*) as n from events')[0].n, 0, 'проверки убрали за собой событие');
   assert.strictEqual(world.files['data/phone-night/settings.json'], undefined, 'файла настроек не было — и не осталось');
+});
+
+test('the sample job: the battery into the journal inside the night window only, the interval is a setting', function () {
+  fresh();
+  var m = main();
+  clock.now = t('15:00');
+  m.start();
+  assert.strictEqual(m.sample().skipped, 'не ночь');
+  clock.now = t('01:30');
+  world.battery = 88;
+  var done = m.sample();
+  assert.strictEqual(done.level, 88);
+  var rows = world.dbs['phone-night'].query("select kind, extra from events where kind = 'battery'");
+  assert.strictEqual(rows.length, 1);
+  assert.deepStrictEqual(JSON.parse(rows[0].extra), { level: 88, charging: false, temp: 25 });
+  m.saveSettings({ sampleMinutes: 45 });
+  assert.deepStrictEqual(world.jobs['phone-night.sample'].when, { every: 45 });
+  m.saveSettings({ enabled: false });
+  assert.strictEqual(world.jobs['phone-night.sample'], undefined);
+});
+
+test('without Shizuku: a night of samples and the usage journal still names the culprit', function () {
+  fresh();
+  world.noShizuku = true;
+  var m = main();
+  clock.now = t('22:30');
+  m.start();
+  clock.now = t('23:00');
+  world.jobs['phone-night.evening'].fn();
+  var levels = [['23:30', 91], ['01:00', 89], ['03:00', 87], ['04:00', 81], ['05:00', 80], ['06:00', 79]];
+  levels.forEach(function (row) {
+    clock.now = t(row[0]);
+    world.battery = row[1];
+    assert.ok(m.sample().id);
+  });
+  liveTheNight(m, { stopAt: t('00:00') });
+  clock.now = t('07:12', 30);
+  world.battery = 78;
+  var morning = m.morning('unlock');
+  assert.ok(morning.notified, JSON.stringify(morning));
+  var report = m.report(KEY);
+  assert.strictEqual(report.facts.battery.samples >= 5, true);
+  assert.strictEqual(report.facts.drain.ok, true);
+  assert.deepStrictEqual([report.facts.drain.drop, report.facts.drain.source], [6, 'samples']);
+  assert.ok(report.facts.culprit, 'виновник назван без Shizuku');
+  assert.ok(report.timeline.battery.length >= 5);
+});
+
+test('actions on the culprit: the battery page, the background restricted through Shizuku and given back', function () {
+  fresh();
+  var m = main();
+  clock.now = t('15:00');
+  m.start();
+  assert.strictEqual(m.openAppBattery('org.telegram.messenger'), 'battery');
+  assert.strictEqual(world.openedBattery, 'org.telegram.messenger');
+  assert.throws(function () { m.openAppBattery('x; rm -rf /'); });
+  assert.strictEqual(m.restrictBackground('x; rm -rf /').ok, false);
+  assert.strictEqual(m.restrictBackground('app.axiko').ok, false, 'себя Axiko не ограничивает');
+  world.modes = { 'org.telegram.messenger': 'default' };
+  assert.strictEqual(m.restrictBackground('org.telegram.messenger').ok, true);
+  assert.deepStrictEqual(world.appops, ['org.telegram.messenger ignore']);
+  assert.strictEqual(m.restrictions()['org.telegram.messenger'].was, 'default');
+  assert.strictEqual(m.restrictBackground('org.telegram.messenger').ok, true);
+  assert.strictEqual(m.restrictions()['org.telegram.messenger'].was, 'default', 'повторное нажатие не теряет прежний режим');
+  assert.strictEqual(m.restoreBackground('org.telegram.messenger').ok, true);
+  assert.strictEqual(world.modes['org.telegram.messenger'], 'default');
+  assert.deepStrictEqual(m.restrictions(), {});
+  m.saveSettings({ restrictBackground: false });
+  assert.strictEqual(m.restrictBackground('org.telegram.messenger').ok, false);
+  assert.strictEqual(m.status().restrict, false);
 });
 
 Date.now = realNow;

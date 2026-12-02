@@ -21,7 +21,7 @@
     }
   },
   "target": "modules/games/tide-runner",
-  "requires": [],
+  "worksWith": [],
   "shell": [
     "app.visible"
   ]

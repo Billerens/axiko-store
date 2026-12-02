@@ -41,6 +41,7 @@
 
   "reward.base": {"value": 50, "title": "Награда за открытие ступени 0", "min": 1, "max": 10000, "group": "Открытия"},
   "reward.growth": {"value": 3, "title": "Награда за открытие: рост по ступени", "min": 1.1, "max": 10, "step": 0.1, "group": "Открытия"},
+  "reward.modelMult": {"value": 2, "title": "Награда за открытие, придуманное моделью: ×", "min": 1, "max": 20, "step": 0.5, "group": "Открытия"},
   "retort.mult": {"value": 2, "title": "Реторта: награда за открытие ×", "min": 1, "max": 10, "step": 0.1, "group": "Открытия"},
   "up.retort.cost": {"value": 3000, "title": "Реторта: цена", "min": 1, "max": 10000000, "group": "Открытия"},
   "up.retort.growth": {"value": 3, "title": "Реторта: рост цены", "min": 1.1, "max": 20, "step": 0.1, "group": "Открытия"},
@@ -130,7 +131,7 @@
   "queue.max": {"value": 400, "title": "Очередь «спросить, когда будет сеть», пар максимум", "min": 10, "max": 5000, "group": "Запас модели"},
   "quarantine.perRequest": {"value": 5, "title": "Вопросов карантина в запросе", "min": 0, "max": 40, "group": "Запас модели"},
   "fill.everyMin": {"value": 30, "title": "Свой запрос модели не чаще, минут", "min": 5, "max": 1440, "group": "Запас модели"},
-  "prompt.defaultTier": {"value": 4, "title": "Запрос до первой игры: элементы ручного набора до ступени", "min": 1, "max": 10, "group": "Запас модели"},
+  "prompt.defaultTier": {"value": 3, "title": "Запрос до первой игры: элементы ручного набора до ступени", "min": 1, "max": 10, "group": "Запас модели"},
   "art.askIcons": {"value": true, "title": "Просить модель рисовать значки новых элементов", "group": "Запас модели"},
   "art.modelIcons": {"value": true, "title": "Показывать значки, нарисованные моделью (иначе глифы)", "group": "Запас модели"},
   "local.batch":{"value": 5, "title": "Модель на телефоне: пар за раз", "min": 1, "max": 20, "group": "Запас модели"},

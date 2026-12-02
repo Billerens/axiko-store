@@ -354,6 +354,49 @@ def download_base(args, identity: str, version: str) -> str:
     return (args.base_download_url or '').rstrip('/')
 
 
+def declared_dependencies(store: dict, identity: str, ids: dict[str, str], mod: bool) -> tuple[list[str], list[str]]:
+    """`requires`: packages it cannot work without; `worksWith`: neighbours it uses when they are installed."""
+    lists = []
+    for field in ('requires', 'worksWith'):
+        value = store.get(field, [])
+        if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value):
+            raise BuildError(f'store.json {field} must be an array of package IDs')
+        if value and mod:
+            raise BuildError(f'store.json {field}: a mod names its target in extends, not as a dependency')
+        lists.append(sorted(set(ids.get(item, item) for item in value)))
+    required, optional = lists
+    if identity in required or identity in optional:
+        raise BuildError('store.json names the package itself as a dependency')
+    both = set(required) & set(optional)
+    if both:
+        raise BuildError('store.json names ' + ', '.join(sorted(both)) + ' both in requires and in worksWith')
+    return required, optional
+
+
+def dependency_errors(entries: list[dict], published: dict) -> list[str]:
+    """A required dependency is offered by the same catalog, and required ones do not go round in a circle."""
+    offered = {entry['id'] for entry in entries} | set(published)
+    needs = {entry['id']: [dep['id'] for dep in entry.get('dependencies', [])] for entry in entries}
+    errors = [f'{name}: requires {other}, which this catalog does not offer'
+              for name, wanted in needs.items() for other in wanted if other not in offered]
+    state = {}
+
+    def visit(name, trail):
+        if state.get(name) == 'done' or name not in needs:
+            return
+        if state.get(name) == 'open':
+            errors.append('required dependencies go round in a circle: ' + ' → '.join(trail[trail.index(name):] + [name]))
+            return
+        state[name] = 'open'
+        for other in needs[name]:
+            visit(other, trail + [name])
+        state[name] = 'done'
+
+    for name in sorted(needs):
+        visit(name, [])
+    return errors
+
+
 def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str, str], dependency_versions: dict[str, str], published: dict):
     prepared = prepare(folder, license_raw, args.kinds)
     # The rules of the host a package is written for, under the name the host gave them: games name gamesEngine.
@@ -366,9 +409,20 @@ def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str,
         return None, {'id': identity, 'folder': folder.name, 'error': 'Potential credential material; inspect the reported files before publication', 'audit': audit}
     version = prepared['version']
     try:
-        state, changed = versioning.verdict(version, inventory(payload), versioning.released_manifest(args.store.resolve(), identity))
+        released = versioning.released_manifest(args.store.resolve(), identity)
+        state, changed = versioning.verdict(version, inventory(payload), released)
     except versioning.VersionError as error:
         raise BuildError(str(error)) from error
+    required, optional = declared_dependencies(store, identity, ids, bool(mod))
+    # A neighbour is named with the version it has in this store now: the package was written against it.
+    dependencies = {'dependencies': [{'id': dep, 'version': '>=' + dependency_versions.get(dep, version)} for dep in required],
+                    'optionalDependencies': [{'id': dep, 'version': '>=' + dependency_versions.get(dep, version)} for dep in optional]}
+    if state == 'unchanged':
+        # The published manifest is what a client checks; the card repeats it, so its lists are taken as they are.
+        for field, wanted in (('dependencies', required), ('optionalDependencies', optional)):
+            if sorted(dep['id'] for dep in released.get(field, [])) != wanted:
+                raise BuildError(f'{field} differ from the published {version}: raise the version to release the change')
+            dependencies[field] = [dict(dep) for dep in released.get(field, [])]
     try:
         shown, details, listing_notes = listing.collect(folder, store, descriptor, kind, version)
     except listing.ListingError as error:
@@ -380,6 +434,8 @@ def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str,
     }
     entry.update(shown)
     entry['compatibility'].update(hosted)
+    # What it is installed with is known from the card, before anything is downloaded.
+    entry.update({field: value for field, value in dependencies.items() if value})
     if mod:
         entry['extends'] = mod['extends']
         listing_notes.extend(mod['notes'])
@@ -427,10 +483,6 @@ def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str,
         runtime_entry = runtime_entry[len(expected_target) + 1:]
     if not mod and 'code/' + runtime_entry not in payload:
         raise BuildError('Runtime entry is missing from package source')
-    requires = [] if mod else store.get('requires', [])
-    if not isinstance(requires, list) or any(not isinstance(value, str) for value in requires):
-        raise BuildError('store.json requires must be an array of optional integration IDs')
-    optional = sorted(set(ids.get(value, value) for value in requires))
     domains = set()
     network_files = []
     for path, raw in payload.items():
@@ -442,9 +494,8 @@ def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str,
     manifest = {
         'schemaVersion': 1, 'id': identity, 'kind': kind, 'version': version,
         'publisher': args.publisher, 'license': args.license_id, 'sourceFormat': 'readable',
-        'entry': 'code/' + runtime_entry, 'runtime': {'axikoApi': 1}, 'dependencies': [],
-        # An optional integration was written against the neighbour as it is in this store now.
-        'optionalDependencies': [{'id': dep, 'version': '>=' + dependency_versions.get(dep, version)} for dep in optional],
+        'entry': 'code/' + runtime_entry, 'runtime': {'axikoApi': 1},
+        'dependencies': dependencies['dependencies'], 'optionalDependencies': dependencies['optionalDependencies'],
         'capabilities': ['storage.own', 'legacy.full-trust'],
         'networkDomains': sorted(domains),
         'files': [{'path': path, 'size': len(raw), 'sha256': sha256(raw)} for path, raw in sorted(payload.items())],
@@ -569,6 +620,7 @@ def build(args):
                     report['packages'].append(package_report)
             except (BuildError, OSError, ValueError, UnicodeError, TypeError) as error:
                 report['blocked'].append({'id': identity, 'folder': folder.name, 'error': str(error)})
+        report['blocked'].extend({'id': None, 'error': error} for error in dependency_errors(entries, published))
         repository = {'id': args.repository_id, 'title': args.repository_title, 'homepage': args.repository_homepage}
         if args.repository_description:
             repository['description'] = args.repository_description

@@ -70,9 +70,28 @@
     color: var(--ink-3);
   }
 
-  .tip p {
+  .tip p,
+  .culprit p {
     margin: 0 0 12px;
     line-height: 1.5;
+  }
+
+  .culprit .name {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .culprit .actions-row {
+    margin-top: 4px;
+  }
+
+  .culprit .actions-row .btn {
+    flex: 1 1 9em;
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 44px;
   }
 
   /* The text keeps its longest word; «Открыть» goes under it when there is no room beside. */
@@ -515,7 +534,8 @@
   const MAIN = 'modules/phone-night/main.js';
   const h = ui.h;
   const call = (fn, ...args) => axiko.call(MAIN, fn, ...args);
-  const state = { viewing: null, report: null, tab: 'today', busy: false };
+  const state = { viewing: null, report: null, tab: 'today', busy: false, restricted: {} };
+  const oops = (error) => ui.toast(String(error && error.message || error));
 
   const pad = (n) => (n < 10 ? '0' : '') + n;
   const hhmm = (ts) => { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
@@ -553,8 +573,9 @@
     const root = document.getElementById('today');
     if (!state.report) root.replaceChildren(h('div', { class: 'empty' }, h('div', { class: 'spinner' })));
     try {
-      const report = await call('report', night || null);
+      const [report, restricted] = await Promise.all([call('report', night || null), call('restrictions').catch(() => ({}))]);
       state.report = report;
+      state.restricted = restricted || {};
       renderToday(report);
     } catch (error) {
       fail(root, error);
@@ -570,6 +591,7 @@
     try {
       const report = await call('buildReport', state.viewing || null);
       state.report = report;
+      state.restricted = await call('restrictions').catch(() => ({}));
       renderToday(report);
       ui.toast(report.partial ? 'Ночь ещё идёт — показано, что уже видно' : 'Отчёт собран');
     } catch (error) {
@@ -586,8 +608,7 @@
     if (report.empty) {
       parts.push(h('section', { class: 'card flat' },
         h('div', { class: 'empty' }, ui.icon('moon'), h('p', {}, 'Отчёта за эту ночь нет'),
-          h('p', { class: 'small' }, 'Модуль ведёт журнал с вечера и собирает отчёт утром, при первой разблокировке. ' +
-            'Чем больше доступов включено, тем подробнее рассказ.'))));
+          h('p', { class: 'small' }, 'Модуль ведёт журнал с вечера и собирает отчёт утром, при первой разблокировке.'))));
       if (state.viewing) parts.push(latestChip());
       parts.push(accessCard(report.status));
       root.replaceChildren(...parts);
@@ -595,7 +616,7 @@
     }
     const f = report.facts;
     parts.push(headCard(report));
-    const left = h('div', { class: 'col' }, storyCard(report), tipCard(report), rankCards(f), ownerCard(report));
+    const left = h('div', { class: 'col' }, culpritCard(report), storyCard(report), tipCard(report), rankCards(f), ownerCard(report));
     const right = h('div', { class: 'col' }, morningCard(report), timelineCard(report), moreCard(report));
     parts.push(h('div', { class: 'split' }, left, right));
     parts.push(whenceCard(report));
@@ -633,6 +654,37 @@
     return h('section', { class: 'card flat story', 'data-raw': '' }, h('h3', {}, title), ...lines, note);
   }
 
+  // The buttons for an app: its battery page, and — when Shizuku is ready — its background work off, with the undo.
+  function appActions(pkg, name, status) {
+    const buttons = [h('button', { class: 'btn', onclick: () => call('openAppBattery', pkg).catch(oops) }, ui.icon('battery'), 'Батарея приложения')];
+    const held = state.restricted[pkg];
+    const sh = status && status.shizuku;
+    if (held) {
+      buttons.push(h('button', { class: 'btn', onclick: () => call('restoreBackground', pkg).then((done) => {
+        ui.toast(done.ok ? 'Фон ' + name + ' снова разрешён' : 'Не вышло: ' + done.note);
+        refreshAll();
+      }).catch(oops) }, ui.icon('undo'), 'Вернуть фон'));
+    } else if (sh && sh.ready && status.restrict) {
+      buttons.push(h('button', { class: 'btn', onclick: () => call('restrictBackground', pkg).then((done) => {
+        ui.toast(done.ok ? 'Фон ' + name + ' ограничен' : 'Не вышло: ' + done.note);
+        refreshAll();
+      }).catch(oops) }, ui.icon('stop'), 'Ограничить фон'));
+    }
+    return h('div', { class: 'actions-row' }, ...buttons);
+  }
+
+  function culpritCard(report) {
+    const c = report.facts.culprit;
+    if (!c || !c.pkg) return null;
+    const held = state.restricted[c.pkg];
+    return h('section', { class: 'card accent culprit' },
+      h('h3', {}, ui.icon('bolt'), 'Главный виновник ночи'),
+      h('div', { class: 'name' }, ui.raw(c.app)),
+      h('p', {}, ui.raw(c.why)),
+      held ? h('p', { class: 'small muted' }, 'Фон ограничен с ' + hhmm(held.at)) : null,
+      appActions(c.pkg, c.app, report.status));
+  }
+
   function tipCard(report) {
     const tip = report.facts.tip;
     if (!tip) return null;
@@ -640,18 +692,12 @@
     return h('section', { class: 'card accent tip' },
       h('h3', {}, ui.icon('bolt'), 'Совет'),
       h('p', {}, ui.raw(text)),
-      h('button', { class: 'btn', onclick: () => call('openAppSettings', tip.pkg).catch((e) => ui.toast(String(e && e.message || e))) },
-        ui.icon('settings'), 'Открыть настройки приложения'),
-      h('p', { class: 'small muted' }, 'Модуль сам ничего не меняет: ограничить фон можно на странице приложения.'));
+      appActions(tip.pkg, tip.app, report.status));
   }
 
   function rankList(rows) {
     return h('ol', {}, ...rows.map((row) => h('li', { class: row.system ? 'system' : '' },
       h('span', { class: 'name' }, ui.raw(row.name)), h('span', { class: 'value' }, ui.raw(row.value)))));
-  }
-
-  function missingText(part, fallback) {
-    return h('p', { class: 'small muted' }, 'нет данных — ', ui.raw(part && part.note ? part.note : fallback));
   }
 
   function rankCards(f) {
@@ -662,29 +708,43 @@
       const system = w.top.filter((row) => row.key === 'system').map((row) => ({ name: 'сама система', value: String(row.wakeups), system: true }));
       cards.push(card('Будил чаще всех', 'bell', rankList(apps.concat(system)),
         h('p', { class: 'small muted' }, 'Пробуждения будильниками, ' + (w.source === 'alarm' ? 'dumpsys alarm, вечер–утро' : 'по ленте батареи'))));
-    } else {
-      cards.push(card('Будил чаще всех', 'bell', missingText(w, 'нет данных о будильниках')));
+    }
+    const d = f.drain;
+    if (d && d.ok) {
+      const rows = [{ name: hhmm(d.from) + '–' + hhmm(d.to), value: '−' + d.drop + '%' }]
+        .concat(d.apps.map((row) => ({ name: row.app, value: minutesText(row.minutes) })));
+      cards.push(card('Быстрее всего таяла батарея', 'battery', rankList(rows),
+        h('p', { class: 'small muted' }, 'Около ' + String(d.perHour).replace('.', ',') + '% в час')));
+    }
+    const fg = f.foreground || [];
+    if (fg.length) {
+      cards.push(card('Работали в фоне', 'gauge', rankList(fg.map((row) => ({ name: row.app, value: minutesText(row.minutes) })))));
+    }
+    const fr = f.front;
+    if (fr && fr.ok && fr.top.length) {
+      cards.push(card('Были на экране', 'phone', rankList(fr.top.map((row) => ({ name: row.app, value: minutesText(row.minutes) })))));
     }
     const t = f.traffic;
-    cards.push(t.ok && t.top.length
-      ? card('Больше всего трафика', 'globe', rankList(t.top.map((row) => ({ name: row.app, value: '≈ ' + mb(row.mb) }))),
-        h('p', { class: 'small muted' }, 'Всего ≈ ' + mb(t.totalMb) + '; сколько раз ходили в сеть, Android не говорит'))
-      : card('Больше всего трафика', 'globe', missingText(t, 'нет данных о трафике')));
+    if (t.ok && t.top.length) {
+      cards.push(card('Больше всего трафика', 'globe', rankList(t.top.map((row) => ({ name: row.app, value: '≈ ' + mb(row.mb) }))),
+        h('p', { class: 'small muted' }, 'Всего ≈ ' + mb(t.totalMb))));
+    }
     const c = f.cpu;
-    cards.push(c.ok
-      ? card('Дольше держал процессор', 'bolt', c.top.length ? rankList(c.top.map((row) => ({ name: row.app, value: minutesText(row.minutes) })))
-        : h('p', { class: 'small muted' }, 'Никто не держал процессор дольше минуты'),
-        h('p', { class: 'small muted' }, 'Wakelock по batterystats — оценка самого Android'))
-      : card('Дольше держал процессор', 'bolt', missingText(c, 'нет данных batterystats')));
+    if (c.ok && c.top.length) {
+      cards.push(card('Дольше держал процессор', 'bolt', rankList(c.top.map((row) => ({ name: row.app, value: minutesText(row.minutes) }))),
+        h('p', { class: 'small muted' }, 'Wakelock по batterystats')));
+    }
     if (c.ok && c.power && c.power.length) {
       cards.push(card('Больше всего батареи', 'chart', rankList(c.power.map((row) => ({ name: row.app, value: '≈ ' + row.mah + ' мА·ч' }))),
-        h('p', { class: 'small muted' }, 'Оценка расхода самого Android (batterystats --checkin, вечер–утро) — приблизительная, не замер')));
+        h('p', { class: 'small muted' }, 'Оценка Android (batterystats --checkin, вечер–утро), не замер')));
     }
     const n = f.notifications;
-    cards.push(n.top.length
-      ? card('Больше всего уведомлений', 'message', rankList(n.top.map((row) => ({ name: row.app, value: row.count + ', ' + hhmm(row.first) + '–' + hhmm(row.last) }))),
-        h('p', { class: 'small muted' }, 'Всего за ночь: ' + n.total))
-      : card('Больше всего уведомлений', 'message', n.ok ? h('p', { class: 'small muted' }, 'Ночью уведомлений не было') : missingText(n, 'журнал уведомлений недоступен')));
+    if (n.top.length) {
+      cards.push(card('Больше всего уведомлений', 'message', rankList(n.top.map((row) => ({ name: row.app, value: row.count + ', ' + hhmm(row.first) + '–' + hhmm(row.last) }))),
+        h('p', { class: 'small muted' }, 'Всего за ночь: ' + n.total)));
+    } else if (n.ok) {
+      cards.push(card('Больше всего уведомлений', 'message', h('p', { class: 'small muted' }, 'Ночью уведомлений не было')));
+    }
     return h('div', { class: 'rank' }, ...cards);
   }
 
@@ -721,7 +781,7 @@
   }
 
   function moreCard(report) {
-    const keys = ['battery', 'reboot', 'doze', 'jobs', 'exempt', 'network', 'play', 'purchases', 'quiet'];
+    const keys = ['battery', 'drain', 'reboot', 'doze', 'jobs', 'exempt', 'network', 'play', 'purchases', 'quiet'];
     const lines = report.whence.lines.filter((line) => keys.indexOf(line.key) >= 0);
     const fg = report.facts.foreground || [];
     const items = lines.map((line) => h('li', {}, ui.raw(line.text), h('span', { class: 'from' }, 'источник: ' + line.from)));
@@ -897,25 +957,20 @@
     if (sh.running && !sh.granted) {
       shButton = h('button', { class: 'btn', onclick: () => axiko.native('shizuku.request').then(refreshAll).catch((e) => ui.toast(String(e && e.message || e))) }, 'Разрешить');
     }
-    row('Shizuku', sh.ready, sh.ready ? 'работает: будильники, лента батареи, Doze и фоновые задания видны'
-      : (sh.note || 'не работает') + ' — без него нет будильников, ленты батареи и Doze. Запустите Shizuku и разрешите Axiko в «Настройках» Axiko.', shButton);
-    row('Доступ к статистике использования', status.usage, status.usage ? 'включён: экраны, ваши сессии, трафик'
-      : 'выключен — нет ваших сессий, трафика и экранов, если Axiko был закрыт',
-    h('button', { class: 'btn', onclick: () => call('openUsageAccess') }, 'Открыть'));
-    row('Доступ к уведомлениям', status.notices !== false, status.notices === false ? 'выключен — ночные уведомления не видны'
-      : 'включён: ночные уведомления считаются (текст не хранится)',
-    h('button', { class: 'btn', onclick: () => call('openNotices') }, 'Открыть'));
+    row('Shizuku', sh.ready, sh.ready ? 'работает' : sh.note || 'не работает', shButton);
+    row('Доступ к статистике использования', status.usage, status.usage ? 'включён' : 'выключен',
+      h('button', { class: 'btn', onclick: () => call('openUsageAccess') }, 'Открыть'));
+    row('Доступ к уведомлениям', status.notices !== false, status.notices === false ? 'выключен' : 'включён',
+      h('button', { class: 'btn', onclick: () => call('openNotices') }, 'Открыть'));
     const dozeButton = sh.ready
       ? h('button', { class: 'btn', onclick: () => call('allowDoze').then((done) => { ui.toast(done.ok ? 'Axiko в белом списке Doze' : 'Не вышло: ' + done.note); refreshAll(); }) }, 'Добавить')
       : h('button', { class: 'btn', onclick: () => call('openBatterySettings') }, 'Открыть');
-    row('Белый список Doze', status.doze === true, status.doze === true ? 'Axiko освобождён от сна: подписки живут всю ночь'
-      : 'Axiko может уснуть ночью, и журнал прервётся (тогда события берутся из статистики Android)', dozeButton);
+    row('Белый список Doze', status.doze === true, status.doze === true ? 'Axiko освобождён от сна' : 'Axiko не освобождён от сна', dozeButton);
     if (status.useModel) {
-      row('Модель рассказа', status.model, status.model ? 'назначена: роль «Рассказ о ночи» в настройках Axiko'
-        : 'не назначена — будет шаблон. Роль «Рассказ о ночи» — в настройках Axiko, «Кто на какой модели»');
+      row('Модель рассказа', status.model, status.model ? 'назначена' : 'не назначена: роль «Рассказ о ночи» — в настройках Axiko');
     }
     if (onlyMissing && !rows.length) return null;
-    return card(onlyMissing ? 'Что включить для полного отчёта' : 'Доступы', 'lock', h('div', { class: 'access' }, ...rows));
+    return card(onlyMissing ? 'Что ещё включить' : 'Доступы', 'lock', h('div', { class: 'access' }, ...rows));
   }
 
   // ---- «Прошлые ночи» -----------------------------------------------------------------------------
@@ -933,6 +988,7 @@
         const bits = [];
         if (b) bits.push('батарея ' + b.start + '% → ' + b.end + '%' + (b.charging && b.charging.any ? ', на зарядке' : ' (−' + b.drop + '%)'));
         if (row.topWaker) bits.push('будил ' + quoteName(row.topWaker.app));
+        else if (row.culprit) bits.push('виновник ' + quoteName(row.culprit.app));
         if (row.unlocks !== null) bits.push('разблокировок ' + row.unlocks);
         if (row.reboots) bits.push('перезагрузка');
         return h('button', { onclick: () => { state.viewing = row.night; state.report = null; showTab('today'); } },
@@ -980,7 +1036,7 @@
           h('div', { class: 'grow' }, h('div', {}, ui.raw(row.app)),
             h('div', { class: 'small muted' }, row.nights + ' ' + plural(row.nights, 'ночь', 'ночи', 'ночей') + ' не ниже порога, всего ' + row.total + ' ' +
               plural(row.total, 'пробуждение', 'пробуждения', 'пробуждений') + ', больше всего за ночь — ' + row.max)),
-          row.pkg ? h('button', { class: 'btn', onclick: () => call('openAppSettings', row.pkg) }, 'Открыть') : null)))
+          row.pkg ? h('button', { class: 'btn', onclick: () => call('openAppBattery', row.pkg).catch(oops) }, 'Батарея приложения') : null)))
         : h('p', { class: 'muted' }, 'Никто не будил телефон чаще порога.');
       root.replaceChildren(
         card('Расход за ночь', 'chart', numbers, holder, caption,

@@ -9,6 +9,30 @@
     "schemaVersion",
     "packages"
   ],
+  "$defs": {
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z0-9][a-z0-9.-]*$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 98,
+          "pattern": "^(?:>=)?(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\\+(?:[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$",
+          "description": "One exact SemVer or >=SemVer."
+        }
+      }
+    }
+  },
   "properties": {
     "schemaVersion": {
       "const": 1
@@ -260,6 +284,22 @@
             "maxLength": 96,
             "pattern": "^[a-z0-9][a-z0-9.-]*$",
             "description": "For a mod: the package it changes."
+          },
+          "dependencies": {
+            "type": "array",
+            "maxItems": 64,
+            "description": "Packages of the same catalog this one cannot work without; a client installs them together with it. The same list as package.json.dependencies of this release.",
+            "items": {
+              "$ref": "#/$defs/dependency"
+            }
+          },
+          "optionalDependencies": {
+            "type": "array",
+            "maxItems": 64,
+            "description": "Packages this one works with when they are installed; it works without them. The same list as package.json.optionalDependencies of this release.",
+            "items": {
+              "$ref": "#/$defs/dependency"
+            }
           }
         },
         "allOf": [
