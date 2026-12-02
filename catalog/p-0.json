@@ -1529,6 +1529,52 @@
     },
     {
       "archive": {
+        "fileCount": 10,
+        "sha256": "d023bc48704c19c258e6ecbf3a51a4b4b39d99edcea2bf9737391eacdf889e5a",
+        "size": 19849,
+        "unpackedSize": 54305,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/stylizer-v0.1.0/stylizer-0.1.0.zip"
+      },
+      "compatibility": {
+        "minAxikoApi": 1
+      },
+      "details": {
+        "path": "catalog/details/stylizer.json",
+        "sha256": "ab404bbb8f3503c0378328846e6a4802050076427141a778ec10f939292a4f47",
+        "size": 869
+      },
+      "icon": {
+        "path": "stylizer/icon.svg",
+        "sha256": "debed855cb6f205dfb15e117a8c4421dc24c6d82b62fbae59fed698536d8031e",
+        "size": 376,
+        "type": "image/svg+xml"
+      },
+      "id": "stylizer",
+      "kind": "module",
+      "license": "Apache-2.0",
+      "locales": {
+        "ru": {
+          "summary": "Меняет токены оформления Axiko — цвета, шрифты, размеры шрифта, отступы, скругления — сам экран служит примером, результат сохраняется темой",
+          "tags": [
+            "оформление",
+            "темы"
+          ],
+          "title": "Стилизатор"
+        }
+      },
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/stylizer-v0.1.0/stylizer-0.1.0.package.json",
+      "publisher": "billerens",
+      "summary": "Change Axiko's design tokens — colors, fonts, font sizes, spacing, corners — with the screen itself as the preview, and save the result as a theme",
+      "tags": [
+        "appearance",
+        "themes"
+      ],
+      "title": "Stylizer",
+      "updated": "2026-12-03",
+      "version": "0.1.0"
+    },
+    {
+      "archive": {
         "fileCount": 24,
         "sha256": "5cc2f4931212244227ad363781ce949a1099048f69ecb855a5359fc53dda2460",
         "size": 108137,

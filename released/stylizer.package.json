@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "storage.own",
+    "legacy.full-trust"
+  ],
+  "dependencies": [],
+  "entry": "code/ui/index.html",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "README.md",
+      "sha256": "5c105d070a225a41b222c1a8f5ef7b9c1312138834a10d72c0aba20783c9afda",
+      "size": 3528
+    },
+    {
+      "path": "code/i18n-en.json",
+      "sha256": "49823da1bd61767f65a600c9c0d90d676f76ce4573f4970118dde19fcf4d1c26",
+      "size": 4263
+    },
+    {
+      "path": "code/icon.svg",
+      "sha256": "debed855cb6f205dfb15e117a8c4421dc24c6d82b62fbae59fed698536d8031e",
+      "size": 376
+    },
+    {
+      "path": "code/module.json",
+      "sha256": "14c71b1a71e74589ca0126e895bb942fd6cec2cc7e19ba743036419e609bc115",
+      "size": 338
+    },
+    {
+      "path": "code/ui/index.html",
+      "sha256": "b7ad2b1adb85c092c94c9fabae07ed85e376fe0c2e3d8c01bbd4058c8d443cb7",
+      "size": 1114
+    },
+    {
+      "path": "code/ui/stylizer.css",
+      "sha256": "87cdd1d956832fe086472229baf192e5cfba239f425f27db1c0219e7e95f12a9",
+      "size": 6336
+    },
+    {
+      "path": "code/ui/stylizer.js",
+      "sha256": "f39418ac6671132885480eca296d671e418f60b35198141afd38b6e2d1ac16ce",
+      "size": 17304
+    },
+    {
+      "path": "code/ui/tokens.js",
+      "sha256": "0f98906bfde1c19dc2a3648edc69e343b1c32fe99101e8f6f7590ea76aedd273",
+      "size": 7942
+    }
+  ],
+  "id": "stylizer",
+  "kind": "module",
+  "license": "Apache-2.0",
+  "networkDomains": [],
+  "optionalDependencies": [],
+  "publisher": "billerens",
+  "runtime": {
+    "axikoApi": 1
+  },
+  "schemaVersion": 1,
+  "sourceFormat": "readable",
+  "version": "0.1.0"
+}
