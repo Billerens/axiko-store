@@ -13,18 +13,18 @@
     },
     {
       "path": "README.md",
-      "sha256": "92801360b56fc7bd9e32efb8284ec965cd6b939221b61bc808289f9bc39dc541",
-      "size": 16839
+      "sha256": "c6ef956d7204f19d24adf000aa2277a17401bc2639d29bdcff63d342011b3708",
+      "size": 17936
     },
     {
       "path": "code/checks.js",
-      "sha256": "5bd98dc3a33164923498680e46078282094ca43cc7b55965c090a26b409abe0c",
-      "size": 8096
+      "sha256": "05a2d24a000d3c64072c61e60d3c25166e2947d9340f839ef9e7405136eaeca2",
+      "size": 8144
     },
     {
       "path": "code/config.json",
-      "sha256": "1fa17e9fee0392ab1b641a53740f691ad41f8fadc0e28c48779b2907febf0d6f",
-      "size": 21034
+      "sha256": "0ebf00cb5185ace1aa7f716aa98a04247889cc0f67d71cbaf76f8029dff13646",
+      "size": 21225
     },
     {
       "path": "code/content/banned.json",
@@ -38,8 +38,8 @@
     },
     {
       "path": "code/content/elements.json",
-      "sha256": "10f8e5a8e0eedca0670f213978db395f19e0ef945b369a9f91d0c759cfd0f58b",
-      "size": 33440
+      "sha256": "a39556fa997f1e3c8c915678be6690a0a004e6c340c24fd3a8225150075d15db",
+      "size": 130108
     },
     {
       "path": "code/content/glyphs.json",
@@ -53,13 +53,13 @@
     },
     {
       "path": "code/content/recipes.json",
-      "sha256": "c21107349dc6bd2f87c3b1c31377722e8beadd4971e8fe3c581360a3b7a7d650",
-      "size": 10104
+      "sha256": "e90cc62ec09b807b00a1622c4589c1945e33c477327e48dbbc2fcbb71747d4c1",
+      "size": 46672
     },
     {
       "path": "code/content/triples.json",
-      "sha256": "4ff41498175ee56db10077e55bbff6ba95f208f91ae90a11809f0ad85f569043",
-      "size": 705
+      "sha256": "a99f4d4bada7cf8332c505b26144de0fa4ac9d80291998c6dd84ae97f18a1150",
+      "size": 2165
     },
     {
       "path": "code/game.json",
@@ -73,8 +73,8 @@
     },
     {
       "path": "code/i18n-en.json",
-      "sha256": "49ad1415f765b6e65018bae98ed627c4283b4193028ae1ae991e8e69b535f762",
-      "size": 48043
+      "sha256": "6ea8e8fc47675c63d92a7d5e9fbe1a6e57733d557c362c28b66aa48a83260804",
+      "size": 109835
     },
     {
       "path": "code/icon.svg",
@@ -88,13 +88,13 @@
     },
     {
       "path": "code/prompts/pairs.md",
-      "sha256": "892c4b3c7aa93c61ffc421c1a27bb6381263931239be6ff9c0dd80e8aa714941",
-      "size": 17165
+      "sha256": "ab8df63ff3be0ee849d2163178ba812155234ec6be36b4161cd045dc88dcbcc7",
+      "size": 22558
     },
     {
       "path": "code/sim.js",
-      "sha256": "330a6b9acb0ae1f6c66bb02130f594ba28ef2eac15492b96ecdf6883b2f19e57",
-      "size": 82211
+      "sha256": "753f9d6e2a791fc0f4dcb56ca3c093461125f31a2a00ae7e08d933fbd805427c",
+      "size": 82929
     },
     {
       "path": "code/ui/art.js",
@@ -103,13 +103,13 @@
     },
     {
       "path": "code/ui/game.css",
-      "sha256": "dafa6bee1e104ea261510004b0d66864df260260d9f9b04a64fb0c052c172890",
-      "size": 9615
+      "sha256": "407ec430adb971ce4a7cfe8f5ef0887f2d884ef96b17c2f0eb2c9a6aa7e45b84",
+      "size": 9855
     },
     {
       "path": "code/ui/game.js",
-      "sha256": "8700d3929dbac932f844a8d208405a66bb8bca9151567c226110f25e5d9532f9",
-      "size": 44477
+      "sha256": "e4b7d7a120f51ef312a88e27ac8bec38a981c4f7d273238c5f841c7ec2d40ade",
+      "size": 45047
     },
     {
       "path": "code/ui/index.html",
@@ -136,5 +136,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.2.0"
 }

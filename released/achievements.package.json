@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "dd41547efd4dfa6978feb10d14d1ca050b1a20f962dc26f14f1f778c0475e643",
-      "size": 6070
+      "sha256": "e0e345c91bd00d7b90a6415454ce113dbed75d33b7ddb9f8d2388223cbd22f6d",
+      "size": 6068
     },
     {
       "path": "code/AGENT.md",
-      "sha256": "0666f49e371cd6deca805217d5a2d517cc57415cbe75c30c7a27a88c7525e3f7",
-      "size": 8454
+      "sha256": "b9f031ec99c55d8302e1a72ba826e7c2f1515832b0ba154f8332ebeb1523f878",
+      "size": 8440
     },
     {
       "path": "code/checks.js",
@@ -73,8 +73,8 @@
     },
     {
       "path": "code/starter.json",
-      "sha256": "ab9761896b315ea4149ac6ddba44d67bd6e7c9af517b29893f267075974ea410",
-      "size": 30513
+      "sha256": "af15afdbf88dfc45c054de26aec56280e44ba19d6897c11cdad069f720d5f3ec",
+      "size": 29908
     },
     {
       "path": "code/ui/badge.js",
@@ -118,5 +118,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

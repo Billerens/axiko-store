@@ -1,6 +1,11 @@
 {
   "changes": [
     {
+      "date": "2026-12-03",
+      "notes": "- The module is now about people's dates. The seasonal decoration is gone: no snow, star, pumpkins, garland, confetti, first-snow question or holiday themes. On update the old decoration layer, the holiday theme and the memory line of the old version are taken off.\n- The list shows birthdays and anniversaries from your contacts and dates you add by hand (name, date, kind, number for SMS), the next 30 days first, with the age when the year is known. A birthday that passed a few days ago stays on the list until it is greeted.\n- Reminders: choose same day, 1, 3 or 7 days ahead and the time (19:00 by default). A reminder can be turned off for a person, also from the notification.\n- Greeting: the model writes a draft in your tone (you set the tone and give an example of how you write), you can ask for another variant and edit the text. One tap opens the message app with the contact's number and the text filled in; you tap send there, the module never sends anything. You can also copy the text or share it.\n- The list marks who is greeted this year; the mark can be set or taken off by hand. The “Not forgotten” achievement now counts greetings that went out.\n- Your own birthday gets one warm notification at a time you choose.\n- The agent tool changed: upcoming, draft, mute, unmute, sent, add.",
+      "version": "0.2.0"
+    },
+    {
       "date": "2026-11-18",
       "notes": "- The module API is now called `axiko`; this version needs a build of Axiko with that API.",
       "version": "0.1.3"
@@ -28,20 +33,11 @@
         "0.1.0": "- Первый выпуск.",
         "0.1.1": "- Строки интерфейса переносятся, а не сжимаются и не обрезаются.\n- В описании приложение названо Axiko.",
         "0.1.2": "- Тексты интерфейса переведены на английский.\n- Описание в магазине — на английском и русском.",
-        "0.1.3": "- API модулей теперь называется `axiko`; этой версии нужна сборка Axiko с таким API."
+        "0.1.3": "- API модулей теперь называется `axiko`; этой версии нужна сборка Axiko с таким API.",
+        "0.2.0": "- Модуль теперь про даты людей. Сезонное оформление убрано: нет снега, звезды, тыкв, гирлянды, конфетти, вопроса про первый снег и праздничных тем. При обновлении снимаются слой украшений, праздничная тема и строка в памяти ассистента от прежней версии.\n- Список показывает дни рождения и годовщины из контактов и даты, добавленные вручную (имя, дата, вид, номер для SMS): сначала ближайшие 30 дней, с возрастом, если известен год. Прошедший несколько дней назад день рождения остаётся в списке, пока вы не поздравили.\n- Напоминания: в сам день, за 1, 3 или 7 дней и время (по умолчанию 19:00). О человеке напоминания можно выключить, в том числе кнопкой в уведомлении.\n- Поздравление: модель пишет черновик в вашем тоне (тон и пример вашей манеры задаются в настройках), можно попросить другой вариант и поправить текст. Одно нажатие открывает приложение сообщений с номером контакта и готовым текстом; отправляете вы сами, модуль ничего не отправляет. Текст можно скопировать или поделиться им.\n- В списке отмечено, кого вы поздравили в этом году; отметку можно поставить или снять вручную. Ачивка «Не забыл» теперь считает отправленные поздравления.\n- Ваш день рождения: одно тёплое уведомление в выбранное время.\n- Инструмент агента изменился: upcoming, draft, mute, unmute, sent, add."
       }
     }
   },
   "schemaVersion": 1,
-  "screenshots": [
-    {
-      "height": 1460,
-      "path": "holidays/store/shots/1.webp",
-      "sha256": "8c305cf5a6a90753811b3b5a1e08dacef384d39930347c61f4ec82bb3accd290",
-      "size": 32050,
-      "type": "image/webp",
-      "width": 720
-    }
-  ],
-  "version": "0.1.4"
+  "version": "0.2.0"
 }

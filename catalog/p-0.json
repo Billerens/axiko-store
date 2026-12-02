@@ -3,18 +3,18 @@
     {
       "archive": {
         "fileCount": 18,
-        "sha256": "7895ca2e4537aa71b24e17bfe74fbf3e5fc7b55a77a5500eb5d8430f36bf9655",
-        "size": 77299,
-        "unpackedSize": 237302,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.4/achievements-0.1.4.zip"
+        "sha256": "538029fed56aec7aaf325233efe9ba96cc5c6f49c67417259b903a46259b33d3",
+        "size": 77160,
+        "unpackedSize": 236681,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.5/achievements-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/achievements.json",
-        "sha256": "91cedd62871fbcf9e4add03ef1e74b0e3d1397fe243ff55e32d7bc77d3769c3f",
-        "size": 1661
+        "sha256": "15fe8418fddda45a067ab7e0ca28457a74ab083e25c0e1499b1cbe1fe611b07b",
+        "size": 2081
       },
       "icon": {
         "path": "achievements/icon.svg",
@@ -35,7 +35,21 @@
           "title": "Ачивки за жизнь"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.4/achievements-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.5/achievements-0.1.5.package.json",
+      "optionalDependencies": [
+        {
+          "id": "health",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "pet",
+          "version": ">=0.1.5"
+        },
+        {
+          "id": "spending",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "Achievements for real life: sleep, steps, habits, places, spending, screen and games. The format for the agent is AGENT.md",
       "tags": [
@@ -43,15 +57,16 @@
         "achievements"
       ],
       "title": "Life Achievements",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "20fc16ee427f830dcb5b3bdc9de74ce58d8a700a468b207c3bec8d3f7af405d0",
-        "size": 113590,
-        "unpackedSize": 372958,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.1.4/alchemist-0.1.4.zip"
+        "sha256": "c3361a7dede013986d394b1c015d8b04fda3f50f439a04583ccfeaa2e4808f04",
+        "size": 158006,
+        "unpackedSize": 577706,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.2.0/alchemist-0.2.0.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -59,8 +74,8 @@
       },
       "details": {
         "path": "catalog/details/alchemist.json",
-        "sha256": "eac7389c00d2da0bd281e774c90fc83d2d61ea249fe2c2a97f19d1f4b3e92dd2",
-        "size": 1289
+        "sha256": "30492e25f059bbdddc1db09127e0e1e47862c73d8c56fd090356516efb3d9a61",
+        "size": 3147
       },
       "icon": {
         "path": "alchemist/icon.svg",
@@ -82,7 +97,7 @@
           "title": "Алхимик"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.1.4/alchemist-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.2.0/alchemist-0.2.0.package.json",
       "publisher": "billerens",
       "summary": "Mix the elements and discover substances, from steam to the subway; while there is network the model extends the recipe tree, and on the road the game takes discoveries from the stock",
       "tags": [
@@ -91,7 +106,8 @@
         "ai"
       ],
       "title": "Alchemist",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.2.0"
     },
     {
       "archive": {
@@ -144,18 +160,24 @@
     {
       "archive": {
         "fileCount": 19,
-        "sha256": "8e0bed2a090f5bcd2f0f3931354854c6dde2222157c95e5a2e6e9c2e350497f5",
-        "size": 81932,
+        "sha256": "f2bf5b0832b1fc265bff71b0e9815079e164736cd83b8c3791f64c7f62b34a95",
+        "size": 81935,
         "unpackedSize": 241941,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.4/bedtime-series-0.1.4.zip"
+        "url": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.5/bedtime-series-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
+      "dependencies": [
+        {
+          "id": "voice-adventure",
+          "version": ">=0.1.4"
+        }
+      ],
       "details": {
         "path": "catalog/details/bedtime-series.json",
-        "sha256": "1c184b8299c0cff75b318d8805532be41274b66afbf35ee7c8c52029c801114d",
-        "size": 1665
+        "sha256": "e6b259fcc52bb9ab37a653c968649db86e2647c48a70ef8bd5e3e2dc6f96113d",
+        "size": 2177
       },
       "icon": {
         "path": "bedtime-series/icon.svg",
@@ -177,7 +199,7 @@
           "title": "Сериал на ночь"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.4/bedtime-series-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.5/bedtime-series-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Every evening a new episode of an interactive story by voice: you are the hero, the plot has details of your day, you choose at the forks by voice, and you can fall asleep mid-episode",
       "tags": [
@@ -186,7 +208,8 @@
         "ai"
       ],
       "title": "Bedtime Series",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
@@ -376,53 +399,6 @@
     },
     {
       "archive": {
-        "fileCount": 20,
-        "sha256": "721acea2866c2cafd6423e76725dd0779bc71e7a38a264434d95103734ae764b",
-        "size": 94798,
-        "unpackedSize": 304659,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/draw-guess-v0.1.4/draw-guess-0.1.4.zip"
-      },
-      "compatibility": {
-        "minAxikoApi": 1
-      },
-      "details": {
-        "path": "catalog/details/draw-guess.json",
-        "sha256": "b417071ff8a9f9a8fa90b96c3d30203c06d9666e1c6c03d10c419d53d6a2c6a3",
-        "size": 1657
-      },
-      "icon": {
-        "path": "draw-guess/icon.svg",
-        "sha256": "f53544168e1e2569be056c3b95e7577b4823f24e6e6452b6bcaf274f64de493a",
-        "size": 293,
-        "type": "image/svg+xml"
-      },
-      "id": "draw-guess",
-      "kind": "module",
-      "license": "Apache-2.0",
-      "locales": {
-        "ru": {
-          "summary": "Игра в две стороны: вы рисуете — модель угадывает вслух по ходу; модель рисует штрих за штрихом — вы кричите догадки, телефон слышит верную",
-          "tags": [
-            "рисование",
-            "нейросеть",
-            "для компании"
-          ],
-          "title": "Рисуй — угадаю"
-        }
-      },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/draw-guess-v0.1.4/draw-guess-0.1.4.package.json",
-      "publisher": "billerens",
-      "summary": "A two-way game: you draw and the model guesses aloud as you go; the model draws stroke by stroke and you shout guesses, the phone hears the right one",
-      "tags": [
-        "drawing",
-        "ai",
-        "party"
-      ],
-      "title": "Draw & Guess",
-      "version": "0.1.4"
-    },
-    {
-      "archive": {
         "fileCount": 22,
         "sha256": "ca43af56c0c71e4a3c49f5d8984395b07eb4f3617b3901e8acdd9a7e7ebde770",
         "size": 102624,
@@ -595,6 +571,12 @@
         }
       },
       "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/focus-v0.1.4/focus-0.1.4.package.json",
+      "optionalDependencies": [
+        {
+          "id": "inbox",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "A work timer: the phone goes into Do Not Disturb, messages pile up in Inbox, distracting apps won’t open, and at the end you get a summary of what you missed",
       "tags": [
@@ -602,99 +584,6 @@
         "timer"
       ],
       "title": "Focus",
-      "version": "0.1.4"
-    },
-    {
-      "archive": {
-        "fileCount": 42,
-        "sha256": "a9e32bb88795273641895a483037123d280a63a7c7f103a8f68a058d998a5d81",
-        "size": 1026647,
-        "unpackedSize": 2159707,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/freeboard-v0.2.2/freeboard-0.2.2.zip"
-      },
-      "compatibility": {
-        "gamesEngine": 1,
-        "minAxikoApi": 1
-      },
-      "details": {
-        "path": "catalog/details/freeboard.json",
-        "sha256": "f9902c295339633d1bbb97172beec78d19899f1cf1f167371efdb6bce7051dfb",
-        "size": 7020
-      },
-      "icon": {
-        "path": "freeboard/icon.svg",
-        "sha256": "bc6de1221dc27f2a85023c8cbcf22452311465ce53603f633b16cd1b46b69267",
-        "size": 370,
-        "type": "image/svg+xml"
-      },
-      "id": "freeboard",
-      "kind": "game",
-      "license": "Apache-2.0",
-      "locales": {
-        "ru": {
-          "summary": "Пройдите из каюты на мостик, сядьте за штурвал и отправляйтесь в рейс за грузом, на перехват дронов или на поиски минералов.",
-          "tags": [
-            "космос",
-            "3d",
-            "симулятор"
-          ],
-          "title": "Вольный борт"
-        }
-      },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/freeboard-v0.2.2/freeboard-0.2.2.package.json",
-      "publisher": "billerens",
-      "summary": "Walk from the crew quarters to the bridge, take the helm and fly freight, patrols or surface surveys between three ports.",
-      "tags": [
-        "space",
-        "3d",
-        "simulation"
-      ],
-      "title": "Freeboard",
-      "version": "0.2.2"
-    },
-    {
-      "archive": {
-        "fileCount": 21,
-        "sha256": "293217ada5b0a6cb18c6fd3fe1b1a44f35d2436106372c23ca07fbef01fb1f3d",
-        "size": 93739,
-        "unpackedSize": 280500,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/game-of-the-day-v0.1.4/game-of-the-day-0.1.4.zip"
-      },
-      "compatibility": {
-        "minAxikoApi": 1
-      },
-      "details": {
-        "path": "catalog/details/game-of-the-day.json",
-        "sha256": "814b3407cb7c3d646e2963097c5eb1ec9c8d5c2bb5dfb824c1a7e14dbecba95c",
-        "size": 2147
-      },
-      "icon": {
-        "path": "game-of-the-day/icon.svg",
-        "sha256": "8bb2cdf5b8a4470580aa69323537edc59a3aeeff935abe7fa0c14dfc4f34a519",
-        "size": 407,
-        "type": "image/svg+xml"
-      },
-      "id": "game-of-the-day",
-      "kind": "module",
-      "license": "Apache-2.0",
-      "locales": {
-        "ru": {
-          "summary": "Агент делает новую мини-игру для Игротеки — каждый день, через день, по выбранным дням или несколько раз в день; вы играете и оцениваете, удачные остаются, а агент учится вашему вкусу",
-          "tags": [
-            "игротека",
-            "нейросеть"
-          ],
-          "title": "Игра дня"
-        }
-      },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/game-of-the-day-v0.1.4/game-of-the-day-0.1.4.package.json",
-      "publisher": "billerens",
-      "summary": "An agent makes a new mini-game for Game Room — every day, every other day, on chosen days or several times a day; you play and rate, the good ones stay, and the agent learns your taste",
-      "tags": [
-        "game room",
-        "ai"
-      ],
-      "title": "Game of the Day",
       "version": "0.1.4"
     },
     {
@@ -839,19 +728,19 @@
     },
     {
       "archive": {
-        "fileCount": 32,
-        "sha256": "a1596cea5c7ec6fa006c2adf24efcea567878f65e4b49ecd27a9c7b85d12f055",
-        "size": 86134,
-        "unpackedSize": 253650,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.1.4/holidays-0.1.4.zip"
+        "fileCount": 16,
+        "sha256": "5c8fd7fda16106bfeda53e299cef4f368931e6e135e71bad0cef7d3e42e4831e",
+        "size": 42655,
+        "unpackedSize": 121743,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.2.0/holidays-0.2.0.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/holidays.json",
-        "sha256": "13eddeeb9c850e0a6033606eed99036596ec01c98cf3b6dbc4794c41d68c5de6",
-        "size": 1653
+        "sha256": "0adb4dd6b150d882233a20d6a64f3b657fa3b8010f6578c86d2bf3c8e53fb79a",
+        "size": 5107
       },
       "icon": {
         "path": "holidays/icon.svg",
@@ -864,23 +753,26 @@
       "license": "Apache-2.0",
       "locales": {
         "ru": {
-          "summary": "Поводы года на экранах Axiko: тихий снег под Новый год, звезда на Рождество, блины на Масленицу; напоминания о днях рождения близких с черновиком поздравления",
+          "summary": "Дни рождения и годовщины из контактов и ваши собственные даты: напоминание заранее, черновик поздравления от модели в вашем тоне и приложение сообщений с готовым текстом, который вы отправляете сами",
           "tags": [
-            "оформление",
-            "праздники"
+            "дни рождения",
+            "напоминания",
+            "поздравления"
           ],
-          "title": "Праздничные пасхалки"
+          "title": "Праздники: дни рождения и даты"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.1.4/holidays-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.2.0/holidays-0.2.0.package.json",
       "publisher": "billerens",
-      "summary": "Occasions of the year on Axiko’s screens: quiet snow for New Year, a star for Christmas, pancakes for Maslenitsa; reminders about loved ones' birthdays with a greeting draft",
+      "summary": "Birthdays and anniversaries from your contacts plus dates you add yourself: a reminder ahead of time, a greeting draft from the model in your tone, and the message app opened with the text ready for you to send",
       "tags": [
-        "appearance",
-        "holidays"
+        "birthdays",
+        "reminders",
+        "greetings"
       ],
-      "title": "Holiday Easter Eggs",
-      "version": "0.1.4"
+      "title": "Holidays: birthdays and dates",
+      "updated": "2026-12-03",
+      "version": "0.2.0"
     },
     {
       "archive": {
@@ -918,6 +810,24 @@
         }
       },
       "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/horoscope-v0.1.4/horoscope-0.1.4.package.json",
+      "optionalDependencies": [
+        {
+          "id": "achievements",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "health",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "rpg",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "spending",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "A joke forecast for the day from your own habits: delivery on Thursdays, lack of sleep, steps, streaks. The next day the stars check what came true and count their accuracy.",
       "tags": [
@@ -926,53 +836,6 @@
       ],
       "title": "Data Horoscope",
       "version": "0.1.4"
-    },
-    {
-      "archive": {
-        "fileCount": 26,
-        "sha256": "b3dd76c45bc81e4c92570e22c1581ca1a872849a7aa13a2d548cfda3e875f0f9",
-        "size": 450764,
-        "unpackedSize": 1583561,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/imaginarium-v0.1.2/imaginarium-0.1.2.zip"
-      },
-      "compatibility": {
-        "minAxikoApi": 1
-      },
-      "details": {
-        "path": "catalog/details/imaginarium.json",
-        "sha256": "d25d3f84fca3fb33187601eb9b287960a64fb8ba352b960ece1a47bed2b9b3e7",
-        "size": 4429
-      },
-      "icon": {
-        "path": "imaginarium/icon.svg",
-        "sha256": "0a39b052979c89b5f7689bd39b6612c074ac0c08c5bed1f108e786f6118983d2",
-        "size": 368,
-        "type": "image/svg+xml"
-      },
-      "id": "imaginarium",
-      "kind": "module",
-      "license": "Apache-2.0",
-      "locales": {
-        "ru": {
-          "summary": "Личная трёхмерная библиотека. Придумывайте книги, читайте новые главы по запросу и создавайте объёмные вещи для своего зала.",
-          "tags": [
-            "книги",
-            "творчество",
-            "3d"
-          ],
-          "title": "Imaginarium"
-        }
-      },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/imaginarium-v0.1.2/imaginarium-0.1.2.package.json",
-      "publisher": "billerens",
-      "summary": "Walk through your own 3D library, bind original stories one chapter at a time and sculpt furnishings with words.",
-      "tags": [
-        "books",
-        "creative",
-        "3d"
-      ],
-      "title": "Imaginarium",
-      "version": "0.1.2"
     },
     {
       "archive": {
@@ -1063,52 +926,6 @@
         "numbers"
       ],
       "title": "Infinity Layers",
-      "version": "0.1.4"
-    },
-    {
-      "archive": {
-        "fileCount": 22,
-        "sha256": "5ca985ab3c83c5e24d3d2cf63db6c650b7260273d1505b1f4f8e19d4e35ecb41",
-        "size": 109933,
-        "unpackedSize": 388729,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/library-v0.1.4/library-0.1.4.zip"
-      },
-      "compatibility": {
-        "gamesEngine": 1,
-        "minAxikoApi": 1
-      },
-      "details": {
-        "path": "catalog/details/library.json",
-        "sha256": "dc73d638fdfba5af7cfe86540e1db9acd173200fa62f3f185fff24e4727da0b1",
-        "size": 1287
-      },
-      "icon": {
-        "path": "library/icon.svg",
-        "sha256": "bc9685de55c3cd39b581e79f5f4936dde8c646a243d7eca67cf5a07c3bfa0821",
-        "size": 265,
-        "type": "image/svg+xml"
-      },
-      "id": "library",
-      "kind": "game",
-      "license": "Apache-2.0",
-      "locales": {
-        "ru": {
-          "summary": "Собирайте книги, читайте их по таймеру и открывайте залы: знания растят ветви, редкие тома отпирают новые двери, к каждой книге — выдуманная аннотация на поездку",
-          "tags": [
-            "инкрементальная",
-            "спокойная"
-          ],
-          "title": "Библиотека"
-        }
-      },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/library-v0.1.4/library-0.1.4.package.json",
-      "publisher": "billerens",
-      "summary": "Collect books, read them on a timer and open halls: knowledge grows the branches, rare tomes unlock new doors, and every book comes with a made-up annotation for the trip",
-      "tags": [
-        "idle",
-        "relaxing"
-      ],
-      "title": "Library",
       "version": "0.1.4"
     },
     {
@@ -1382,6 +1199,12 @@
         }
       },
       "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/pet-v0.1.5/pet-0.1.5.package.json",
+      "optionalDependencies": [
+        {
+          "id": "health",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "A little drawn creature: its mood comes from sleep, steps, screen at night and today’s marks, its growth from Life RPG, its items from Achievements; a card on the home screen and a widget",
       "tags": [
@@ -1394,18 +1217,18 @@
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "d7d114a053d7acadeb28a7f881b3db679c5896a2320b76314e241c23dafed024",
-        "size": 103635,
-        "unpackedSize": 333190,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.1.4/phone-night-0.1.4.zip"
+        "sha256": "130358fc0605c83cb88a09eac2920b0b730637de6ec53635d4d2572983766e8d",
+        "size": 110733,
+        "unpackedSize": 362244,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.2.0/phone-night-0.2.0.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/phone-night.json",
-        "sha256": "5441105fd6191b82bf981dd8a4ae4ed4f1e26aa0792b96d312e0d26b06762f64",
-        "size": 1659
+        "sha256": "a527063a35fb43ca39c6ac0b3e2008f143d084d605557c70cb9a988b40c68c15",
+        "size": 4755
       },
       "icon": {
         "path": "phone-night/icon.svg",
@@ -1418,7 +1241,7 @@
       "license": "Apache-2.0",
       "locales": {
         "ru": {
-          "summary": "Утренний отчёт о том, что телефон делал ночью: кто его будил, кто ходил в сеть, куда ушла батарея — с улыбкой, но каждая цифра настоящая",
+          "summary": "Утренний отчёт о том, что телефон делал ночью: кто его будил, что посадило батарею, и кнопка, чтобы унять это приложение — с улыбкой, но каждая цифра настоящая",
           "tags": [
             "телефон",
             "отчёты"
@@ -1426,15 +1249,16 @@
           "title": "Тайная жизнь телефона"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.1.4/phone-night-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.2.0/phone-night-0.2.0.package.json",
       "publisher": "billerens",
-      "summary": "A morning report on what the phone did at night: who woke it, who used the network, where the battery went — with a smile, but every number is real",
+      "summary": "A morning report on what the phone did at night: who woke it, what drained the battery, and a tap to rein that app in — with a smile, but every number is real",
       "tags": [
         "phone",
         "reports"
       ],
       "title": "The Secret Life of the Phone",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.2.0"
     },
     {
       "archive": {
@@ -1473,6 +1297,16 @@
         }
       },
       "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/recorder-v0.1.4/recorder-0.1.4.package.json",
+      "optionalDependencies": [
+        {
+          "id": "inbox",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "spending",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "Record meetings, lectures and thoughts out loud: on-phone transcription as you record, a summary with decisions and tasks, search by words and by meaning",
       "tags": [
@@ -1520,6 +1354,24 @@
         }
       },
       "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/rpg-v0.1.4/rpg-0.1.4.package.json",
+      "optionalDependencies": [
+        {
+          "id": "achievements",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "health",
+          "version": ">=0.1.4"
+        },
+        {
+          "id": "pet",
+          "version": ">=0.1.5"
+        },
+        {
+          "id": "spending",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "A role-playing game on top of your life: XP and skills for steps, sleep and habits, a map of discovered places in the fog, quests drawn from your usual days, and a chronicle. The character is the Pet’s creature.",
       "tags": [
@@ -1528,52 +1380,6 @@
         "habits"
       ],
       "title": "Life RPG",
-      "version": "0.1.4"
-    },
-    {
-      "archive": {
-        "fileCount": 23,
-        "sha256": "6a3d12712db773afd6e7a39c7ec062a013ed501b44c8fbe60bb2bc5cf5346a9e",
-        "size": 93780,
-        "unpackedSize": 315156,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/snake-rogue-v0.1.4/snake-rogue-0.1.4.zip"
-      },
-      "compatibility": {
-        "gamesEngine": 1,
-        "minAxikoApi": 1
-      },
-      "details": {
-        "path": "catalog/details/snake-rogue.json",
-        "sha256": "485f7c5856ca656bf108651f36901ca52568bbd37540888c1645dde3ebc9bd94",
-        "size": 1659
-      },
-      "icon": {
-        "path": "snake-rogue/icon.svg",
-        "sha256": "2aced7efce4a694f21c25ca29a48ea8a5cf1c9548e87bf531d111b08c2192cc2",
-        "size": 279,
-        "type": "image/svg+xml"
-      },
-      "id": "snake-rogue",
-      "kind": "game",
-      "license": "Apache-2.0",
-      "locales": {
-        "ru": {
-          "summary": "Змейка на полянах: диковины дают способности, а длина змеи — её здоровье",
-          "tags": [
-            "рогалик",
-            "аркада"
-          ],
-          "title": "Змейка-рогалик"
-        }
-      },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/snake-rogue-v0.1.4/snake-rogue-0.1.4.package.json",
-      "publisher": "billerens",
-      "summary": "A snake on glades: curios give abilities, and the snake's length is its health",
-      "tags": [
-        "roguelike",
-        "arcade"
-      ],
-      "title": "Snake Roguelike",
       "version": "0.1.4"
     },
     {
@@ -1706,6 +1512,12 @@
         }
       },
       "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/spending-v0.1.4/spending-0.1.4.package.json",
+      "optionalDependencies": [
+        {
+          "id": "health",
+          "version": ">=0.1.4"
+        }
+      ],
       "publisher": "billerens",
       "summary": "Expenses recorded automatically from bank pushes and SMS: categories, monthly budget, “per day” and subscriptions up to the next charge",
       "tags": [

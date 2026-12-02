@@ -13,8 +13,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "25c1c89601d6411a67ee7a4e3e0d1c63a14acce303a33c2d24cf5db030450b25",
-      "size": 12198
+      "sha256": "fcaffee42a6f40d20073584bbea2dd3566122d53933c46c5fe396b818a33ca6f",
+      "size": 7653
     },
     {
       "path": "code/achieve.js",
@@ -28,98 +28,23 @@
     },
     {
       "path": "code/birthdays.js",
-      "sha256": "f74e2648a1c2c8c733f9b9aa635903cb3b50a00a4c7450243bfbdf0a1c30b9a1",
-      "size": 8315
+      "sha256": "5c58eb60bb45153bfae9cbdbb76577367abc83248acd3a074db73e4fd88e7fe3",
+      "size": 10650
     },
     {
       "path": "code/calendar.js",
-      "sha256": "7a0ec39b72d87e071c7b154548243c710cce4e1dc453464ade8153b9df4d5f31",
-      "size": 14226
+      "sha256": "d3c26d92d7fe4c4b49fbe2ae688fef21b6728f424a30fb01fbba9fd5bc232e3b",
+      "size": 3339
     },
     {
       "path": "code/checks.js",
-      "sha256": "8565ad797918c0d3e36770d1903f72d05b4f9f899901e388bb287a5d95fa96f3",
-      "size": 9646
-    },
-    {
-      "path": "code/decor.js",
-      "sha256": "f33e189a389a963649e5a89be1e386ecbb661a0d67d8cc341fef6d97ed75eb6d",
-      "size": 19596
-    },
-    {
-      "path": "code/decor/aurora.css",
-      "sha256": "b93511afe25bb20d763dad42d3d527bea1254b7e3eae16b2851ea5213e7aa535",
-      "size": 454
-    },
-    {
-      "path": "code/decor/fireflies.css",
-      "sha256": "529643b1bb9ac9ad01757afdf2a8bfdaf500a568999d49259340e3c248d621f9",
-      "size": 463
-    },
-    {
-      "path": "code/decor/flicker.css",
-      "sha256": "c4a3208bfdf97f37c4d2fc26a1d13652cb8f08091ac21c6f757786c94028e8eb",
-      "size": 242
-    },
-    {
-      "path": "code/decor/garland.css",
-      "sha256": "1ae6f994514055c2614f8ac50af9f534d401e293f3ede664e6d1488738e80520",
-      "size": 476
-    },
-    {
-      "path": "code/decor/home-star.css",
-      "sha256": "67f6cb8442351243929cba45005de2047c2f4bbd4476f9871399010dc5ac0c18",
-      "size": 305
-    },
-    {
-      "path": "code/decor/leaves.css",
-      "sha256": "5782e44e71a6bc7320da282dbe36828d9e02a3b634968facc9953ab6b4cf3f31",
-      "size": 454
-    },
-    {
-      "path": "code/decor/meteors.css",
-      "sha256": "36243f215db38a25a2d3d80c087aa79f1f29897a622876ca7b5b6629b8b50ebb",
-      "size": 488
-    },
-    {
-      "path": "code/decor/pancakes.css",
-      "sha256": "cd41da441463c7dcf48b6ff37af9d87b26571b27a5e320a336d159ad609f138e",
-      "size": 275
-    },
-    {
-      "path": "code/decor/petals.css",
-      "sha256": "b79f7f45f586ef635e5108ee7246581f285eab71d3ab297caf19812b04853b50",
-      "size": 454
-    },
-    {
-      "path": "code/decor/pumpkins.css",
-      "sha256": "92b3c9b1789a732793dc1bc4b1a9d49b4d15bd9616872d9a133bb7f9d20dc81c",
-      "size": 1002
-    },
-    {
-      "path": "code/decor/rocket.css",
-      "sha256": "617a16bcc87a32f770329174016b16247b4ba83dc4afb93022dac88de41eeaaf",
-      "size": 831
-    },
-    {
-      "path": "code/decor/snow.css",
-      "sha256": "5f753f9e603619dbf861ef2a4c2ab9410775ff423bc1af7f8d3e1cac6d129495",
-      "size": 477
-    },
-    {
-      "path": "code/decor/sparks.css",
-      "sha256": "de6c98d9ee7170cf662f8916975ea84383bddced5f5a772acf64886c8bb85639",
-      "size": 935
-    },
-    {
-      "path": "code/decor/stars.css",
-      "sha256": "28b1b7ab55119b15b6ba2293a733b5794882746af445b9681412cff0d3baab88",
-      "size": 461
+      "sha256": "03cd309cebd65c3a51bb7e5b6d01eff46dfe46d5cba224be89cfbfef8fa63cee",
+      "size": 4556
     },
     {
       "path": "code/i18n-en.json",
-      "sha256": "75f58b4fd455e35cbad891c341d2a2a75c8baace53fd0cb67d08a3eda0fecced",
-      "size": 30496
+      "sha256": "ddb03db484a973f6d10c599ff826edd805381b8cc78805aacaea232e75fdb036",
+      "size": 10258
     },
     {
       "path": "code/icon.svg",
@@ -128,48 +53,39 @@
     },
     {
       "path": "code/main.js",
-      "sha256": "29a114c7aa83648e3b09e2c5672c003d170c8214319827b217a12b0ff3f1ad89",
-      "size": 66490
+      "sha256": "78dce51c0922f4afe76edcc1b74feb2894320fb6e77e40ebe34f5117a5f58c62",
+      "size": 38599
     },
     {
       "path": "code/module.json",
-      "sha256": "5e1f43d33b89a392bcfd96dae872c6713dd5ec031219ab23171a109f1a7bd7f6",
-      "size": 534
-    },
-    {
-      "path": "code/occasions.json",
-      "sha256": "dea73029e9c07fb3ad4a62c2491814d242cb015667dcb4fa2fa12e08c3e1db43",
-      "size": 6216
+      "sha256": "52079813f62468f644f0c01e9c59707c38f2c765e634bd14fdb9b1df4d9f4651",
+      "size": 519
     },
     {
       "path": "code/settings.js",
-      "sha256": "3bf65b024a0516e8e312558a3e3dafbf367a7f4999f84a35d45f2192e12633ea",
-      "size": 10840
+      "sha256": "90601f98c757e47b3b5fd3afbdecbe9463a3f7d2c64cf3c6f3fafc3d06cb5e55",
+      "size": 5373
     },
     {
       "path": "code/ui/holidays.css",
-      "sha256": "a0bd32a06a94ff673ab186f9fb2bb2ec7095e495f4b5ac4a641fe869db6e10d0",
-      "size": 4539
+      "sha256": "9cd628f2d215937d67d6b1be30e124504a68428e98502bf87fc111c988c295cb",
+      "size": 2828
     },
     {
       "path": "code/ui/holidays.js",
-      "sha256": "07ca39c4507e35bcf51e657747e3cb59c9de0f5f6998eb67a6a483dc7bca407a",
-      "size": 38668
+      "sha256": "b1502686cd9225cc75788f6952c070d3da76a014c46398d818450d0bd1836ba6",
+      "size": 16620
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "d0d25f9fe53b2479d94a7cc22aac2df812db0ae9f3ce229e8229c4dbb6040ffa",
-      "size": 1634
+      "sha256": "fb6e962f4b97197fd3bd0b1b0f9aaf52438c33e0cfdf7693e46935bc45977567",
+      "size": 966
     }
   ],
   "id": "holidays",
   "kind": "module",
   "license": "Apache-2.0",
-  "networkDomains": [
-    "api.open-meteo.com",
-    "geocoding-api.open-meteo.com",
-    "www.w3.org"
-  ],
+  "networkDomains": [],
   "optionalDependencies": [],
   "publisher": "billerens",
   "runtime": {
@@ -177,5 +93,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.2.0"
 }

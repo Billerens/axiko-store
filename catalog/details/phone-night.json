@@ -1,6 +1,11 @@
 {
   "changes": [
     {
+      "date": "2026-12-03",
+      "notes": "- The report now works on any Android phone. The module samples the battery level and charging itself during the night window (every 30 minutes by default, a setting) and reads Android’s usage journal for screen switches, apps in front and foreground services; Shizuku data stays as a richer extra.\n- New: the night’s main culprit, named from the strongest evidence available (Android’s power estimate, wake-ups, who worked while the battery fell fastest, the longest background service, time on screen, traffic), with a card for where the battery fell fastest.\n- One-tap actions on the culprit and on repeat offenders: open the app’s battery page, and with Shizuku restrict its background work and give it back with “Give the background back”.\n- The model’s story and the template tell the new facts, and every number is still checked against them.\n- New settings: battery sampling interval, the size of a fast fall, minutes before an app is named, and the restrict button.\n- Cards without data are no longer shown, and the access texts only state what is on or off.",
+      "version": "0.2.0"
+    },
+    {
       "date": "2026-11-18",
       "notes": "- The module API is now called `axiko`; this version needs a build of Axiko with that API.",
       "version": "0.1.3"
@@ -28,7 +33,8 @@
         "0.1.0": "- Первый выпуск.",
         "0.1.1": "- Строки интерфейса переносятся, а не сжимаются и не обрезаются.\n- В описании приложение названо Axiko.",
         "0.1.2": "- Тексты интерфейса переведены на английский.\n- Описание в магазине — на английском и русском.",
-        "0.1.3": "- API модулей теперь называется `axiko`; этой версии нужна сборка Axiko с таким API."
+        "0.1.3": "- API модулей теперь называется `axiko`; этой версии нужна сборка Axiko с таким API.",
+        "0.2.0": "- Отчёт теперь работает на любом Android-телефоне. Модуль сам снимает уровень батареи и зарядку в окне ночи (по умолчанию каждые 30 минут, это настройка) и читает журнал использования Android: включения экрана, приложения на переднем плане, службы переднего плана. Данные Shizuku остаются богатым дополнением.\n- Новое: главный виновник ночи — по самому сильному из доступных свидетельств (оценка расхода Android, пробуждения, кто работал, когда батарея таяла быстрее всего, самая долгая фоновая служба, время на экране, трафик) и карточка с промежутком, где батарея таяла быстрее всего.\n- Кнопки у виновника и у частых нарушителей: открыть страницу батареи приложения, а с Shizuku — запретить ему фон и вернуть его кнопкой «Вернуть фон».\n- Рассказ модели и шаблон говорят про новые факты, каждое число по-прежнему сверяется с ними.\n- Новые настройки: интервал снимков батареи, размер быстрого падения, сколько минут нужно, чтобы назвать приложение, и кнопка ограничения.\n- Карточки без данных больше не показываются, а тексты доступов только сообщают, что включено."
       }
     }
   },
@@ -43,5 +49,5 @@
       "width": 720
     }
   ],
-  "version": "0.1.4"
+  "version": "0.2.0"
 }

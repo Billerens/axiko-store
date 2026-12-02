@@ -3,7 +3,12 @@
     "storage.own",
     "legacy.full-trust"
   ],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "voice-adventure",
+      "version": ">=0.1.4"
+    }
+  ],
   "entry": "code/ui/index.html",
   "files": [
     {
@@ -103,17 +108,12 @@
   "networkDomains": [
     "www.w3.org"
   ],
-  "optionalDependencies": [
-    {
-      "id": "voice-adventure",
-      "version": ">=0.1.4"
-    }
-  ],
+  "optionalDependencies": [],
   "publisher": "billerens",
   "runtime": {
     "axikoApi": 1
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

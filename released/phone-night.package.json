@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "be78a48b7c701b9ec314ce3e9e97227a0e641a4ac3b5e749eeccdcb45f4c67d4",
-      "size": 19063
+      "sha256": "51c9a13fa49d55fa4fba62d1e76b0f16b3ce03be7d2b75df4a5e7749c69d5f21",
+      "size": 22367
     },
     {
       "path": "code/android.js",
-      "sha256": "4d95ba1094d9e34731538a39f27b00d69fdcc0872e5e343a7ec1e3d3d52f9cc9",
-      "size": 17485
+      "sha256": "f0b78d2f3dc64e97670284e99576c38ea3d626e3a11daed438be7bdb4a7f52b6",
+      "size": 19350
     },
     {
       "path": "code/checks.js",
@@ -33,8 +33,8 @@
     },
     {
       "path": "code/i18n-en.json",
-      "sha256": "fba7aee5d618d960c5956b9b94d0810874b8c7b770db65539cad4d1e99f3a6fc",
-      "size": 41623
+      "sha256": "5f9566db8e572f7c09614026cb6678fdd8584fa30a5d48e348d8891f664fdd80",
+      "size": 48460
     },
     {
       "path": "code/icon.svg",
@@ -43,23 +43,23 @@
     },
     {
       "path": "code/main.js",
-      "sha256": "de8e5138f42701e1326d758c1a89ed9f96c66767aa944bffdf764e863c2b5be0",
-      "size": 53804
+      "sha256": "ab033518182cb63204c77485e2cc898ce8155794eeaafdb28bb07a62a32d7bf3",
+      "size": 57431
     },
     {
       "path": "code/module.json",
-      "sha256": "cb661bb3c058c6111e5e09950352e07a7989ae151cea9a6cb69f569fe7b5814e",
-      "size": 503
+      "sha256": "706746f3f8503a9afc1975e2ef7bf6ddc0cb602191050944eecc7be78ee5d3fb",
+      "size": 546
     },
     {
       "path": "code/night.js",
-      "sha256": "d5d601da011c999753f8ed6b9bdf35a24993f8ae4a000329f55c323b70f61994",
-      "size": 75927
+      "sha256": "3caab49fa762edfea62eddac7b884a105628145b65388353284ad3324ee1d629",
+      "size": 86690
     },
     {
       "path": "code/parse.js",
-      "sha256": "06b27e6e7f6f2541bdeaeeabfcdd3a6dfdd8017515729a7927f74a88d19870aa",
-      "size": 24333
+      "sha256": "9d5f00b7af1f132635890dc8cb3075cbb0332da429c4f572b46ecee17152eabf",
+      "size": 24651
     },
     {
       "path": "code/samples/alarm-evening.txt",
@@ -98,8 +98,8 @@
     },
     {
       "path": "code/settings.js",
-      "sha256": "48dff1bf94d6aaf9da6b9edfb0c2a85b5d541fcd0ac98a69304ddb8116710198",
-      "size": 14034
+      "sha256": "0f8842f29dbc700af0022a0c5e011beccd22a5245641e5903be15a03d842d8c0",
+      "size": 15248
     },
     {
       "path": "code/tools/phone_night.js",
@@ -108,8 +108,8 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "79c1e097027c59f42849ab9c16500aa8314435e1f8c2c249cf84dbecdde1790d",
-      "size": 45225
+      "sha256": "fa21688b1157361cf258aaeda93e22d5073814bcfe7357b53f70286bb581ecd4",
+      "size": 46308
     }
   ],
   "id": "phone-night",
@@ -123,5 +123,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.2.0"
 }
