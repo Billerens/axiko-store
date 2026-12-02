@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Стилизатор</title>
+<link rel="stylesheet" href="/ui/kit/kit.css">
+<link rel="stylesheet" href="stylizer.css">
+<body>
+<main class="page stylizer" id="page">
+  <header class="topbar">
+    <button class="icon-btn" id="back" aria-label="Назад" data-icon="back"></button>
+    <h1>Стилизатор</h1>
+    <button class="icon-btn" id="undo" aria-label="Вернуть как в основе" data-icon="undo"></button>
+    <button class="icon-btn" id="save" aria-label="Сохранить тему" data-icon="check"></button>
+  </header>
+
+  <section class="stylizer-base">
+    <h2>Основа</h2>
+    <div class="stylizer-bases" id="bases"></div>
+  </section>
+
+  <div class="stylizer-layout">
+    <div class="stylizer-groups" id="groups"></div>
+    <aside class="stylizer-preview" id="preview"></aside>
+  </div>
+</main>
+<script src="/ui/kit/kit.js"></script>
+<script src="tokens.js"></script>
+<script src="stylizer.js"></script>
+</body>
+</html>
