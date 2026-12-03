@@ -1,14 +1,14 @@
 .mfo-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-width: 0;
   flex: none;
 }
 .mfo-bar .g-btn {
   width: auto;
   min-height: 44px;
-  padding: 5px 8px;
+  padding: var(--space-3, 5px) var(--space-4, 8px);
   flex-direction: column;
   justify-content: center;
   gap: 1px;
@@ -24,7 +24,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mfo-launch-copy {
   display: flex;
@@ -39,22 +39,22 @@
 .mfo-bar > #sort {
   flex: 0 0 auto;
   min-width: 64px;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 /* The title and the line under it wrap by words: nothing is cut and no dots. */
 .mfo-launch-title {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 650;
 }
 .mfo-launch-sub {
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 13px;
   color: var(--ink-2);
   max-width: 100%;
 }
 .mfo-skills {
   display: flex;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   min-width: 0;
   flex: 1 1 70px;
 }
@@ -75,11 +75,11 @@
   color: var(--mf-gold);
 }
 .mfo-skill-title {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 14px;
 }
 .mfo-skill-sub {
-  font-size: 10px;
+  font-size: var(--text-tiny, 10px);
   line-height: 12px;
   color: var(--ink-2);
 }
@@ -87,7 +87,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 .mfo-sheet h3,
 .mfo-sheet h4,
@@ -95,14 +95,14 @@
   margin: 0;
 }
 .mfo-sheet h4 {
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   line-height: 22px;
 }
 .mfo-sheet-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .mfo-sheet-head h3 {
   flex: 1 1 0;
@@ -116,13 +116,13 @@
 }
 .mfo-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mfo-tabs .g-btn {
   flex: 1;
   min-width: 0;
   min-height: 44px;
-  padding: 5px 6px;
+  padding: var(--space-3, 5px) var(--space-3, 6px);
 }
 .mfo-tabs .selected,
 .mfo-weapon-choice.selected,
@@ -134,15 +134,15 @@
 .mfo-sheet-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-width: 0;
   overflow-wrap: break-word;
 }
 .mfo-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-6, 12px);
   border: 1px solid var(--line);
   background: var(--surface-2);
   border-radius: 14px;
@@ -159,7 +159,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-width: 0;
 }
 .mfo-card-head > h4 {
@@ -176,7 +176,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-width: 0;
 }
 .mfo-portrait {
@@ -188,10 +188,10 @@
   display: inline-flex;
   align-self: flex-start;
   width: fit-content;
-  padding: 2px 7px;
+  padding: var(--space-1, 2px) var(--space-4, 7px);
   border: 1px solid var(--line);
   border-radius: 20px;
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   color: var(--ink-2);
 }
 .mfo-pill.active {
@@ -200,7 +200,7 @@
 }
 .mfo-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   flex-wrap: wrap;
 }
 .mfo-actions .g-btn,
@@ -209,26 +209,26 @@
   flex: 1;
   min-width: min-content;
   max-width: 100%;
-  padding: 6px 10px;
+  padding: var(--space-3, 6px) var(--space-5, 10px);
 }
 .mfo-detail,
 .mfo-note {
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 19px;
 }
 .mfo-weapon-line {
   color: var(--mf-gold);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mfo-label {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 600;
   color: var(--ink-2);
 }
 .mfo-tempers {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   flex-wrap: wrap;
 }
 .mfo-tempers .g-btn {
@@ -236,8 +236,8 @@
   min-width: min-content;
   max-width: 100%;
   min-height: 44px;
-  padding: 5px 8px;
-  font-size: 13px;
+  padding: var(--space-3, 5px) var(--space-4, 8px);
+  font-size: var(--text-small, 13px);
 }
 .mfo-temper.fire {
   color: var(--mf-ember);
@@ -255,14 +255,14 @@
 .mfo-values {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .mfo-values > div {
   display: flex;
   flex: 1 1 calc(50% - 4px);
   flex-direction: column;
-  padding: 8px;
-  gap: 4px;
+  padding: var(--space-4, 8px);
+  gap: var(--space-2, 4px);
   background: var(--bg);
   border-radius: 9px;
   min-width: min-content;
@@ -274,7 +274,7 @@
 }
 .mfo-values strong {
   color: var(--mf-gold);
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
 }
 .mfo-meter {
   height: 5px;
@@ -293,17 +293,17 @@
 .mfo-queue {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mfo-queue-item {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 0;
+  gap: var(--space-4, 8px);
+  padding: var(--space-4, 7px) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mfo-queue-item > :first-child {
   flex: 1 1 0;
@@ -319,7 +319,7 @@
 .mfo-picker {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 .mfo-picker > .g-btn {
   min-height: 44px;
@@ -327,15 +327,15 @@
 .mfo-cell-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(57px, 1fr));
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .mfo-weapon-choice {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-width: 0;
-  padding: 5px 2px;
-  font-size: 12px;
+  padding: var(--space-3, 5px) var(--space-1, 2px);
+  font-size: var(--text-caption, 12px);
 }
 .mfo-weapon-choice canvas {
   width: 28px;
@@ -344,17 +344,17 @@
 .mfo-rack {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mfo-rack-choice {
   min-height: 44px;
-  padding: 7px;
+  padding: var(--space-4, 7px);
 }
 .mfo-feed-preview {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-6, 12px);
   border: 1px solid #8e6c4e;
   border-radius: 12px;
   background: var(--surface-2);
@@ -364,10 +364,10 @@
   border-color: #ad7155;
 }
 .mfo-notice {
-  padding: 8px 10px;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-left: 2px solid var(--mf-gold);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mfo-notice[hidden] {
   display: none;
@@ -384,7 +384,7 @@
 .mfo-tabs .g-btn {
   flex: 1 0 auto;
   max-width: 100%;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mfo-skills {
   flex-wrap: wrap;
@@ -399,21 +399,21 @@
 .mfo-replacements {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-width: 0;
 }
 .mfo-talents,
 .mfo-forms,
 .mfo-molt {
   border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-top: 2px;
+  padding-top: var(--space-6, 12px);
+  margin-top: var(--space-1, 2px);
 }
 /* Two choices in a row while both titles fit whole; otherwise one under the other. */
 .mfo-talent-choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .mfo-talent {
   display: flex;
@@ -424,22 +424,22 @@
   min-width: min-content;
   max-width: 100%;
   min-height: 88px;
-  padding: 9px;
-  gap: 5px;
+  padding: var(--space-5, 9px);
+  gap: var(--space-3, 5px);
   white-space: normal;
 }
 .mfo-talent strong {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 17px;
 }
 .mfo-choice-note {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 17px;
   font-weight: 400;
   color: var(--ink-2);
 }
 .mfo-choice-state {
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 15px;
   color: var(--ink-3);
   margin-top: auto;
@@ -461,22 +461,22 @@
   align-items: center;
   justify-content: flex-start;
   text-align: left;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-height: 72px;
-  padding: 8px 10px;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   white-space: normal;
 }
 .mfo-form-copy {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 0;
 }
 .mfo-replacements .g-btn {
   min-height: 44px;
   justify-content: flex-start;
-  padding: 7px 10px;
+  padding: var(--space-4, 7px) var(--space-5, 10px);
 }
 .mfo-talents {
   display: block;
@@ -484,8 +484,8 @@
 .mfo-talents > summary {
   cursor: pointer;
   min-height: 44px;
-  padding: 10px 0;
-  font-size: 14px;
+  padding: var(--space-5, 10px) 0;
+  font-size: var(--text-small, 14px);
   font-weight: 650;
   color: var(--ink);
 }
@@ -494,7 +494,7 @@
   outline-offset: 2px;
 }
 .mfo-talents[open] > .mfo-talent-tier {
-  margin-top: 10px;
+  margin-top: var(--space-5, 10px);
 }
 .mfo-tabs .g-btn {
   width: auto;
@@ -512,10 +512,10 @@
 }
 /* Task-oriented companion panels. One hero detail and one irreversible action at a time. */
 .mfo-sheet {
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 .mfo-sheet .mfo-note, .mfo-sheet .mfo-detail, .mfo-sheet .mfo-label, .mfo-sheet .mfo-choice-note, .mfo-sheet .mfo-choice-state, .mfo-sheet .mfo-queue-item, .mfo-sheet .mfo-pill {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.4;
 }
 .mfo-sheet .g-btn {
@@ -529,7 +529,7 @@
 .mfo-section-heading, .mfo-picker-target, .mfo-selected-weapon, .mfo-next-unlock {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-width: 0;
 }
 .mfo-section-heading {
@@ -545,15 +545,15 @@
 .mfo-roster {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .mfo-roster .mfo-roster-row {
   display: grid;
   flex: 1 1 calc(50% - 4px);
   grid-template-columns: 36px minmax(min-content, 1fr);
   align-items: center;
-  gap: 5px;
-  padding: 8px;
+  gap: var(--space-3, 5px);
+  padding: var(--space-4, 8px);
   min-width: min-content;
   max-width: 100%;
   text-align: left;
@@ -573,11 +573,11 @@
 .mfo-roster-copy {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-2, 3px);
   min-width: 0;
 }
 .mfo-roster-copy strong {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .mfo-roster-row.selected {
   border-color: var(--accent);
@@ -586,7 +586,7 @@
 .mfo-next-unlock {
   border: 1px dashed var(--line);
   border-radius: 12px;
-  padding: 9px;
+  padding: var(--space-5, 9px);
   color: var(--ink-2);
 }
 .mfo-next-unlock .mfo-portrait {
@@ -601,7 +601,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 .mfo-blade-art {
   display: inline-flex;
@@ -623,19 +623,19 @@
 }
 .mfo-disclosure {
   border-top: 1px solid var(--line);
-  padding-top: 3px;
+  padding-top: var(--space-2, 3px);
   min-width: 0;
 }
 .mfo-disclosure > summary {
   min-height: 44px;
   box-sizing: border-box;
-  padding: 12px 0;
+  padding: var(--space-6, 12px) 0;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 600;
 }
 .mfo-disclosure[open] > :not(summary) {
-  margin-top: 8px;
+  margin-top: var(--space-4, 8px);
 }
 .mfo-disclosure .mfo-tempers {
   flex-direction: column;
@@ -645,8 +645,8 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  padding: 10px;
-  gap: 5px;
+  padding: var(--space-5, 10px);
+  gap: var(--space-3, 5px);
 }
 .mfo-disclosure .mfo-actions > p {
   flex-basis: 100%;
@@ -655,15 +655,15 @@
   flex: 1 1 110px;
 }
 .mfo-picker-target {
-  padding: 9px;
+  padding: var(--space-5, 9px);
   border-radius: 12px;
   background: var(--surface-2);
 }
 .mfo-selection {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-6, 12px);
   border: 1px solid var(--line);
   background: var(--bg);
   border-radius: 12px;
@@ -687,49 +687,49 @@
 .mfo-equip-compare {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .mfo-equip-compare > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   min-width: 0;
 }
 .mfo-equip-compare small {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink-2);
 }
 .mfo-equip-compare strong {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mfo-compare-arrow {
   align-self: center;
   color: var(--mf-gold);
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
 }
 .mfo-cell-picker {
   grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .mfo-cell-picker .mfo-weapon-choice {
   min-height: 100px;
-  padding: 8px 5px;
-  gap: 4px;
-  font-size: 14px;
+  padding: var(--space-4, 8px) var(--space-3, 5px);
+  gap: var(--space-2, 4px);
+  font-size: var(--text-small, 14px);
 }
 .mfo-weapon-choice > .mfo-blade-art {
   width: 30px;
   height: 42px;
 }
 .mfo-weapon-choice .mfo-choice-note {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mfo-dragon-card > .g-btn.primary {
   min-height: 48px;
 }
 .mfo-queue {
-  padding: 10px;
+  padding: var(--space-5, 10px);
   border-radius: 10px;
   background: var(--bg);
 }
@@ -738,7 +738,7 @@
   padding-bottom: 0;
 }
 .mfo-sheet .mfo-notice {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.4;
 }
 @media (min-width: 650px) {
@@ -759,7 +759,7 @@
   .sheet-back.mfo-backdrop {
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: var(--space-11, 24px);
   }
   .sheet.mfo-dialog {
     width: 100%;
@@ -776,8 +776,8 @@
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 5px;
+  gap: var(--space-4, 8px);
+  padding-bottom: var(--space-3, 5px);
   background: var(--surface);
 }
 .mfo-sheet .g-btn[hidden] {

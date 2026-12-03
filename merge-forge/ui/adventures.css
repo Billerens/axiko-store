@@ -1,22 +1,22 @@
 .mfa {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-width: 0;
 }
 .mfa-tabs,
 .mfa-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 /* Equal tabs from 75px; one never gets narrower than its own word, the row wraps instead. */
 .mfa-tabs .g-btn {
   flex: 1 1 75px;
   min-width: min-content;
   max-width: 100%;
-  padding: 6px;
-  font-size: 13px;
+  padding: var(--space-3, 6px);
+  font-size: var(--text-small, 13px);
   white-space: nowrap;
   overflow-wrap: normal;
 }
@@ -32,21 +32,21 @@
 .mfa-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 .mfa-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-width: 0;
-  padding: 14px;
+  padding: var(--space-7, 14px);
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface-2);
 }
 .mfa-card h4 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   line-height: 22px;
 }
 .mfa-note {
@@ -58,19 +58,19 @@
 .mfa-training {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: 12px;
   background: var(--bg);
 }
 .mfa-training strong {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--mf-gold);
 }
 .mfa-notice {
   border-left: 2px solid var(--mf-gold);
-  padding: 6px 10px;
-  font-size: 14px;
+  padding: var(--space-3, 6px) var(--space-5, 10px);
+  font-size: var(--text-small, 14px);
 }
 .mfa-notice[hidden] {
   display: none;
@@ -94,17 +94,17 @@
 .mfa-delivery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
-  gap: 5px;
+  gap: var(--space-3, 5px);
   max-height: 240px;
   overflow-y: auto;
-  padding: 2px;
+  padding: var(--space-1, 2px);
 }
 .mfa-blade {
   flex-direction: column;
   gap: 1px;
-  padding: 5px;
+  padding: var(--space-3, 5px);
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 .mfa-blade-art {
   width: 20px;
@@ -117,24 +117,24 @@
   display: block;
 }
 .mfa-quote {
-  padding: 10px;
+  padding: var(--space-5, 10px);
   border-radius: 10px;
   border: 1px solid var(--mf-gold);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 1.5;
 }
 .mfa-cancel,
 .mfa-fork {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .mfa-route-map {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 7px;
-  padding: 10px 0;
+  gap: var(--space-4, 7px);
+  padding: var(--space-5, 10px) 0;
 }
 .mfa-route-stop {
   display: inline-flex;
@@ -147,7 +147,7 @@
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 .mfa-route-stop.passed {
   background: var(--mf-bronze);
@@ -165,10 +165,10 @@
 .mfa-trial-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: var(--space-4, 7px);
   width: min(100%, 280px);
   align-self: center;
-  padding: 8px;
+  padding: var(--space-4, 8px);
   border-radius: 16px;
   background: var(--bg);
 }
@@ -177,12 +177,12 @@
   min-width: 0;
   flex-direction: column;
   gap: 0;
-  padding: 5px;
+  padding: var(--space-3, 5px);
   border-radius: 10px;
 }
 .mfa-trial-cell strong {
   color: var(--mf-gold);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .mfa-trial-cell.selected {
   outline: 1px solid var(--mf-gold);

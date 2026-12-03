@@ -20,19 +20,19 @@
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-8, 16px);
     align-items: start;
   }
 
   .col {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-8, 16px);
     min-width: 0;
   }
 
   .head h2 {
-    font-size: 20px;
+    font-size: var(--text-subtitle, 20px);
     margin: 0;
     color: var(--ink);
     text-transform: none;
@@ -40,16 +40,16 @@
   }
 
   .head .chips {
-    margin-top: 10px;
+    margin-top: var(--space-5, 10px);
   }
 
   .story h3 {
-    font-size: 18px;
-    margin: 0 0 10px;
+    font-size: var(--text-subtitle, 18px);
+    margin: 0 0 var(--space-5, 10px);
   }
 
   .story p {
-    margin: 0 0 8px;
+    margin: 0 0 var(--space-4, 8px);
     line-height: 1.5;
   }
 
@@ -59,31 +59,31 @@
 
   .story .from {
     display: block;
-    margin-top: 2px;
-    font-size: 12px;
+    margin-top: var(--space-1, 2px);
+    font-size: var(--text-caption, 12px);
     color: var(--ink-3);
   }
 
   .note {
-    margin-top: 10px;
-    font-size: 13px;
+    margin-top: var(--space-5, 10px);
+    font-size: var(--text-small, 13px);
     color: var(--ink-3);
   }
 
   .tip p,
   .culprit p {
-    margin: 0 0 12px;
+    margin: 0 0 var(--space-6, 12px);
     line-height: 1.5;
   }
 
   .culprit .name {
-    font-size: 18px;
+    font-size: var(--text-subtitle, 18px);
     font-weight: 600;
-    margin: 0 0 4px;
+    margin: 0 0 var(--space-2, 4px);
   }
 
   .culprit .actions-row {
-    margin-top: 4px;
+    margin-top: var(--space-2, 4px);
   }
 
   .culprit .actions-row .btn {
@@ -100,8 +100,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px 12px;
-    padding: 8px 0;
+    gap: var(--space-4, 8px) var(--space-6, 12px);
+    padding: var(--space-4, 8px) 0;
   }
 
   .bundle > div {
@@ -122,15 +122,15 @@
   .rank {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
+    gap: var(--space-6, 12px);
   }
 
   .rank .card h3, .card h3 {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 15px;
-    margin: 0 0 10px;
+    gap: var(--space-4, 8px);
+    font-size: var(--text-small, 15px);
+    margin: 0 0 var(--space-5, 10px);
   }
 
   .rank ol {
@@ -139,14 +139,14 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
 
   .rank li {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0 10px;
+    gap: 0 var(--space-5, 10px);
   }
 
   .rank li .name {
@@ -172,7 +172,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-5, 10px);
   }
 
   .facts li {
@@ -181,34 +181,34 @@
 
   .facts .from {
     display: block;
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
     color: var(--ink-3);
   }
 
   .checked summary {
     cursor: pointer;
     color: var(--ink-2);
-    font-size: 14px;
-    padding: 6px 0;
+    font-size: var(--text-small, 14px);
+    padding: var(--space-3, 6px) 0;
   }
 
   .checked .facts {
-    margin-top: 8px;
+    margin-top: var(--space-4, 8px);
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 14px;
-    margin: 0 0 10px;
-    font-size: 13px;
+    gap: var(--space-3, 6px) var(--space-7, 14px);
+    margin: 0 0 var(--space-5, 10px);
+    font-size: var(--text-small, 13px);
     color: var(--ink-2);
   }
 
   .legend span {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
 
   .legend i {
@@ -268,7 +268,7 @@
 
   .tl-axis {
     fill: var(--ink-3);
-    font-size: 10px;
+    font-size: var(--text-tiny, 10px);
   }
 
   .tl-battery {
@@ -280,7 +280,7 @@
 
   .tl-level {
     fill: var(--ink-2);
-    font-size: 11px;
+    font-size: var(--text-caption, 11px);
   }
 
   .tl-deep {
@@ -299,7 +299,7 @@
 
   .tl-lane {
     fill: var(--ink-3);
-    font-size: 10px;
+    font-size: var(--text-tiny, 10px);
   }
 
   .tl-mark {
@@ -335,8 +335,8 @@
 
   .caption {
     min-height: 44px;
-    margin-top: 8px;
-    font-size: 14px;
+    margin-top: var(--space-4, 8px);
+    font-size: var(--text-small, 14px);
     color: var(--ink-2);
   }
 
@@ -347,8 +347,8 @@
 
   .tl-list > div {
     display: flex;
-    gap: 12px;
-    padding: 10px 0;
+    gap: var(--space-6, 12px);
+    padding: var(--space-5, 10px) 0;
     border-top: 1px solid var(--line);
   }
 
@@ -369,7 +369,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .access {
@@ -380,9 +380,9 @@
   .access > div {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 56px;
-    padding: 8px 0;
+    padding: var(--space-4, 8px) 0;
     border-top: 1px solid var(--line);
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -399,7 +399,7 @@
   }
 
   .access .state {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-2);
   }
 
@@ -446,29 +446,29 @@
   .numbers {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
+    gap: var(--space-6, 12px);
   }
 
   .numbers b {
     display: block;
-    font-size: 22px;
+    font-size: var(--text-title, 22px);
   }
 
   .group h3 {
-    font-size: 15px;
-    margin: 0 0 12px;
+    font-size: var(--text-small, 15px);
+    margin: 0 0 var(--space-6, 12px);
   }
 
   .group .fields {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--space-7, 14px);
   }
 
   .field .unit {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .field .unit span {
@@ -477,14 +477,14 @@
   }
 
   .field .hint {
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
     color: var(--ink-3);
   }
 
   .switch-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 44px;
   }
 
@@ -494,7 +494,7 @@
 
   .actions-row {
     display: flex;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     flex-wrap: wrap;
   }
 

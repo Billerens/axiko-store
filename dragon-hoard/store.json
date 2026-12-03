@@ -1,7 +1,7 @@
 {
   "id": "dragon-hoard",
   "kind": "game",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Dragon's Hoard",
   "summary": "A dragon hoards gold, knights come for the pile, a sleep for an age makes it older",
   "tags": ["idle", "fantasy"],

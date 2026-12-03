@@ -23,7 +23,7 @@ body.g-body {
 
 .g-top {
   max-height: none;
-  padding: 0 12px 8px;
+  padding: 0 var(--space-6, 12px) var(--space-4, 8px);
   border-bottom: 1px solid var(--ac-line);
 }
 
@@ -31,11 +31,11 @@ body.g-body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ac-main-resource .g-big {
-  font-size: 30px;
+  font-size: var(--text-display, 30px);
   color: var(--ac-ore);
 }
 
@@ -49,28 +49,28 @@ body.g-body {
 .ac-money .ac-pic {
   width: 26px;
   height: 26px;
-  margin-right: 6px;
+  margin-right: var(--space-3, 6px);
 }
 
 .ac-resource-label {
-  margin-right: 6px;
+  margin-right: var(--space-3, 6px);
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 500;
 }
 
 .ac-resource-strip {
   display: flex;
-  gap: 4px 12px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
   flex-wrap: wrap;
-  margin: 4px 0 6px;
-  font-size: 15px;
+  margin: var(--space-2, 4px) 0 var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
 }
 
 .ac-resource {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   white-space: nowrap;
 }
 
@@ -83,7 +83,7 @@ body.g-body {
 .ac-energy-name {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .ac-pic {
@@ -92,7 +92,7 @@ body.g-body {
   box-sizing: border-box;
   width: 44px;
   height: 44px;
-  padding: 5px;
+  padding: var(--space-3, 5px);
   border: 1px solid var(--ac-line);
   border-radius: 10px;
   background: var(--ac-card);
@@ -107,7 +107,7 @@ body.g-body {
 .ac-pic-small {
   width: 26px;
   height: 26px;
-  padding: 3px;
+  padding: var(--space-2, 3px);
   border-radius: 7px;
 }
 
@@ -139,14 +139,14 @@ body.g-body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   color: var(--ac-energy);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ac-energy-track {
   height: 4px;
-  margin-top: 5px;
+  margin-top: var(--space-3, 5px);
   background: var(--ac-line);
 }
 
@@ -168,7 +168,7 @@ body.g-body {
 .g-field {
   flex: 0 0 162px;
   overflow: hidden;
-  padding: 7px 12px 0;
+  padding: var(--space-4, 7px) var(--space-6, 12px) 0;
 }
 
 .ac-star-heading {
@@ -176,8 +176,8 @@ body.g-body {
   align-items: center;
   justify-content: space-between;
   min-height: 25px;
-  gap: 6px;
-  font-size: 15px;
+  gap: var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
 }
 
 .ac-star-heading span {
@@ -242,7 +242,7 @@ body.g-body {
   left: 0;
   bottom: 1px;
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: center;
   line-height: 1.15;
 }
@@ -302,15 +302,15 @@ body.g-body {
 
 .ac-rock text {
   fill: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-anchor: middle;
 }
 
 .ac-rule {
   display: none;
-  margin: 8px 0 16px;
+  margin: var(--space-4, 8px) 0 var(--space-8, 16px);
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 
@@ -332,25 +332,25 @@ body.g-body {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 10px 12px 16px;
+  padding: var(--space-5, 10px) var(--space-6, 12px) var(--space-8, 16px);
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 
 .ac-panel h2,
 .ac-sheet h2 {
-  margin: 0 0 8px;
-  font-size: 19px;
+  margin: 0 0 var(--space-4, 8px);
+  font-size: var(--text-subtitle, 19px);
   font-weight: 650;
 }
 
 .ac-panel h3 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 18px 0 8px;
+  gap: var(--space-4, 8px);
+  margin: var(--space-9, 18px) 0 var(--space-4, 8px);
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
@@ -365,13 +365,13 @@ body.g-body {
 .ac-sheet-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ac-note {
-  margin: 6px 0 10px;
+  margin: var(--space-3, 6px) 0 var(--space-5, 10px);
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 
@@ -381,10 +381,10 @@ body.g-body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
+  gap: var(--space-4, 8px) var(--space-5, 10px);
   min-height: 68px;
-  margin-bottom: 6px;
-  padding: 8px;
+  margin-bottom: var(--space-3, 6px);
+  padding: var(--space-4, 8px);
   border: 1px solid var(--ac-line);
   border-radius: 12px;
   background: #1a1c1e;
@@ -434,7 +434,7 @@ body.g-body {
 .ac-row-hull .ac-pic {
   border-color: #8a9094;
   border-width: 2px;
-  padding: 4px;
+  padding: var(--space-2, 4px);
 }
 
 .ac-row-body {
@@ -448,16 +448,16 @@ body.g-body {
 }
 
 .ac-row-title {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: break-word;
 }
 
 .ac-row-info {
-  margin-top: 3px;
+  margin-top: var(--space-2, 3px);
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
   overflow-wrap: break-word;
 }
@@ -466,7 +466,7 @@ body.g-body {
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   align-items: stretch;
   width: 106px;
   max-width: 100%;
@@ -481,12 +481,12 @@ body.g-body {
 .ac-toggle,
 .ac-tool {
   min-height: 56px;
-  padding: 7px 9px;
+  padding: var(--space-4, 7px) var(--space-5, 9px);
   border: 1px solid #62696d;
   border-radius: 9px;
   background: #33383b;
   color: var(--ink, #eef0f1);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -495,7 +495,7 @@ body.g-body {
 
 .ac-buy span {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--space-2, 3px);
   font-variant-numeric: tabular-nums;
   font-weight: 450;
   overflow-wrap: break-word;
@@ -542,8 +542,8 @@ button:focus-visible {
 .ac-colonies,
 .ac-tools {
   display: flex;
-  gap: 6px;
-  margin: 8px 0;
+  gap: var(--space-3, 6px);
+  margin: var(--space-4, 8px) 0;
 }
 
 .ac-mode button,
@@ -574,7 +574,7 @@ button:focus-visible {
   min-height: 62px;
   border-top: 1px solid var(--ac-line);
   background: var(--bg, #151617);
-  padding: 3px 3px calc(3px + env(safe-area-inset-bottom));
+  padding: var(--space-2, 3px) var(--space-2, 3px) calc(var(--space-2, 3px) + env(safe-area-inset-bottom));
 }
 
 .ac-tab {
@@ -582,18 +582,18 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   flex: 1 0 44px;
   min-width: max-content;
   max-width: 100%;
   min-height: 56px;
-  padding: 0 2px;
+  padding: 0 var(--space-1, 2px);
   border: 0;
   border-top: 2px solid transparent;
   border-radius: 0;
   background: transparent;
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   letter-spacing: -.025em;
   cursor: pointer;
 }
@@ -611,7 +611,7 @@ button:focus-visible {
 
 .ac-event {
   flex: none;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-top: 1px solid #777064;
   background: #292b2c;
 }
@@ -620,8 +620,8 @@ button:focus-visible {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: var(--space-5, 10px);
+  margin-bottom: var(--space-3, 6px);
 }
 
 .ac-event .ac-pic {
@@ -631,20 +631,20 @@ button:focus-visible {
 .ac-event-head {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 
 .ac-event-text {
-  margin: 3px 0 0;
-  font-size: 15px;
+  margin: var(--space-2, 3px) 0 0;
+  font-size: var(--text-small, 15px);
   color: var(--ac-muted);
 }
 
 .ac-event-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .ac-event-actions button {
@@ -655,9 +655,9 @@ button:focus-visible {
 }
 
 .ac-event-flavor {
-  margin: 6px 0 0;
+  margin: var(--space-3, 6px) 0 0;
   color: var(--ac-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
 }
 
@@ -667,7 +667,7 @@ button:focus-visible {
 
 .ac-progress {
   height: 4px;
-  margin-top: 8px;
+  margin-top: var(--space-4, 8px);
   background: var(--ac-line);
 }
 
@@ -680,14 +680,14 @@ button:focus-visible {
 .ac-sheet {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   max-height: 75dvh;
   overflow: auto;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ac-sheet .ac-row-title {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ac-sheet > * {
@@ -695,7 +695,7 @@ button:focus-visible {
 }
 
 .ac-sheet p {
-  margin: 3px 0 10px;
+  margin: var(--space-2, 3px) 0 var(--space-5, 10px);
   color: var(--ac-muted);
   line-height: 1.4;
 }
@@ -709,7 +709,7 @@ button:focus-visible {
 }
 
 .g-app[data-layout="wide"] .g-field {
-  padding: 16px;
+  padding: var(--space-8, 16px);
   overflow: auto;
 }
 
@@ -729,8 +729,8 @@ button:focus-visible {
 }
 
 .ac-flow-title {
-  margin-bottom: 10px;
-  font-size: 16px;
+  margin-bottom: var(--space-5, 10px);
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 
@@ -742,7 +742,7 @@ button:focus-visible {
 
 .ac-chain-svg text {
   fill: #d7dbdd;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ac-chain-svg rect {
@@ -762,12 +762,12 @@ button:focus-visible {
 }
 
 .ac-chain-svg .ac-chain-name {
-  font-size: 12.5px;
+  font-size: var(--text-caption, 12.5px);
 }
 
 .ac-chain-rate {
   text-anchor: middle;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 @media (max-height: 700px) {
@@ -791,7 +791,7 @@ button:focus-visible {
 .world-scene {
 min-width:0;
 max-width:100%;
-margin:0 0 14px;
+margin:0 0 var(--space-7, 14px);
 overflow:hidden;
 border:1px solid var(--line,#3c514e);
 border-radius:12px;
@@ -802,8 +802,8 @@ flex:0 0 auto
 
 .world-scene-tabs {
 display:flex;
-gap:5px;
-padding:7px;
+gap:var(--space-3, 5px);
+padding:var(--space-4, 7px);
 background:#10232b
 }
 
@@ -811,13 +811,13 @@ background:#10232b
 flex:1;
 min-height:40px;
 min-width:0;
-padding:8px 12px;
+padding:var(--space-4, 8px) var(--space-6, 12px);
 border:1px solid #567265;
 border-radius:7px;
 background:transparent;
 color:#cedcce;
 font:inherit;
-font-size:13px;
+font-size:var(--text-small, 13px);
 cursor:pointer
 }
 
@@ -849,10 +849,10 @@ height:auto
 
 .world-scene-caption {
 margin:0;
-padding:10px 13px;
+padding:var(--space-5, 10px) var(--space-7, 13px);
 background:#10232b;
 color:#b6d0be;
-font-size:12px;
+font-size:var(--text-caption, 12px);
 line-height:1.5;
 overflow-wrap:anywhere
 }
@@ -860,11 +860,11 @@ overflow-wrap:anywhere
 @media(max-width:420px) {
 .world-scene-tabs button {
 min-height:42px;
-font-size:12px
+font-size:var(--text-caption, 12px)
 }
 .world-scene-caption {
-font-size:11px;
-padding:9px 11px
+font-size:var(--text-caption, 11px);
+padding:var(--space-5, 9px) var(--space-6, 11px)
 }
 
 }
@@ -885,7 +885,7 @@ display:none
 }
 
 .g-app.ac-world-enabled[data-layout="narrow"] .world-scene {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-4, 8px);
 }
 
 .g-app.ac-world-enabled[data-layout="narrow"] .world-scene .g-scene {

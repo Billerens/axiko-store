@@ -16,8 +16,8 @@
     height: 100%;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 14px 10px 8px;
+    gap: var(--space-6, 12px);
+    padding: var(--space-5, 10px) var(--space-7, 14px) var(--space-5, 10px) var(--space-4, 8px);
     color: var(--ink);
     overflow: hidden;
   }
@@ -40,23 +40,23 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-2, 4px);
   }
 
   .pet-title {
-    font-size: 16px;
+    font-size: var(--text-body, 16px);
     font-weight: 650;
     overflow-wrap: anywhere;
   }
 
   .pet-energy {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-3);
     font-weight: 500;
   }
 
   .pet-phrase {
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     line-height: 1.35;
     color: var(--ink-2);
     display: -webkit-box;
@@ -70,8 +70,8 @@
     .pet-card {
       flex-direction: column;
       justify-content: center;
-      gap: 4px;
-      padding: 8px;
+      gap: var(--space-2, 4px);
+      padding: var(--space-4, 8px);
     }
 
     .pet-pic {
@@ -88,7 +88,7 @@
 
     .pet-title {
       max-width: 100%;
-      font-size: 14px;
+      font-size: var(--text-small, 14px);
     }
 
     .pet-energy,

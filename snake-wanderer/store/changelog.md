@@ -1,5 +1,9 @@
 # Snake Wanderer: what's new
 
+## 0.1.2 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.1.0 — 2026-11-19
 
 - The game is in the store: a snake on an endless 3D archipelago, challenges to take or leave, a hundred relics that combine into builds and evolutions, lasting upgrades for shards, an almanac and achievements.

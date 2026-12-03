@@ -11,21 +11,21 @@
   font-variant-numeric: tabular-nums;
 }
 .il-app .g-top {
-  padding: 2px 12px 8px;
+  padding: var(--space-1, 2px) var(--space-6, 12px) var(--space-4, 8px);
 }
 .il-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 .il-eyebrow {
   color: var(--il-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 20px;
 }
 .il-points {
-  font-size: 32px;
+  font-size: var(--text-display, 32px);
   font-weight: 650;
   letter-spacing: -.035em;
   line-height: 1.1;
@@ -34,7 +34,7 @@
 .il-rate {
   min-height: 20px;
   color: var(--il-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 20px;
 }
 .il-layer-mark {
@@ -46,14 +46,14 @@
   border: 1px solid var(--il-layer-color, #b4bbc4);
   outline: 1px solid var(--il-line);
   outline-offset: 3px;
-  margin: 4px;
+  margin: var(--space-2, 4px);
   background: var(--il-card);
   color: var(--il-bright);
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 .il-app .g-field {
-  padding: 8px 10px;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-top: 1px solid var(--il-line);
   border-bottom: 1px solid var(--il-line);
   background-color: #17171a;
@@ -63,16 +63,16 @@
 .il-tiers {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .il-tier {
   position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 108px;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-5, 9px);
   min-height: 56px;
-  padding: 3px 4px 3px 5px;
+  padding: var(--space-2, 3px) var(--space-2, 4px) var(--space-2, 3px) var(--space-3, 5px);
   border: 1px solid var(--il-line);
   border-radius: 7px;
   background: var(--il-card);
@@ -163,11 +163,11 @@
   border-radius: 50%;
   background: #19191c;
   color: var(--il-muted);
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 1;
 }
 .il-tier-name {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   line-height: 20px;
   overflow-wrap: break-word;
@@ -175,10 +175,10 @@
 .il-tier-detail {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 7px;
+  column-gap: var(--space-4, 7px);
   min-width: 0;
   color: var(--il-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 20px;
 }
 .il-tier-detail span {
@@ -193,12 +193,12 @@
   width: 108px;
   min-height: 48px;
   overflow: hidden;
-  padding: 3px 5px 5px;
+  padding: var(--space-2, 3px) var(--space-3, 5px) var(--space-3, 5px);
   border: 1px solid #5b5b63;
   border-radius: 5px;
   background: #2b2b30;
   color: inherit;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 19px;
   text-align: center;
 }
@@ -222,7 +222,7 @@
 .il-ic-card {
   width: 44px;
   height: 44px;
-  padding: 5px;
+  padding: var(--space-3, 5px);
   border: 1px solid #36363b;
   border-radius: 6px;
   background: #19191c;
@@ -242,22 +242,22 @@
 }
 .il-app .g-actions {
   position: relative;
-  gap: 6px;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  gap: var(--space-3, 6px);
+  padding: var(--space-4, 8px) var(--space-5, 10px) calc(var(--space-4, 8px) + env(safe-area-inset-bottom));
   overflow: visible;
 }
 .il-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .il-app .il-controls .g-btn {
   min-height: 48px;
-  padding: 5px 8px;
-  font-size: 15px;
+  padding: var(--space-3, 5px) var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 .il-app .g-btn .g-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .il-buy-all {
   min-height: 56px;
@@ -271,16 +271,16 @@
   bottom: calc(100% + 6px);
   left: 10px;
   min-height: 52px;
-  padding: 7px 10px;
+  padding: var(--space-4, 7px) var(--space-5, 10px);
   border: 1px solid #b7b7bf;
   border-radius: 7px;
   background: #2c2c31;
   color: var(--il-bright);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   animation: il-ripple 1.6s ease-in-out infinite;
 }
 .il-event strong,
@@ -306,9 +306,9 @@
 .il-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-7, 14px);
   color: var(--ink, #eeeeef);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 .il-panel h3,
@@ -317,10 +317,10 @@
   margin: 0;
 }
 .il-panel h3 {
-  font-size: 21px;
+  font-size: var(--text-title, 21px);
 }
 .il-panel h4 {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 .il-panel p {
   color: var(--ink-2, #b3b3bc);
@@ -329,7 +329,7 @@
 .il-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 /* A tab is as wide as its word: the ones that do not fit go to the next line. */
 .il-tab {
@@ -337,12 +337,12 @@
   min-width: 70px;
   max-width: 100%;
   min-height: 44px;
-  padding: 7px;
+  padding: var(--space-4, 7px);
   border: 1px solid var(--line, #414147);
   border-radius: 5px;
   background: var(--surface, #222225);
   color: var(--ink-2, #b3b3bc);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .il-tab[aria-selected="true"] {
   background: #dedee2;
@@ -351,13 +351,13 @@
 .il-panel-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 .il-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-6, 12px);
   border: 1px solid var(--line, #414147);
   border-radius: 7px;
   background: var(--surface, #222225);
@@ -367,7 +367,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 .il-card-top .il-head {
   flex: 1 1 0;
@@ -377,23 +377,23 @@
 .il-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-width: 0;
 }
 .il-head-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-width: min-content;
 }
 .il-head strong {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   line-height: 1.25;
   overflow-wrap: break-word;
 }
 .il-state {
   color: var(--ink-2, #b3b3bc);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 1.25;
 }
 .il-layer {
@@ -419,7 +419,7 @@
   border-color: #eeeeef;
 }
 .il-node.endless .il-ic-card {
-  padding: 3px;
+  padding: var(--space-2, 3px);
   border-width: 3px;
   border-style: double;
 }
@@ -432,19 +432,19 @@
   color: var(--il-tint, #dddddf);
 }
 .il-node.owned:not(.endless) .il-head {
-  padding-right: 28px;
+  padding-right: var(--space-12, 28px);
 }
 .il-section {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 6px;
+  gap: var(--space-4, 8px);
+  padding-bottom: var(--space-3, 6px);
   border-bottom: 1px solid var(--il-tint, #414147);
 }
 .il-rule {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .il-rule p {
   flex: 1;
@@ -453,17 +453,17 @@
 .il-currency {
   max-width: 100%;
   margin-left: auto;
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .il-card .g-btn {
   min-height: 48px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .il-caption {
   color: var(--ink-2, #b3b3bc);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 .il-automation-row {
@@ -471,7 +471,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 10px;
+  gap: var(--space-2, 4px) var(--space-5, 10px);
   min-height: 44px;
 }
 .il-automation-row.closed {
@@ -501,12 +501,12 @@
 .il-automation-row input[type="number"] {
   width: 100px;
   min-height: 44px;
-  padding: 8px;
+  padding: var(--space-4, 8px);
   border: 1px solid var(--line, #414147);
   border-radius: 5px;
   background: #19191d;
   color: inherit;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 .il-rhythm {
   position: relative;
@@ -516,12 +516,12 @@
   min-height: 220px;
   align-self: center;
   place-items: center;
-  margin: 10px auto;
+  margin: var(--space-5, 10px) auto;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: inherit;
-  font-size: 28px;
+  font-size: var(--text-display, 28px);
   font-weight: 600;
   touch-action: manipulation;
 }
@@ -546,10 +546,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .il-rhythm-count small {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 400;
 }
 .il-compress .il-tiers {
@@ -574,14 +574,14 @@
     grid-template-columns: minmax(0, 1fr) minmax(280px, 39%);
   }
   .il-app .g-top {
-    padding: 5px 16px 14px;
+    padding: var(--space-3, 5px) var(--space-8, 16px) var(--space-7, 14px);
   }
   .il-app .g-field {
-    padding: 0 14px;
+    padding: 0 var(--space-7, 14px);
   }
   .il-app .g-actions {
-    padding-right: 14px;
-    padding-left: 14px;
+    padding-right: var(--space-7, 14px);
+    padding-left: var(--space-7, 14px);
   }
   .il-universe {
     position: relative;
@@ -590,7 +590,7 @@
     min-height: 205px;
     max-height: 360px;
     place-items: center;
-    margin: 8px 0;
+    margin: var(--space-4, 8px) 0;
     overflow: hidden;
   }
   .il-frames {
@@ -605,21 +605,21 @@
   }
   .il-universe-label {
     z-index: 1;
-    padding: 5px;
+    padding: var(--space-3, 5px);
     background: var(--bg, #141416);
     color: var(--il-muted);
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
     text-align: center;
   }
   .il-wide-prestige {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
   .il-wide-prestige .g-btn {
     min-height: 48px;
     border-left: 2px solid var(--frame-color, #626975);
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
   }
   .il-event {
     position: relative;
@@ -631,17 +631,17 @@
 }
 @media (max-height: 730px) and (max-width: 689px) {
   .il-app .g-top {
-    padding-bottom: 4px;
+    padding-bottom: var(--space-2, 4px);
   }
   .il-eyebrow {
     display: none;
   }
   .il-points {
-    font-size: 28px;
+    font-size: var(--text-display, 28px);
   }
   .il-app .g-actions {
-    padding-top: 5px;
-    padding-bottom: calc(5px + env(safe-area-inset-bottom));
+    padding-top: var(--space-3, 5px);
+    padding-bottom: calc(var(--space-3, 5px) + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -667,7 +667,7 @@
 .world-scene {
 min-width:0;
 max-width:100%;
-margin:0 0 14px;
+margin:0 0 var(--space-7, 14px);
 overflow:hidden;
 border:1px solid var(--line,#3c514e);
 border-radius:12px;
@@ -678,8 +678,8 @@ flex:0 0 auto
 
 .world-scene-tabs {
 display:flex;
-gap:5px;
-padding:7px;
+gap:var(--space-3, 5px);
+padding:var(--space-4, 7px);
 background:#10232b
 }
 
@@ -687,13 +687,13 @@ background:#10232b
 flex:1;
 min-height:40px;
 min-width:0;
-padding:8px 12px;
+padding:var(--space-4, 8px) var(--space-6, 12px);
 border:1px solid #567265;
 border-radius:7px;
 background:transparent;
 color:#cedcce;
 font:inherit;
-font-size:13px;
+font-size:var(--text-small, 13px);
 cursor:pointer
 }
 
@@ -725,10 +725,10 @@ height:auto
 
 .world-scene-caption {
 margin:0;
-padding:10px 13px;
+padding:var(--space-5, 10px) var(--space-7, 13px);
 background:#10232b;
 color:#b6d0be;
-font-size:12px;
+font-size:var(--text-caption, 12px);
 line-height:1.5;
 overflow-wrap:anywhere
 }
@@ -736,11 +736,11 @@ overflow-wrap:anywhere
 @media(max-width:420px) {
 .world-scene-tabs button {
 min-height:42px;
-font-size:12px
+font-size:var(--text-caption, 12px)
 }
 .world-scene-caption {
-font-size:11px;
-padding:9px 11px
+font-size:var(--text-caption, 11px);
+padding:var(--space-5, 9px) var(--space-6, 11px)
 }
 
 }

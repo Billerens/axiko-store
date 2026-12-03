@@ -4,13 +4,13 @@
 /* The portrait card needs more than the engine's fifth of the height. */
 .g-top {
   max-height: none;
-  padding-bottom: 6px;
+  padding-bottom: var(--space-3, 6px);
 }
 
 .d-portrait {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .d-face {
@@ -30,7 +30,7 @@
 .d-hat {
   width: 34px;
   height: 17px;
-  margin-bottom: -2px;
+  margin-bottom: calc(-1 * var(--space-1, 2px));
 }
 
 .d-coat {
@@ -44,7 +44,7 @@
 }
 
 .d-name {
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: break-word;
@@ -52,12 +52,12 @@
 
 .d-age {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .d-life {
   height: 6px;
-  margin-top: 6px;
+  margin-top: var(--space-3, 6px);
   border-radius: 3px;
   background: var(--surface-2);
   overflow: hidden;
@@ -75,20 +75,20 @@
 }
 
 .d-life-t {
-  margin-top: 2px;
+  margin-top: var(--space-1, 2px);
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 
 .d-top-stats {
-  margin-top: 6px;
+  margin-top: var(--space-3, 6px);
 }
 
 /* The full word of a characteristic; the row wraps on the cover screen. */
 .d-top-stats .d-stats {
   align-items: center;
-  gap: 0 10px;
-  font-size: 14px;
+  gap: 0 var(--space-5, 10px);
+  font-size: var(--text-small, 14px);
 }
 
 .d-top-stats .d-traits {
@@ -98,16 +98,16 @@
 .d-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
   min-width: 0;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
 .d-stat {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   white-space: nowrap;
 }
 
@@ -157,10 +157,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-height: 44px;
   min-width: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   border: 0;
   background: none;
   color: var(--ink);
@@ -185,7 +185,7 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
 }
 
 /* The tabs and the pages. */
@@ -200,8 +200,8 @@
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 6px 0 8px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-3, 6px) 0 var(--space-4, 8px);
   background: var(--bg);
 }
 
@@ -210,12 +210,12 @@
   min-width: max-content;
   max-width: 100%;
   min-height: 44px;
-  padding: 0 2px;
+  padding: 0 var(--space-1, 2px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   white-space: nowrap;
 }
 
@@ -229,8 +229,8 @@
 .d-page {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-bottom: 16px;
+  gap: var(--space-6, 12px);
+  padding-bottom: var(--space-8, 16px);
 }
 
 .d-page[hidden] {
@@ -240,12 +240,12 @@
 .d-sec {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .d-sec h4 {
-  margin: 4px 0 0;
-  font-size: 15px;
+  margin: var(--space-2, 4px) 0 0;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -259,18 +259,18 @@
 .d-modes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .d-mode {
   min-height: 44px;
   min-width: 52px;
-  padding: 0 12px;
+  padding: 0 var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .d-mode.on {
@@ -282,16 +282,16 @@
 .d-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .d-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
   min-height: 60px;
-  padding: 6px;
+  padding: var(--space-3, 6px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -315,22 +315,22 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 8px;
-  font-size: 16px;
+  gap: 0 var(--space-4, 8px);
+  font-size: var(--text-body, 16px);
   font-weight: 600;
   line-height: 1.25;
 }
 
 .d-row-s {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
 .d-count {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -345,12 +345,12 @@
   justify-content: center;
   min-width: 96px;
   min-height: 48px;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   border: 1px solid transparent;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   line-height: 1.15;
 }
@@ -361,7 +361,7 @@
 }
 
 .d-buy-n {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 500;
 }
 
@@ -372,18 +372,18 @@
 .d-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .d-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   min-height: 28px;
-  padding: 2px 10px 2px 8px;
+  padding: var(--space-1, 2px) var(--space-5, 10px) var(--space-1, 2px) var(--space-4, 8px);
   border-radius: 999px;
   background: var(--surface-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 .d-chip.bad {
@@ -398,18 +398,18 @@
 .d-trait-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .d-trait-row .d-trait {
-  margin-top: 3px;
+  margin-top: var(--space-2, 3px);
 }
 
 .d-person {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -419,7 +419,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 
 .d-person-h .grow {
@@ -433,25 +433,25 @@
   display: flex;
   align-items: center;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .d-chron {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .d-chron article {
-  padding: 10px 12px;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
 }
 
 .d-chron p {
-  margin-top: 4px;
-  font-size: 15px;
+  margin-top: var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   line-height: 1.45;
 }
 
@@ -482,9 +482,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   pointer-events: none;
 }
 
@@ -515,13 +515,13 @@
 }
 
 .d-node .nm {
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   font-weight: 600;
 }
 
 .d-node .sub {
   fill: var(--ink-3);
-  font-size: 10px;
+  font-size: var(--text-tiny, 10px);
 }
 
 .d-node .frame {
@@ -550,7 +550,7 @@
 
 .d-anc text {
   fill: var(--ink-2);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 
 .d-anc {
@@ -561,14 +561,14 @@
 .d-bottom {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .d-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-6, 12px);
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -584,12 +584,12 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 2px 8px;
-  font-size: 17px;
+  gap: var(--space-1, 2px) var(--space-4, 8px);
+  font-size: var(--text-body, 17px);
 }
 
 .d-card p {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 
@@ -605,7 +605,7 @@
 }
 
 .d-peek {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 /* Wide: the tree on the left over the whole field; the tabs and the buttons on the right. */
@@ -616,7 +616,7 @@
 .g-app[data-layout="wide"] .g-field {
   display: flex;
   flex-direction: column;
-  padding: 0 8px 12px;
+  padding: 0 var(--space-4, 8px) var(--space-6, 12px);
 }
 
 .g-app[data-layout="wide"] .d-tree {
@@ -650,7 +650,7 @@
   width:100%;
   min-width:0;
   flex:none;
-  margin-bottom:12px;
+  margin-bottom:var(--space-6, 12px);
 }
 
 .d-world .g-scene {
@@ -661,9 +661,9 @@
 }
 
 .d-world-note {
-  padding:9px 4px 2px;
+  padding:var(--space-5, 9px) var(--space-2, 4px) var(--space-1, 2px);
   color:var(--muted,#b4b5ac);
-  font-size:12px;
+  font-size:var(--text-caption, 12px);
   line-height:1.45;
 }
 

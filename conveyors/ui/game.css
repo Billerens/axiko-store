@@ -11,7 +11,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .cv-top-l {
@@ -26,16 +26,16 @@
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-height: 44px;
   max-width: 50%;
-  padding: 0 12px;
+  padding: 0 var(--space-6, 12px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.15;
   text-align: left;
 }
@@ -85,7 +85,7 @@
   top: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   pointer-events: none;
 }
 
@@ -96,15 +96,15 @@
 .cv-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-height: 32px;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(16, 16, 16, 0.92);
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   text-align: left;
 }
 
@@ -133,11 +133,11 @@ button.cv-chip {
   left: 8px;
   right: 8px;
   bottom: 8px;
-  padding: 6px 10px;
+  padding: var(--space-3, 6px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   background: rgba(16, 16, 16, 0.88);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 1.3;
   pointer-events: none;
 }
@@ -159,18 +159,18 @@ button.cv-chip {
 .cv-tools {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .g-app[data-layout="wide"] .cv-tools {
-  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  padding: var(--space-4, 8px) 0 calc(var(--space-4, 8px) + env(safe-area-inset-bottom));
 }
 
 /* Every tool is in sight: a grid that wraps into rows, five across on the cover. */
 .cv-palette {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .cv-tool {
@@ -180,13 +180,13 @@ button.cv-chip {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  padding: 2px;
+  padding: var(--space-1, 2px);
 }
 
 .cv-tool.on {
@@ -205,14 +205,14 @@ button.cv-chip {
 }
 
 .cv-tool-t {
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 1.1;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .cv-tool-s {
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 1;
   color: var(--ink-2);
 }
@@ -220,13 +220,13 @@ button.cv-chip {
 .cv-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .cv-sqs {
   flex: 1 0 auto;
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .cv-controls .g-btn {
@@ -238,12 +238,12 @@ button.cv-chip {
   width: auto;
   min-width: max-content;
   max-width: 100%;
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .cv-sq {
@@ -264,11 +264,11 @@ button.cv-chip {
   right: 4px;
   top: 4px;
   min-width: 16px;
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 16px;
   font-weight: 700;
 }
@@ -300,16 +300,16 @@ button.cv-chip {
 .cv-panel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 0;
   height: 100%;
   overflow-y: auto;
 }
 
 .cv-h {
-  margin-top: 8px;
+  margin-top: var(--space-4, 8px);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -319,15 +319,15 @@ button.cv-chip {
 .cv-orders {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .cv-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  padding: 8px 10px;
+  gap: var(--space-4, 8px) var(--space-5, 10px);
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -351,7 +351,7 @@ button.cv-chip {
   display: inline-flex;
   width: 44px;
   height: 44px;
-  padding: 4px;
+  padding: var(--space-2, 4px);
   border-radius: 10px;
   border: 1px solid var(--line);
   background: #121212;
@@ -373,7 +373,7 @@ button.cv-chip {
 .cv-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .cv-head h3 {
@@ -384,12 +384,12 @@ button.cv-chip {
   flex: 1 1 0;
   min-width: min-content;
   max-width: 100%;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .cv-lv {
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 
 .cv-buy {
@@ -409,8 +409,8 @@ button.cv-chip {
 .cv-order {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -423,8 +423,8 @@ button.cv-chip {
 .cv-order-t {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 
 .cv-sw {
@@ -442,18 +442,18 @@ button.cv-chip {
 .cv-chips-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .cv-card-btns {
-  margin-top: 12px;
+  margin-top: var(--space-6, 12px);
 }
 
 .cv-picks {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--space-4, 8px);
+  margin-top: var(--space-6, 12px);
 }
 
 .cv-pick-t {
@@ -464,10 +464,10 @@ button.cv-chip {
 .cv-pick {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   width: 100%;
   min-height: 64px;
-  padding: 12px 14px;
+  padding: var(--space-6, 12px) var(--space-7, 14px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -481,13 +481,13 @@ button.cv-chip {
 }
 
 .cv-lore {
-  margin-top: 8px;
-  padding: 10px 12px;
+  margin-top: var(--space-4, 8px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
 }
 
 .cv-planet-btns {
-  margin-top: 8px;
+  margin-top: var(--space-4, 8px);
 }

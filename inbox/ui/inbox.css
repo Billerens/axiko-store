@@ -3,11 +3,11 @@
 
 .page.inbox {
   max-width: 1100px;
-  gap: 14px;
+  gap: var(--space-7, 14px);
 }
 
 .tabs .chip .badge {
-  margin-left: 2px;
+  margin-left: var(--space-1, 2px);
   background: var(--accent);
   color: var(--accent-ink);
 }
@@ -15,7 +15,7 @@
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space-8, 16px);
   align-items: start;
 }
 
@@ -38,13 +38,13 @@
 .list-foot {
   display: flex;
   justify-content: center;
-  padding-top: 10px;
+  padding-top: var(--space-5, 10px);
 }
 
 /* A conversation in the list */
 .conv {
   align-items: flex-start !important;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   color: var(--ink);
   user-select: none;
   -webkit-user-select: none;
@@ -77,7 +77,7 @@
 .conv .body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-width: 0;
 }
 
@@ -87,7 +87,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 0 8px;
+  gap: 0 var(--space-4, 8px);
   min-width: 0;
 }
 
@@ -105,12 +105,12 @@
 
 .conv .time {
   flex: none;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-3);
 }
 
 .conv .preview {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink-2);
   line-height: 1.35;
   display: -webkit-box;
@@ -133,18 +133,18 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-width: 28px;
 }
 
 .count {
   min-width: 22px;
   height: 22px;
-  padding: 0 7px;
+  padding: 0 var(--space-4, 7px);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-weight: 700;
   display: grid;
   place-items: center;
@@ -156,7 +156,7 @@
 }
 
 .bmark {
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   color: var(--ink-3);
   white-space: nowrap;
 }
@@ -169,7 +169,7 @@
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .split.two .chat {
@@ -179,13 +179,13 @@
   background: var(--surface);
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  padding: 14px;
+  padding: var(--space-7, 14px);
 }
 
 .chat-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-width: 0;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .chat-head h2 {
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -203,36 +203,36 @@
 }
 
 .chat-head .sub {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 
 .digest {
   background: var(--surface-2);
   border-radius: var(--radius-s);
-  padding: 10px 12px;
-  font-size: 14px;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
+  font-size: var(--text-small, 14px);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .digest .label {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-3);
 }
 
 .msgs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .split.two .msgs {
   overflow-y: auto;
   min-height: 120px;
   flex: 1;
-  padding-right: 4px;
+  padding-right: var(--space-2, 4px);
 }
 
 .msg {
@@ -240,7 +240,7 @@
   max-width: 88%;
   background: var(--surface-2);
   border-radius: 14px 14px 14px 4px;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-left: 3px solid transparent;
 }
 
@@ -264,9 +264,9 @@
 
 .msg-head {
   display: flex;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   align-items: baseline;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-3);
 }
 
@@ -277,39 +277,39 @@
 
 .msg-text {
   white-space: pre-wrap;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .msg-note {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-3);
 }
 
 .day-sep {
   align-self: center;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-3);
-  padding: 4px 0;
+  padding: var(--space-2, 4px) 0;
 }
 
 .compose {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   border-top: 1px solid var(--line);
-  padding-top: 12px;
+  padding-top: var(--space-6, 12px);
 }
 
 .split.one .compose {
   border-top: 0;
-  padding-top: 4px;
+  padding-top: var(--space-2, 4px);
 }
 
 .compose .chips {
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
-  padding-bottom: 2px;
+  padding-bottom: var(--space-1, 2px);
 }
 
 .compose .chips::-webkit-scrollbar {
@@ -321,7 +321,7 @@
   flex: none;
   min-height: 44px;
   max-width: 260px;
-  padding: 8px 14px;
+  padding: var(--space-4, 8px) var(--space-7, 14px);
   white-space: normal;
   text-align: left;
 }
@@ -343,11 +343,11 @@
 .compose .bar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .compose .why {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 
@@ -359,7 +359,7 @@
 .gone {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .placeholder {
@@ -368,7 +368,7 @@
   place-items: center;
   text-align: center;
   color: var(--ink-2);
-  padding: 24px;
+  padding: var(--space-11, 24px);
   border: 1px dashed var(--line);
   border-radius: var(--radius);
 }
@@ -377,19 +377,19 @@
 .settings {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--space-9, 18px);
 }
 
 .settings .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .settings .line {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-height: 52px;
 }
 
@@ -399,7 +399,7 @@
 }
 
 .settings .hint {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 
@@ -432,7 +432,7 @@ details.more > summary {
 .sheet .menu {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .sheet .menu .btn {

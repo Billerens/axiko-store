@@ -27,10 +27,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   max-height: none;
   min-height: 64px;
-  padding: 4px 16px 6px;
+  padding: var(--space-2, 4px) var(--space-8, 16px) var(--space-3, 6px);
 }
 
 .b-score-group {
@@ -41,13 +41,13 @@
 
 .b-eyebrow {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 500;
 }
 
 .b-score {
   color: var(--ink);
-  font-size: clamp(30px, 8vw, 40px);
+  font-size: clamp(var(--text-display, 30px), 8vw, 40px);
   font-weight: 650;
   line-height: 1.1;
   letter-spacing: -.035em;
@@ -58,8 +58,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 3px;
-  font-size: 15px;
+  gap: var(--space-2, 3px);
+  font-size: var(--text-small, 15px);
 }
 
 .b-streak {
@@ -70,7 +70,7 @@
 .b-money {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   color: #e4c788;
   font-variant-numeric: tabular-nums;
 }
@@ -87,7 +87,7 @@
 }
 
 .blocks-app .g-field {
-  padding: 0 10px;
+  padding: 0 var(--space-5, 10px);
   scrollbar-width: thin;
 }
 
@@ -95,9 +95,9 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 4px 7px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  padding: 0 var(--space-2, 4px) var(--space-4, 7px);
+  font-size: var(--text-small, 15px);
 }
 
 .b-mode {
@@ -113,7 +113,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   width: 100%;
   max-width: var(--b-board-max);
   margin: 0 auto;
@@ -126,9 +126,9 @@
 
 .b-board-label {
   display: block;
-  padding: 0 4px 4px;
+  padding: 0 var(--space-2, 4px) var(--space-2, 4px);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-board {
@@ -151,9 +151,9 @@
 }
 
 .b-guide {
-  margin: 7px 4px 0;
+  margin: var(--space-4, 7px) var(--space-2, 4px) 0;
   line-height: 1.35;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-status:empty {
@@ -163,16 +163,16 @@
 .b-status {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 4px 0;
-  font-size: 15px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-4, 8px) var(--space-2, 4px) 0;
+  font-size: var(--text-small, 15px);
 }
 
 .b-daily-target {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .b-daily-target > :last-child {
@@ -182,7 +182,7 @@
 .b-event {
   display: flex;
   flex-direction: column;
-  padding: 8px 10px;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-left: 2px solid #d1b37a;
   background: var(--surface);
 }
@@ -198,8 +198,8 @@
 .b-quick {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 8px;
+  gap: var(--space-3, 6px);
+  padding-top: var(--space-4, 8px);
 }
 
 .b-quick:empty {
@@ -209,20 +209,20 @@
 .b-quick .g-btn {
   flex: 1 1 120px;
   min-width: 0;
-  padding: 8px;
-  font-size: 15px;
+  padding: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 
 .blocks-app .g-actions {
-  gap: 7px;
-  padding: 6px 10px calc(10px + env(safe-area-inset-bottom));
+  gap: var(--space-4, 7px);
+  padding: var(--space-3, 6px) var(--space-5, 10px) calc(var(--space-5, 10px) + env(safe-area-inset-bottom));
   max-height: none;
   overflow: visible;
 }
 
 .b-tray-wrap {
   min-width: 0;
-  padding: 0 14px;
+  padding: 0 var(--space-7, 14px);
 }
 
 .b-tray-header {
@@ -230,19 +230,19 @@
   align-items: center;
   justify-content: space-between;
   min-height: 24px;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .b-tray-caption {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.2;
 }
 
 .b-tray {
   display: flex;
   align-items: stretch;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   height: 110px;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -255,7 +255,7 @@
   flex: 1 0 0;
   min-width: 72px;
   min-height: 56px;
-  padding: 4px;
+  padding: var(--space-2, 4px);
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -273,7 +273,7 @@
 
 .b-empty-slot {
   color: var(--line);
-  font-size: 26px;
+  font-size: var(--text-display, 26px);
 }
 
 .b-piece {
@@ -287,10 +287,10 @@
   width: auto;
   min-width: 44px;
   min-height: 44px;
-  padding: 4px 7px;
-  gap: 5px;
+  padding: var(--space-2, 4px) var(--space-4, 7px);
+  gap: var(--space-3, 5px);
   border-radius: 6px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-reserve .i,
@@ -302,9 +302,9 @@
 .b-toolrow {
   display: flex;
   flex: none;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-width: 0;
-  padding: 0 14px 3px;
+  padding: 0 var(--space-7, 14px) var(--space-2, 3px);
   overflow-x: auto;
   scrollbar-width: thin;
   overscroll-behavior-x: contain;
@@ -316,15 +316,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: var(--space-2, 3px);
   flex: 0 0 76px;
   width: 76px;
   min-height: 64px;
-  padding: 5px 3px;
+  padding: var(--space-3, 5px) var(--space-2, 3px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-tool.empty {
@@ -346,14 +346,14 @@
   position: absolute;
   top: 3px;
   right: 5px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .b-tool-name {
   max-width: 100%;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -361,17 +361,17 @@
 .b-nav {
   display: grid;
   grid-template-columns: .9fr 1.3fr .9fr;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .b-nav .g-btn {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-width: 0;
-  padding: 6px 4px;
+  padding: var(--space-3, 6px) var(--space-2, 4px);
   border-radius: 8px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 500;
 }
 
@@ -396,10 +396,10 @@
 .b-next-compact {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-8, 16px);
   overflow-x: auto;
-  margin: 10px 4px 0;
-  padding-bottom: 5px;
+  margin: var(--space-5, 10px) var(--space-2, 4px) 0;
+  padding-bottom: var(--space-3, 5px);
 }
 
 .b-next-compact:empty {
@@ -429,10 +429,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 15px;
+  gap: var(--space-8, 15px);
   max-width: 440px;
   margin: 0 auto;
-  padding: 24px 10px;
+  padding: var(--space-11, 24px) var(--space-5, 10px);
 }
 
 .b-lobby h1 {
@@ -490,55 +490,55 @@
 .b-intro {
   max-width: 350px;
   color: var(--ink-2);
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   line-height: 1.5;
 }
 
 .b-last {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 14px 0;
+  gap: var(--space-4, 8px) var(--space-8, 16px);
+  padding: var(--space-7, 14px) 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   width: 100%;
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
 }
 
 .b-last > :last-child {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-sheet {
   padding-bottom: env(safe-area-inset-bottom);
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 
 .b-sheet-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .b-close {
   width: auto;
   min-height: 44px;
-  padding: 6px 12px;
-  font-size: 15px;
+  padding: var(--space-3, 6px) var(--space-6, 12px);
+  font-size: var(--text-small, 15px);
 }
 
 .b-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .b-sub {
   display: block;
-  margin-top: 3px;
-  font-size: 15px;
+  margin-top: var(--space-2, 3px);
+  font-size: var(--text-small, 15px);
   font-weight: 400;
   line-height: 1.35;
   color: var(--ink-2);
@@ -548,32 +548,32 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  margin-bottom: 8px;
-  padding: 10px 0;
+  margin-bottom: var(--space-4, 8px);
+  padding: var(--space-5, 10px) 0;
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
 .b-upgrade {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
-  gap: 6px 12px;
-  padding: 16px 0;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
+  padding: var(--space-8, 16px) 0;
   border-top: 1px solid var(--line);
 }
 
 .b-upgrade-no {
-  padding-top: 2px;
+  padding-top: var(--space-1, 2px);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
 .b-upgrade-copy {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 
 .b-buy {
@@ -583,26 +583,26 @@
   min-width: 120px;
   min-height: 56px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-master-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  font-size: 24px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-5, 10px) 0;
+  font-size: var(--text-title, 24px);
 }
 
 .b-supplies {
-  margin-top: 12px;
+  margin-top: var(--space-6, 12px);
 }
 
 .b-supply {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
-  gap: 8px 12px;
-  padding: 12px 0;
+  gap: var(--space-4, 8px) var(--space-6, 12px);
+  padding: var(--space-6, 12px) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -615,19 +615,19 @@
 .b-pick-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .b-pick-grid .g-btn {
   min-width: 0;
-  padding: 8px;
-  font-size: 15px;
+  padding: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 
 .b-swatches {
   display: flex;
   flex: none;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .b-swatches i {
@@ -643,18 +643,18 @@
 .b-challenges {
   display: grid;
   grid-template-columns: repeat(3, minmax(min-content, 1fr));
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .b-challenges .g-btn {
   min-height: 82px;
-  padding: 8px 2px;
+  padding: var(--space-4, 8px) var(--space-1, 2px);
   border-radius: 8px;
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
 }
 
 .b-challenges .b-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .b-completed {
@@ -669,8 +669,8 @@
     grid-template-columns: 78px minmax(0, 1fr) 122px;
     grid-template-rows: 52px minmax(0, 1fr) auto auto;
     grid-template-areas: "bar bar bar" "tools field top" "tools tray top" "nav nav nav";
-    gap: 4px 6px;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    gap: var(--space-2, 4px) var(--space-3, 6px);
+    padding-bottom: calc(var(--space-4, 8px) + env(safe-area-inset-bottom));
   }
 
   .blocks-app .g-bar {
@@ -682,20 +682,20 @@
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 20px;
-    padding: 14px 8px 8px 0;
+    gap: var(--space-10, 20px);
+    padding: var(--space-7, 14px) var(--space-4, 8px) var(--space-4, 8px) 0;
     overflow-y: auto;
     border-left: 1px solid var(--line);
-    padding-left: 10px;
+    padding-left: var(--space-5, 10px);
   }
 
   .b-score {
-    font-size: 34px;
+    font-size: var(--text-display, 34px);
   }
 
   .b-totals {
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--space-6, 12px);
   }
 
   .b-rank,
@@ -705,11 +705,11 @@
 
   .g-app.blocks-app .g-field {
     grid-area: field;
-    padding: 10px 0 0;
+    padding: var(--space-5, 10px) 0 0;
   }
 
   .b-board-heading {
-    padding-bottom: 10px;
+    padding-bottom: var(--space-5, 10px);
   }
 
   .g-app.blocks-app .g-actions,
@@ -720,15 +720,15 @@
 
   .b-tray-wrap {
     grid-area: tray;
-    padding: 0 14px;
+    padding: 0 var(--space-7, 14px);
   }
 
   .b-toolrow {
     grid-area: tools;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 12px 0;
+    gap: var(--space-4, 8px);
+    padding: var(--space-6, 12px) 0;
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -740,31 +740,31 @@
   .b-nav {
     grid-area: nav;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    padding: 0 10px;
+    gap: var(--space-4, 8px);
+    padding: 0 var(--space-5, 10px);
   }
 
   .b-nav .g-btn {
     flex-direction: row;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .b-play {
     grid-area: tray;
     align-self: end;
     width: calc(100% - 20px);
-    margin: 0 10px 10px;
+    margin: 0 var(--space-5, 10px) var(--space-5, 10px);
   }
 
   .b-next {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: var(--space-8, 16px);
   }
 
   .b-next .g-note {
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
   }
 
   .b-next-compact {
@@ -772,7 +772,7 @@
   }
 
   .b-lobby {
-    padding: 25px 12px;
+    padding: var(--space-11, 25px) var(--space-6, 12px);
   }
 
   .b-twin {
@@ -794,18 +794,18 @@
 
   .b-toolrow {
     align-items: flex-end;
-    padding-right: 18px;
+    padding-right: var(--space-9, 18px);
   }
 }
 
 @media (max-height: 700px) and (max-width: 639px) {
   .blocks-app .g-top {
     min-height: 60px;
-    padding-bottom: 5px;
+    padding-bottom: var(--space-3, 5px);
   }
 
   .b-guide {
-    margin-top: 5px;
+    margin-top: var(--space-3, 5px);
   }
 
   .b-tray {
@@ -813,7 +813,7 @@
   }
 
   .blocks-app .g-actions {
-    gap: 4px;
+    gap: var(--space-2, 4px);
   }
 }
 

@@ -4,20 +4,20 @@
 /* The wheel is the main control: the lower part may be taller than the engine's 40 %. */
 .g-app .g-actions.ww-actions {
   max-height: 64vh;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   overflow: hidden;
 }
 
 .ww-field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 8px;
+  gap: var(--space-5, 10px);
+  padding-bottom: var(--space-4, 8px);
 }
 
 .ww-last-word {
   flex: none;
-  padding: 12px 14px;
+  padding: var(--space-6, 12px) var(--space-7, 14px);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-s);
@@ -30,8 +30,8 @@
 
 .ww-last-title {
   display: block;
-  margin-top: 4px;
-  font-size: 20px;
+  margin-top: var(--space-2, 4px);
+  font-size: var(--text-subtitle, 20px);
 }
 
 .ww-last-word .ww-def {
@@ -45,7 +45,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
-  padding: 2px 0;
+  padding: var(--space-1, 2px) 0;
   cursor: pointer;
 }
 
@@ -130,13 +130,13 @@
 
 .ww-qlabel {
   fill: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 /* ---- the events ---- */
 .ww-chips {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   flex-wrap: wrap;
 }
 
@@ -144,9 +144,9 @@
 .ww-chip {
   max-width: 100%;
   min-height: 36px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  font-size: 15px;
+  padding-top: var(--space-2, 4px);
+  padding-bottom: var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   text-align: left;
   white-space: normal;
 }
@@ -163,21 +163,21 @@ button.ww-chip {
 .ww-grid {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .ww-len {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ww-len-n {
   flex: none;
   width: 30px;
-  padding-top: 3px;
+  padding-top: var(--space-2, 3px);
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   text-align: right;
 }
@@ -191,17 +191,17 @@ button.ww-chip {
 .ww-cells {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 0;
 }
 
 .ww-cell {
   display: inline-block;
-  padding: 2px 8px;
+  padding: var(--space-1, 2px) var(--space-4, 8px);
   border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -235,11 +235,11 @@ button.ww-chip {
 .ww-counters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .ww-counters-t {
-  margin: 0 0 4px;
+  margin: 0 0 var(--space-2, 4px);
 }
 
 .ww-counter {
@@ -247,16 +247,16 @@ button.ww-chip {
   flex: 1 1 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   max-width: 100%;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--space-5, 10px);
   border-radius: var(--radius-s);
   white-space: nowrap;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ww-counter b {
@@ -267,7 +267,7 @@ button.ww-chip {
 /* A word of n letters as a row of tiles. */
 .ww-tiles {
   display: flex;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .ww-tiles > i {
@@ -320,14 +320,14 @@ button.ww-chip {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
   min-height: 44px;
   text-align: center;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 
 .ww-word .ww-typed {
-  font-size: 26px;
+  font-size: var(--text-display, 26px);
   font-weight: 700;
   letter-spacing: .08em;
 }
@@ -415,7 +415,7 @@ button.ww-chip {
   place-items: center;
   border-radius: 50%;
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   pointer-events: none;
 }
 
@@ -498,11 +498,11 @@ button.ww-chip {
   top: -2px;
   min-width: 22px;
   height: 22px;
-  padding: 0 5px;
+  padding: 0 var(--space-3, 5px);
   border-radius: 11px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 700;
   line-height: 22px;
 }
@@ -517,8 +517,8 @@ button.ww-chip {
 
 .ww-row .g-btn {
   min-width: min-content;
-  padding: 4px 6px;
-  gap: 6px;
+  padding: var(--space-2, 4px) var(--space-3, 6px);
+  gap: var(--space-3, 6px);
   white-space: nowrap;
 }
 
@@ -526,7 +526,7 @@ button.ww-chip {
 @media (max-width: 420px) {
   .ww-row .g-btn {
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-1, 2px);
     line-height: 20px;
   }
 }
@@ -535,15 +535,15 @@ button.ww-chip {
 .ww-sheet {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   max-height: 78vh;
   overflow-y: auto;
 }
 
 .ww-section {
-  margin-top: 6px;
+  margin-top: var(--space-3, 6px);
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
@@ -551,8 +551,8 @@ button.ww-chip {
 .ww-quarter {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -566,7 +566,7 @@ button.ww-chip {
 .ww-build-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   flex-wrap: wrap;
   font-weight: 600;
 }
@@ -591,47 +591,47 @@ button.ww-chip {
 
 .ww-build-btn .g-btn {
   min-height: 48px;
-  padding: 4px 8px;
+  padding: var(--space-2, 4px) var(--space-4, 8px);
 }
 
 .ww-entry {
-  padding: 8px 0;
+  padding: var(--space-4, 8px) 0;
   border-bottom: 1px solid var(--line);
 }
 
 .ww-entry-top {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   flex-wrap: wrap;
 }
 
 .ww-entry-meta {
   margin-left: auto;
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ww-def {
-  margin-top: 2px;
+  margin-top: var(--space-1, 2px);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ww-license {
   max-height: 40vh;
   overflow: auto;
-  padding: 10px;
+  padding: var(--space-5, 10px);
   border-radius: var(--radius-s);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   white-space: pre-wrap;
 }
 
 .ww-album-peek {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .ww-album-peek:empty {
@@ -639,8 +639,8 @@ button.ww-chip {
 }
 
 .ww-album-peek h3 {
-  margin-top: 6px;
-  font-size: 17px;
+  margin-top: var(--space-3, 6px);
+  font-size: var(--text-body, 17px);
 }
 
 .ww-dict-error[hidden] {

@@ -13,7 +13,7 @@ html:root {
 .dh-main {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   height: 100%;
   min-height: 0;
 }
@@ -183,13 +183,13 @@ html:root {
 .dh-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
 }
 
 .dh-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 
 .dh-chip-art {
@@ -210,7 +210,7 @@ html:root {
   right: 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   pointer-events: none;
 }
 
@@ -218,11 +218,11 @@ html:root {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
-  padding: 2px 10px;
+  padding: var(--space-1, 2px) var(--space-5, 10px);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -266,21 +266,21 @@ html:root {
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .dh-duel-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
 .dh-duel-row .p {
   flex: none;
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 700;
 }
 
@@ -319,7 +319,7 @@ html:root {
 .dh-who-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .dh-who-art {
@@ -331,7 +331,7 @@ html:root {
   flex: 1;
   min-width: 0;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   overflow-wrap: break-word;
 }
 
@@ -399,13 +399,13 @@ html:root {
 .dh-info {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px 6px 6px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-3, 6px) var(--space-5, 10px) var(--space-3, 6px) var(--space-3, 6px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-info > :last-child {
@@ -423,8 +423,8 @@ html:root {
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--dh-gold-3);
   background: var(--accent-soft);
@@ -437,7 +437,7 @@ html:root {
 .dh-event-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .dh-event-head .grow {
@@ -455,7 +455,7 @@ html:root {
 }
 
 .dh-event .x {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 /* The panel of a tab: a list that scrolls by itself. */
@@ -465,8 +465,8 @@ html:root {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 8px;
+  gap: var(--space-4, 8px);
+  padding-bottom: var(--space-4, 8px);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -478,10 +478,10 @@ html:root {
 .dh-h {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 6px;
+  gap: var(--space-5, 10px);
+  margin-top: var(--space-3, 6px);
   color: var(--dh-gold);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
@@ -495,23 +495,23 @@ html:root {
 
 .dh-note {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
   width: 100%;
   min-height: 62px;
-  padding: 7px 12px 7px 7px;
+  padding: var(--space-4, 7px) var(--space-6, 12px) var(--space-4, 7px) var(--space-4, 7px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: left;
 }
 
@@ -545,13 +545,13 @@ html:root {
 }
 
 .dh-row .t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 
 .dh-row .s {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-row .r {
@@ -565,7 +565,7 @@ html:root {
 }
 
 .dh-row:not(:disabled) .r:not(:empty) {
-  padding: 4px 9px;
+  padding: var(--space-2, 4px) var(--space-5, 9px);
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--dh-gold);
@@ -584,7 +584,7 @@ html:root {
 
 .dh-seg {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .dh-seg > button {
@@ -595,7 +595,7 @@ html:root {
   background: var(--surface);
   color: var(--ink-2);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
@@ -609,17 +609,17 @@ html:root {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
   min-height: 62px;
-  padding: 7px 12px 7px 7px;
+  padding: var(--space-4, 7px) var(--space-6, 12px) var(--space-4, 7px) var(--space-4, 7px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-toggle .t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 
@@ -636,7 +636,7 @@ html:root {
 .dh-trophies {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .dh-trophy {
@@ -645,13 +645,13 @@ html:root {
   max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 60px;
-  padding: 6px 8px 6px 6px;
+  padding: var(--space-3, 6px) var(--space-4, 8px) var(--space-3, 6px) var(--space-3, 6px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-trophy.got {
@@ -683,18 +683,18 @@ html:root {
 
 .dh-trophy .s {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-entry {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .dh-entry .t {
@@ -704,8 +704,8 @@ html:root {
 .dh-entry.row {
   flex-direction: row;
   align-items: flex-start;
-  gap: 10px;
-  padding: 7px 12px 7px 7px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-4, 7px) var(--space-6, 12px) var(--space-4, 7px) var(--space-4, 7px);
 }
 
 .dh-entry.row > .grow {
@@ -713,7 +713,7 @@ html:root {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   overflow-wrap: break-word;
 }
 
@@ -723,7 +723,7 @@ html:root {
 
 /* The targets in the sheet «В набег»: the picture on the left of every line. */
 .g-pick > button > .dh-art {
-  margin-left: -6px;
+  margin-left: calc(-1 * var(--space-3, 6px));
 }
 
 .dh-ballad {
@@ -734,8 +734,8 @@ html:root {
 .dh-log {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 15px;
+  gap: var(--space-1, 2px);
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -752,7 +752,7 @@ html:root {
   display: flex;
   flex-wrap: wrap;
   gap: 0;
-  margin: 0 -12px;
+  margin: 0 calc(-1 * var(--space-6, 12px));
 }
 
 .dh-tabs > button {
@@ -760,13 +760,13 @@ html:root {
   flex: 1 1 auto;
   min-width: 48px;
   min-height: 46px;
-  padding: 0 2px;
+  padding: 0 var(--space-1, 2px);
   border: 0;
   border-radius: var(--radius-s);
   background: transparent;
   color: var(--ink-2);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   letter-spacing: -.01em;
   white-space: nowrap;
@@ -804,7 +804,7 @@ html:root {
 }
 
 [data-layout="wide"] .dh-main {
-  padding-bottom: 12px;
+  padding-bottom: var(--space-6, 12px);
 }
 
 [data-layout="wide"] .dh-scene {
@@ -822,7 +822,7 @@ html:root {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 [data-layout="wide"] .dh-tabs {

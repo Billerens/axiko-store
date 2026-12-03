@@ -1,7 +1,7 @@
 {
   "id": "notes-studio",
   "kind": "module",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "title": "Notes",
   "summary": "Write Markdown documents with images and Mermaid diagrams. Ask your Axiko agent for a draft, then read or edit it.",
   "tags": ["productivity", "markdown", "notes"],

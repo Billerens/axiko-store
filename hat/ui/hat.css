@@ -8,7 +8,7 @@
 .cols {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: var(--space-10, 20px);
 }
 
 @media (min-width: 700px) {
@@ -21,7 +21,7 @@
 .field-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   align-items: center;
 }
 
@@ -48,25 +48,25 @@
   place-items: center;
   background: var(--surface-2);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 600;
 }
 
 .teams {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .team {
   min-height: 96px;
-  padding: 10px;
+  padding: var(--space-5, 10px);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .team.over {
@@ -75,13 +75,13 @@
 }
 
 .team h3 {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink-2);
 }
 
 .pchip {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--space-7, 14px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -103,7 +103,7 @@
 .stepper {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   margin-left: auto;
 }
 
@@ -111,7 +111,7 @@
   min-width: 64px;
   text-align: center;
   font-weight: 700;
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
 }
 
 .stepper .btn {
@@ -123,7 +123,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
   min-height: 52px;
 }
 
@@ -146,24 +146,24 @@
 
 .examples {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 .status {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   color: var(--ink-2);
 }
 
 .big-btn {
   min-height: 56px;
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
 }
 
 .warn {
   color: var(--danger);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 .ok-text {
@@ -178,7 +178,7 @@
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+  padding: var(--space-5, 10px) var(--space-7, 14px) calc(var(--space-7, 14px) + env(safe-area-inset-bottom));
   overflow: hidden;
 }
 
@@ -192,7 +192,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--space-9, 18px);
 }
 
 /* When the title cannot keep its longest word beside the buttons, what follows it goes to a second line. */
@@ -201,19 +201,19 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
   min-height: 48px;
 }
 
 .exit {
   min-height: 44px;
-  padding: 0 14px 0 8px;
+  padding: 0 var(--space-7, 14px) 0 var(--space-4, 8px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   font-weight: 600;
   flex: none;
 }
@@ -224,11 +224,11 @@
   max-width: 100%;
   color: var(--ink-2);
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .hero {
-  font-size: 30px;
+  font-size: var(--text-display, 30px);
   line-height: 1.15;
   font-weight: 800;
 }
@@ -238,29 +238,29 @@
 }
 
 .pass {
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
   font-weight: 700;
 }
 
 .rule-line {
   color: var(--ink-2);
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 
 .score-table {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .score {
-  padding: 12px 14px;
+  padding: var(--space-6, 12px) var(--space-7, 14px);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .score.lead {
@@ -268,7 +268,7 @@
 }
 
 .score .points {
-  font-size: 26px;
+  font-size: var(--text-display, 26px);
   font-weight: 800;
   min-width: 40px;
   text-align: right;
@@ -286,16 +286,16 @@
 .review {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .review-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
   min-height: 56px;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -313,13 +313,13 @@
   margin-left: auto;
   min-width: 112px;
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--space-6, 12px);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  font-size: 14px;
+  gap: var(--space-2, 4px);
+  font-size: var(--text-small, 14px);
   font-weight: 600;
   background: var(--surface-2);
   color: var(--ink-2);
@@ -341,7 +341,7 @@
 
 .go {
   min-height: 64px;
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
 }
 
 /* ход */
@@ -366,7 +366,7 @@
 }
 
 .clock {
-  font-size: 28px;
+  font-size: var(--text-display, 28px);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   min-width: 56px;
@@ -380,7 +380,7 @@
 .mic {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   color: var(--ink-3);
   flex: none;
 }
@@ -416,7 +416,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   text-align: center;
   position: relative;
 }
@@ -456,19 +456,19 @@
 .hot {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   color: var(--accent);
   font-weight: 700;
 }
 
 .ban {
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .heard {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   min-height: 22px;
 }
 
@@ -485,15 +485,15 @@
   border-radius: var(--radius);
   background: var(--danger-soft);
   color: var(--danger);
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
   font-weight: 800;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   align-content: center;
   justify-content: center;
-  gap: 2px 10px;
-  padding: 8px 14px;
+  gap: var(--space-1, 2px) var(--space-5, 10px);
+  padding: var(--space-4, 8px) var(--space-7, 14px);
   position: relative;
   overflow: hidden;
 }
@@ -506,7 +506,7 @@
 }
 
 .undo-heard {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 600;
   line-height: 1.15;
   opacity: .8;
@@ -525,14 +525,14 @@
 .turn-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   flex: none;
-  margin-top: 10px;
+  margin-top: var(--space-5, 10px);
 }
 
 .turn-buttons .btn {
   min-height: 64px;
-  font-size: 19px;
+  font-size: var(--text-subtitle, 19px);
   border-radius: var(--radius);
   white-space: normal;
 }
@@ -546,8 +546,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  padding: 24px;
+  gap: var(--space-9, 18px);
+  padding: var(--space-11, 24px);
   text-align: center;
 }
 
@@ -561,25 +561,25 @@
 .own-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .own-field .input {
   min-height: 52px;
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
 }
 
 .places {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .place {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: var(--space-6, 12px);
+  padding: var(--space-6, 12px) var(--space-7, 14px);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -607,45 +607,45 @@
 }
 
 .place .points {
-  font-size: 24px;
+  font-size: var(--text-title, 24px);
   font-weight: 800;
 }
 
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .fact {
-  padding: 14px;
+  padding: var(--space-7, 14px);
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .fact .label {
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 
 .fact .value {
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
   font-weight: 700;
 }
 
 .end-buttons {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .end-buttons .btn {
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: var(--space-3, 6px);
+  padding-bottom: var(--space-3, 6px);
   white-space: normal;
   line-height: 1.2;
   text-align: center;
@@ -661,10 +661,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
   min-height: 56px;
   border-top: 1px solid var(--line);
-  padding: 6px 0;
+  padding: var(--space-3, 6px) 0;
 }
 
 .setting-row:first-child {
@@ -679,7 +679,7 @@
 .word-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .word-chips .chip.off {
@@ -690,7 +690,7 @@
 .stats-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   align-items: center;
   min-height: 44px;
   border-top: 1px solid var(--line);
@@ -698,7 +698,7 @@
 
 @media (max-width: 380px) {
   .hero {
-    font-size: 26px;
+    font-size: var(--text-display, 26px);
   }
 
   .count {

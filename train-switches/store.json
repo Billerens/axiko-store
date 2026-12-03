@@ -1,7 +1,7 @@
 {
   "id": "train-switches",
   "kind": "game",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Train Switches",
   "summary": "Set the switches: every train to the station of its colour, no crashes",
   "tags": ["puzzle", "transport"],

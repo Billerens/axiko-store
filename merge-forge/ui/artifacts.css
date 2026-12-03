@@ -1,7 +1,7 @@
 .mfa-collection {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-width: 0;
 }
 .mfa-collection h4,
@@ -13,26 +13,26 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 .mfa-heading h4 {
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
   line-height: 1.3;
-  margin-bottom: 5px;
+  margin-bottom: var(--space-3, 5px);
 }
 .mfa-counts,
 .mfa-meta,
 .mfa-note,
 .mfa-intro {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.45;
   color: var(--ink-2);
 }
 .mfa-wallet {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 7px 10px;
+  gap: var(--space-3, 5px);
+  padding: var(--space-4, 7px) var(--space-5, 10px);
   border: 1px solid var(--line);
   border-radius: 12px;
   flex: none;
@@ -46,14 +46,14 @@
 .mfa-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mfa-filters .g-btn {
   width: auto;
   min-height: 44px;
   flex: 1 1 auto;
-  padding: 8px 10px;
-  font-size: 14px;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
+  font-size: var(--text-small, 14px);
 }
 .mfa-filters .selected,
 .mfa-owned-filter[aria-pressed="true"] {
@@ -65,14 +65,14 @@
 .mfa-footer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-width: 0;
 }
 .mfa-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-5, 10px);
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--surface-2);
@@ -87,7 +87,7 @@
 .mfa-card-toggle {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   padding: 0;
   min-height: 48px;
   text-align: left;
@@ -106,23 +106,23 @@
 .mfa-card-title {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 0;
   flex: 1;
 }
 .mfa-card-title > strong {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   line-height: 1.35;
   overflow-wrap: break-word;
 }
 .mfa-chevron {
   color: var(--mf-gold);
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
   line-height: 1;
-  padding: 4px;
+  padding: var(--space-2, 4px);
 }
 .mfa-effect {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.45;
   color: var(--ink);
   overflow-wrap: break-word;
@@ -130,9 +130,9 @@
 .mfa-detail {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   border-top: 1px solid var(--line);
-  padding-top: 10px;
+  padding-top: var(--space-5, 10px);
   min-width: 0;
 }
 .mfa-detail[hidden] {
@@ -141,18 +141,18 @@
 .mfa-next {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   border-radius: 10px;
   background: var(--bg);
-  padding: 10px;
+  padding: var(--space-5, 10px);
   min-width: 0;
 }
 .mfa-next > small {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink-2);
 }
 .mfa-next > strong {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 600;
   line-height: 1.45;
 }
@@ -172,9 +172,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
-  gap: 4px 12px;
-  font-size: 14px;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
+  gap: var(--space-2, 4px) var(--space-6, 12px);
+  font-size: var(--text-small, 14px);
   text-align: left;
 }
 .mfa-buy > strong {
@@ -184,17 +184,17 @@
 }
 .mfa-toggle {
   width: fit-content;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   color: var(--ink-2);
 }
 .mfa-use {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-height: 44px;
-  padding: 9px 12px;
-  font-size: 14px;
+  padding: var(--space-5, 9px) var(--space-6, 12px);
+  font-size: var(--text-small, 14px);
 }
 .mfa-use.ready {
   border-color: var(--mf-gold);
@@ -207,8 +207,8 @@
 .mfa-upcoming {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-5, 10px);
   border: 1px dashed var(--line);
   border-radius: 12px;
   color: var(--ink-2);
@@ -217,16 +217,16 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 .mfa-upcoming .mfa-icon {
   opacity: .5;
 }
 .mfa-notice {
-  padding: 9px 12px;
+  padding: var(--space-5, 9px) var(--space-6, 12px);
   border-left: 2px solid var(--mf-gold);
   color: var(--ink);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.4;
 }
 .mfa-notice[hidden],
@@ -237,9 +237,9 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 9px;
+  gap: var(--space-5, 9px);
   min-height: 44px;
-  padding: 6px 10px;
+  padding: var(--space-3, 6px) var(--space-5, 10px);
   text-align: left;
   width: 100%;
 }
@@ -251,13 +251,13 @@
 .mfa-quick-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 14px;
+  gap: var(--space-1, 2px);
+  font-size: var(--text-small, 14px);
   line-height: 1.3;
 }
 .mfa-quick-count {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -269,8 +269,8 @@
 
 /* the sets */
 .mfa-set {
-  margin: 8px 0;
-  padding: 10px 12px;
+  margin: var(--space-4, 8px) 0;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -282,12 +282,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 10px;
-  margin-bottom: 6px;
+  gap: var(--space-2, 4px) var(--space-5, 10px);
+  margin-bottom: var(--space-3, 6px);
 }
 .mfa-set-bonus {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mfa-set.done .mfa-set-bonus {
   color: #ffd36b;
@@ -295,16 +295,16 @@
 .mfa-set-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mfa-set-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 8px 2px 4px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-1, 2px) var(--space-4, 8px) var(--space-1, 2px) var(--space-2, 4px);
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   opacity: 0.55;
 }
 .mfa-set-item.on {

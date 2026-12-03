@@ -4,7 +4,7 @@
 .ts-top {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 /* The title keeps its words whole; a token chip that does not fit beside it drops under it. */
@@ -13,13 +13,13 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 
 .ts-title {
   flex: 1 1 0;
   min-width: min-content;
-  font-size: 19px;
+  font-size: var(--text-subtitle, 19px);
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink);
@@ -27,7 +27,7 @@
 }
 
 .ts-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
   color: var(--ink-2);
   overflow-wrap: break-word;
@@ -44,13 +44,13 @@
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--space-6, 12px);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink);
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 700;
 }
 
@@ -61,8 +61,8 @@
 }
 
 .ts-section {
-  margin: 14px 0 6px;
-  font-size: 15px;
+  margin: var(--space-7, 14px) 0 var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -70,16 +70,16 @@
 .ts-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ts-card {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   width: 100%;
   min-height: 60px;
-  padding: 8px 14px;
+  padding: var(--space-4, 8px) var(--space-7, 14px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -140,7 +140,7 @@
 .ts-bar {
   display: block;
   height: 4px;
-  margin-top: 4px;
+  margin-top: var(--space-2, 4px);
   border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
@@ -162,17 +162,17 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .ts-card-title {
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 600;
   overflow-wrap: break-word;
 }
 
 .ts-card-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
   color: var(--ink-2);
   overflow-wrap: break-word;
@@ -181,7 +181,7 @@
 .ts-stars {
   flex: none;
   display: inline-flex;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .ts-stars svg {
@@ -202,7 +202,7 @@
 .ts-sheet-stars {
   display: flex;
   justify-content: center;
-  margin: 6px 0 12px;
+  margin: var(--space-3, 6px) 0 var(--space-6, 12px);
 }
 
 .ts-sheet-stars svg {
@@ -211,18 +211,18 @@
 }
 
 .ts-intro {
-  margin: 4px 0 10px;
-  padding: 12px 14px;
+  margin: var(--space-2, 4px) 0 var(--space-5, 10px);
+  padding: var(--space-6, 12px) var(--space-7, 14px);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 
 .ts-intro-who {
-  margin-bottom: 4px;
-  font-size: 15px;
+  margin-bottom: var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -230,7 +230,7 @@
 .ts-levels {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ts-lvl {
@@ -238,9 +238,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-height: 60px;
-  padding: 4px 0;
+  padding: var(--space-2, 4px) 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
   background: var(--surface);
@@ -279,7 +279,7 @@
 }
 
 .ts-lvl-num {
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 700;
 }
 
@@ -292,30 +292,30 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 24px;
-  margin: 2px 0 6px;
-  font-size: 15px;
+  margin: var(--space-1, 2px) 0 var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 
 .ts-tip {
-  margin: 0 0 8px;
-  padding: 8px 12px;
+  margin: 0 0 var(--space-4, 8px);
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   background: var(--accent-soft);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.35;
 }
 
 .ts-banner {
-  margin: 8px 0;
-  padding: 10px 12px;
+  margin: var(--space-4, 8px) 0;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   background: var(--danger-soft);
   color: var(--danger);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.35;
 }
 
@@ -325,9 +325,9 @@
 
 .ts-ribbon {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   overflow-x: auto;
-  padding: 2px 0 8px;
+  padding: var(--space-1, 2px) 0 var(--space-4, 8px);
   scrollbar-width: none;
 }
 
@@ -340,10 +340,10 @@
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 48px;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--space-5, 10px);
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -364,12 +364,12 @@
 }
 
 .ts-chip-text {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
 .ts-chip-delay {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 700;
   color: var(--accent);
 }
@@ -389,16 +389,16 @@
 .ts-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 8px 0 4px;
-  font-size: 15px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
+  margin: var(--space-4, 8px) 0 var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 
 .ts-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .ts-mark {
@@ -416,8 +416,8 @@
 }
 
 .ts-row3 > .g-btn {
-  gap: 6px;
-  padding: 6px 6px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-3, 6px) var(--space-3, 6px);
   white-space: nowrap;
 }
 
@@ -426,8 +426,8 @@
 }
 
 .ts-row-small > .g-btn {
-  padding: 4px 6px;
-  font-size: 15px;
+  padding: var(--space-2, 4px) var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
 }
 
 .g-btn.on {
@@ -447,14 +447,14 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 2px;
-  font-size: 15px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
+  margin-top: var(--space-1, 2px);
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 
 .ts-score {
-  font-size: 24px;
+  font-size: var(--text-title, 24px);
   font-weight: 800;
   color: var(--ink);
 }
@@ -465,7 +465,7 @@
 
 .ts-lives {
   display: inline-flex;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .ts-lives svg {
@@ -486,8 +486,8 @@
 .ts-shop {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 12px;
+  gap: var(--space-4, 8px);
+  padding-bottom: var(--space-6, 12px);
 }
 
 /* The text keeps its words whole; a price that would leave it less than 140 px drops under it. */
@@ -495,8 +495,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -515,21 +515,21 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 16px;
+  gap: var(--space-4, 8px);
+  font-size: var(--text-body, 16px);
   font-weight: 600;
   color: var(--ink);
 }
 
 .ts-shop-have {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 500;
   color: var(--accent);
 }
 
 .ts-shop-text {
-  margin-top: 2px;
-  font-size: 15px;
+  margin-top: var(--space-1, 2px);
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
   color: var(--ink-2);
   overflow-wrap: break-word;
@@ -545,7 +545,7 @@
   min-width: 76px;
   max-width: 100%;
   margin-left: auto;
-  padding: 4px 8px;
+  padding: var(--space-2, 4px) var(--space-4, 8px);
 }
 
 .ts-price svg {
@@ -556,22 +556,22 @@
 .ts-skins {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(96px, calc((100% - 16px) / 3))), 1fr));
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ts-skin {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-height: 100px;
-  padding: 10px 4px 8px;
+  padding: var(--space-5, 10px) var(--space-2, 4px) var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ts-skin.on {
@@ -588,12 +588,12 @@
 }
 
 .ts-skin-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 
 .ts-wait {
-  margin-top: 24px;
+  margin-top: var(--space-11, 24px);
   text-align: center;
 }
 
@@ -640,8 +640,8 @@ html[data-scheme="night"] .ts-chip {
 
 /* The right panel is narrow: two small buttons in a row keep their words whole. */
 .g-app[data-layout="wide"] .g-btns > .g-btn.small {
-  gap: 4px;
-  padding: 4px 6px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-2, 4px) var(--space-3, 6px);
   white-space: nowrap;
 }
 

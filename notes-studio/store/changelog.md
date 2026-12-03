@@ -1,5 +1,9 @@
 # Notes release notes
 
+## 1.1.1 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 1.1.0 — 2026-12-01
 
 - Add sounds to a document and play them in reading view and preview.

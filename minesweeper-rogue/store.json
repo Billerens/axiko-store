@@ -1,7 +1,7 @@
 {
   "id": "minesweeper-rogue",
   "kind": "game",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Minesweeper Rogue",
   "summary": "Seven fields without guessing: find caches, collect tools and unlock new depths",
   "tags": ["roguelike", "puzzle"],

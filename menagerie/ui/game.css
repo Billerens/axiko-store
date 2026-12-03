@@ -7,21 +7,21 @@
   color: var(--ink, #e6e7e5);
 }
 .m-app .g-top {
-  padding: 6px 12px 12px;
+  padding: var(--space-3, 6px) var(--space-6, 12px) var(--space-6, 12px);
 }
 .m-app .g-field {
   padding: 0;
 }
 .m-app .g-actions {
-  gap: 8px;
-  padding: 8px 8px calc(6px + env(safe-area-inset-bottom));
+  gap: var(--space-4, 8px);
+  padding: var(--space-4, 8px) var(--space-4, 8px) calc(var(--space-3, 6px) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
 .m-app .g-btn,
 .m-app .g-btn .g-sub,
 .m-app .g-mark {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-app .g-btn {
   border-radius: 10px;
@@ -32,7 +32,7 @@
   margin: 0;
 }
 .m-app h2 {
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
   line-height: 1.25;
   font-weight: 650;
   color: var(--ink);
@@ -40,7 +40,7 @@
   letter-spacing: normal;
 }
 .m-app h3 {
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   line-height: 1.35;
 }
 /* The title wraps its own words first; the currencies drop under it only when a long number
@@ -50,20 +50,20 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .m-top > div:first-child {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: min-content;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-kicker {
   color: var(--m-sage);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 650;
   letter-spacing: .06em;
 }
@@ -71,21 +71,21 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 3px;
+  gap: var(--space-2, 3px);
   max-width: 100%;
   margin-left: auto;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .m-currencies > div {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   color: var(--m-copper);
 }
 .m-currencies strong {
-  font-size: 25px;
+  font-size: var(--text-display, 25px);
   line-height: 1.1;
 }
 .m-currencies svg {
@@ -101,7 +101,7 @@
 .m-world {
   width: calc(100% - 24px);
   box-sizing: border-box;
-  margin: 8px 12px 14px;
+  margin: var(--space-4, 8px) var(--space-6, 12px) var(--space-7, 14px);
   border-radius: 16px;
   border: 1px solid #526b58;
   background: #234536;
@@ -113,9 +113,9 @@
 .m-pane {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-width: 0;
-  padding: 6px 12px 20px;
+  padding: var(--space-3, 6px) var(--space-6, 12px) var(--space-10, 20px);
 }
 .m-right {
   border-top: 1px solid var(--line);
@@ -134,7 +134,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 44px;
 }
 .m-heading > h2 {
@@ -143,38 +143,38 @@
 }
 .m-note {
   color: var(--ink-2, #a9ada9);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 400;
   line-height: 1.5;
 }
 .m-select {
   max-width: 100%;
   min-height: 44px;
-  padding: 4px 8px;
+  padding: var(--space-2, 4px) var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-roster {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .m-card {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   width: 100%;
   min-height: 72px;
-  padding: 3px 8px 3px 2px;
+  padding: var(--space-2, 3px) var(--space-4, 8px) var(--space-2, 3px) var(--space-1, 2px);
   border: 1px solid var(--line, #3c403e);
   border-radius: 10px;
   background: var(--surface, #232626);
   color: var(--ink);
   text-align: left;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-card.chosen {
   border-color: var(--m-sage);
@@ -209,14 +209,14 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  gap: 3px;
+  gap: var(--space-2, 3px);
 }
 .m-card-top {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0 4px;
+  gap: 0 var(--space-2, 4px);
   line-height: 19px;
 }
 .m-card-top strong {
@@ -224,7 +224,7 @@
   min-width: min-content;
   max-width: 100%;
   overflow-wrap: break-word;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 .m-card-level {
@@ -232,32 +232,32 @@
   max-width: 100%;
   margin-left: auto;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-quality-mini {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px 8px;
+  gap: 1px var(--space-4, 8px);
 }
 .m-quality-full {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 8px 0;
+  gap: var(--space-5, 9px);
+  padding: var(--space-4, 8px) 0;
 }
 .m-quality {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 0;
   height: 17px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 17px;
 }
 .m-quality-label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   width: 16px;
   flex: none;
   color: var(--ink-2);
@@ -277,26 +277,26 @@
 .m-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  padding: 2px 4px 4px;
+  gap: var(--space-2, 4px) var(--space-7, 14px);
+  padding: var(--space-1, 2px) var(--space-2, 4px) var(--space-2, 4px);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 .m-trait {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .m-trait-head,
 .m-upgrade-head {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 .m-trait-head {
   align-items: center;
@@ -319,7 +319,7 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  gap: var(--space-4, 7px);
   min-width: 0;
 }
 .m-quality-number {
@@ -357,8 +357,8 @@
 .m-context {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 0 4px;
+  gap: var(--space-4, 8px);
+  padding: 0 var(--space-2, 4px);
 }
 .m-context .g-btn {
   min-height: 48px;
@@ -368,23 +368,23 @@
 .m-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 .m-tab {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   flex: 1 1 0;
   min-width: min-content;
   min-height: 72px;
-  padding: 8px 1px 4px;
+  padding: var(--space-4, 8px) 1px var(--space-2, 4px);
   border: 0;
   border-radius: 8px;
   color: var(--ink-2);
   background: transparent;
-  font-size: clamp(12px, 3.2vw, 15px);
+  font-size: clamp(var(--text-caption, 12px), 3.2vw, var(--text-small, 15px));
   letter-spacing: -.01em;
   line-height: 17px;
 }
@@ -412,7 +412,7 @@
 .m-release {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-width: 0;
 }
 .m-detail-heading,
@@ -420,7 +420,7 @@
 .m-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .m-detail-heading {
   justify-content: space-between;
@@ -454,22 +454,22 @@
 .m-badge {
   display: inline-block;
   align-self: flex-start;
-  padding: 4px 7px;
+  padding: var(--space-2, 4px) var(--space-4, 7px);
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
 }
 .m-stats {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 .m-traits {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .m-part-list {
   display: flex;
@@ -479,10 +479,10 @@
 .m-part {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px 8px;
-  padding: 9px 0;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
+  padding: var(--space-5, 9px) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-part .m-note {
   grid-column: 1 / -1;
@@ -495,8 +495,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 15px;
-  padding: 28px 8px;
+  gap: var(--space-8, 15px);
+  padding: var(--space-12, 28px) var(--space-4, 8px);
 }
 .m-empty > svg {
   width: 48px;
@@ -506,13 +506,13 @@
 .m-eggs {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 .m-egg {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px;
+  gap: var(--space-7, 14px);
+  padding: var(--space-6, 12px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -527,7 +527,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .m-egg .m-track {
   flex: auto;
@@ -535,19 +535,19 @@
 .m-parents {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .m-parents > div {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
-  padding: 8px;
+  padding: var(--space-4, 8px);
   min-width: min-content;
   max-width: 100%;
   border: 1px solid var(--line);
   border-radius: 10px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: center;
 }
 .m-parents strong {
@@ -556,10 +556,10 @@
 .m-probability {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 8px 0;
+  gap: var(--space-3, 5px);
+  padding: var(--space-4, 8px) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-probability span {
   color: var(--ink-2);
@@ -567,39 +567,39 @@
 .m-battle-status {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 12px;
+  gap: var(--space-3, 5px);
+  padding: var(--space-6, 12px);
   border-left: 3px solid var(--m-sage);
   background: var(--surface);
 }
 .m-battle-status strong {
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
 }
 .m-battle-status span {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-arena {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .m-side {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-4, 7px);
   min-width: 0;
 }
 .m-side h3 {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: center;
 }
 .m-fighter {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 5px 7px 9px;
+  gap: var(--space-2, 3px);
+  padding: var(--space-3, 5px) var(--space-4, 7px) var(--space-5, 9px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -607,20 +607,20 @@
 .m-fighter > div {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   width: 100%;
   min-width: 0;
 }
 .m-fighter strong {
   overflow-wrap: break-word;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: center;
 }
 .m-fighter .m-track {
   flex: auto;
 }
 .m-fighter .m-note {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: center;
 }
 .m-fighter .m-art {
@@ -639,21 +639,21 @@
 .m-battle-log {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 60px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 .m-battle-log p {
-  padding-bottom: 8px;
+  padding-bottom: var(--space-4, 8px);
   border-bottom: 1px solid var(--line);
 }
 .m-news,
 .m-event {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 12px;
+  gap: var(--space-5, 9px);
+  padding: var(--space-6, 12px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -661,7 +661,7 @@
 .m-event-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   color: var(--m-copper);
 }
 .m-event-title svg {
@@ -671,8 +671,8 @@
 .m-pool {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 20px 0;
+  gap: var(--space-3, 5px);
+  padding: var(--space-10, 20px) 0;
   color: var(--m-sage);
 }
 .m-pool strong {
@@ -680,12 +680,12 @@
   line-height: 1;
 }
 .m-pool span {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-subtabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .m-subtabs .on {
   border-color: var(--m-sage);
@@ -695,8 +695,8 @@
   display: grid;
   grid-template-columns: 76px 1fr;
   align-items: center;
-  gap: 7px;
-  padding: 10px 0;
+  gap: var(--space-4, 7px);
+  padding: var(--space-5, 10px) 0;
   border-bottom: 1px solid var(--line);
 }
 .m-album-species .m-art {
@@ -708,8 +708,8 @@
 .m-album-parts {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 8px;
-  font-size: 15px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 .m-album-parts .found {
   color: var(--m-sage);
@@ -720,9 +720,9 @@
 .m-color-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 52px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-color-row > i {
   width: 28px;
@@ -739,21 +739,21 @@
 .m-pair-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 .m-color-pair {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: 8px;
   min-width: 0;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   overflow-wrap: break-word;
 }
 .m-color-pair strong {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 500;
   color: var(--m-sage);
 }
@@ -770,19 +770,19 @@
 .m-generation {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 12px 0;
+  gap: var(--space-4, 7px);
+  padding: var(--space-6, 12px) 0;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-ancestor {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 9px 4px 9px calc(8px + var(--depth) * 12px);
+  gap: var(--space-2, 4px);
+  padding: var(--space-5, 9px) var(--space-2, 4px) var(--space-5, 9px) calc(var(--space-4, 8px) + var(--depth) * var(--space-6, 12px));
   border-left: 2px solid var(--line);
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .m-branch {
   min-width: 0;
@@ -790,9 +790,9 @@
 .m-trophy {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 0;
-  font-size: 16px;
+  gap: var(--space-6, 12px);
+  padding: var(--space-7, 14px) 0;
+  font-size: var(--text-body, 16px);
 }
 .m-trophy > svg {
   width: 24px;
@@ -802,8 +802,8 @@
 .m-upgrade {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--space-6, 12px);
+  padding: var(--space-7, 14px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -864,7 +864,7 @@
     height: 205px;
   }
   .m-top {
-    padding: 0 4px;
+    padding: 0 var(--space-2, 4px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

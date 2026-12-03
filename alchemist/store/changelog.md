@@ -1,5 +1,9 @@
 # Alchemist: what’s new
 
+## 0.2.1 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.2.0 — 2026-12-03
 
 - The hand-made tree grew from 92 to 497 elements and from 91 to 496 recipes, with 12 more triples. New branches: nature and geography, weather, space, materials and fabrics, animals, food, crafts and tools, technology, city and people, time, myths. Chains run up to 12 steps.

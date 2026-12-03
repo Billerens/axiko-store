@@ -1,5 +1,9 @@
 # Merge Forge: what’s new
 
+## 0.8.1 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.8.0 — 2026-11-21
 
 - **No waiting at the gate.** A foe no longer walks to the gate: the next one stands there at once and the blades strike it without a pause. The preparations for the approach — Aim, Meet and the run-up — are no longer shown.

@@ -24,7 +24,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 2px 12px;
+  gap: var(--space-1, 2px) var(--space-6, 12px);
   min-height: 44px;
 }
 
@@ -33,7 +33,7 @@
   flex: 0 1 auto;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 8px;
+  gap: 0 var(--space-4, 8px);
   max-width: 100%;
   white-space: nowrap;
 }
@@ -47,14 +47,14 @@
 
 .p-unit {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .p-side {
   flex: 1 1 130px;
   max-width: 100%;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: right;
   line-height: 1.3;
 }
@@ -64,15 +64,15 @@
   flex: 0 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 14px;
+  gap: 0 var(--space-7, 14px);
   max-width: 100%;
 }
 
 .p-stat {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 20px;
+  gap: var(--space-3, 5px);
+  font-size: var(--text-subtitle, 20px);
   white-space: nowrap;
 }
 
@@ -91,8 +91,8 @@
 }
 
 .p-h {
-  margin: 14px 0 6px;
-  font-size: 15px;
+  margin: var(--space-7, 14px) 0 var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -102,7 +102,7 @@
 .p-decks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .p-art {
@@ -121,9 +121,9 @@
 .p-choice {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-height: 64px;
-  padding: 10px 12px;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -147,26 +147,26 @@
 .p-choice-b {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 0;
 }
 
 .p-choice-t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 
 .p-choice-s {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.3;
 }
 
 .p-nights {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: var(--space-3, 6px);
+  margin-bottom: var(--space-3, 6px);
 }
 
 .p-night {
@@ -175,7 +175,7 @@
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 600;
 }
 
@@ -188,16 +188,16 @@
 .p-switch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   width: 100%;
   min-height: 52px;
-  margin-top: 12px;
-  padding: 8px 12px;
+  margin-top: var(--space-6, 12px);
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   text-align: left;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .p-switch.on {
@@ -214,8 +214,8 @@
 }
 
 .p-daily {
-  margin: 12px 0 8px;
-  padding: 10px 12px;
+  margin: var(--space-6, 12px) 0 var(--space-4, 8px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -224,7 +224,7 @@
 .p-daily-t {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   font-weight: 600;
 }
 
@@ -240,19 +240,19 @@
 }
 
 [data-phase="play"] .g-field {
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-left: var(--space-2, 4px);
+  padding-right: var(--space-2, 4px);
 }
 
 [data-layout="wide"][data-phase="play"] .g-field {
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-left: var(--space-6, 12px);
+  padding-right: var(--space-6, 12px);
 }
 
 .c-table {
   display: flex;
   justify-content: center;
-  padding-top: 10px;
+  padding-top: var(--space-5, 10px);
 }
 
 .c-col {
@@ -274,7 +274,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 2px 0 0;
+  padding: var(--space-1, 2px) 0 0;
   border-radius: 6px;
   border: 1px solid #9e9e9a;
   background: var(--c-face);
@@ -423,7 +423,7 @@ html[data-deck="widow"] {
   height: 10px;
   border-radius: 50%;
   background: var(--c-gold);
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 10px;
   font-weight: 700;
   color: #fff;
@@ -434,7 +434,7 @@ html[data-deck="widow"] {
   display: inline-block;
   width: 12px;
   height: 12px;
-  margin-right: 8px;
+  margin-right: var(--space-4, 8px);
   vertical-align: middle;
 }
 
@@ -450,7 +450,7 @@ html[data-deck="widow"] {
 .seal-twin {
   min-width: 14px;
   height: 14px;
-  padding: 0 2px;
+  padding: 0 var(--space-1, 2px);
   border-radius: 3px;
   background: var(--c-twin);
   line-height: 14px;
@@ -496,10 +496,10 @@ html[data-deck="widow"] {
     margin-left: 0;
   }
   30% {
-    margin-left: -4px;
+    margin-left: calc(-1 * var(--space-2, 4px));
   }
   60% {
-    margin-left: 4px;
+    margin-left: var(--space-2, 4px);
   }
   100% {
     margin-left: 0;
@@ -525,13 +525,13 @@ html[data-deck="widow"] {
 .p-host {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-  padding: 8px 10px;
+  gap: var(--space-5, 10px);
+  margin-top: var(--space-4, 8px);
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   background: var(--danger-soft);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.35;
 }
 
@@ -541,8 +541,8 @@ html[data-deck="widow"] {
 
 .p-relics {
   display: flex;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--space-3, 6px);
+  margin-top: var(--space-3, 6px);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -559,15 +559,15 @@ html[data-deck="widow"] {
 .p-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   flex: none;
   min-height: 36px;
-  padding: 0 10px 0 5px;
+  padding: 0 var(--space-5, 10px) 0 var(--space-3, 5px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   white-space: nowrap;
 }
 
@@ -579,9 +579,9 @@ html[data-deck="widow"] {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0 8px;
-  padding: 8px 4px 4px;
-  font-size: 15px;
+  gap: 0 var(--space-4, 8px);
+  padding: var(--space-4, 8px) var(--space-2, 4px) var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 
@@ -599,8 +599,8 @@ html[data-deck="widow"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-2, 4px);
 }
 
 .c-card.mini {
@@ -620,12 +620,12 @@ html[data-deck="widow"] {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .p-side-slots {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .p-slot {
@@ -633,7 +633,7 @@ html[data-deck="widow"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 56px;
 }
 
@@ -652,7 +652,7 @@ html[data-deck="widow"] {
 
 .p-slot-l {
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 
 .c-card.deck {
@@ -665,17 +665,17 @@ html[data-deck="widow"] {
 }
 
 .c-count {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 700;
 }
 
 .c-card.hole {
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   background: transparent;
   border: 1px dashed var(--line);
   color: var(--ink-2);
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
 }
 
 .c-card.hole.on {
@@ -694,9 +694,9 @@ html[data-deck="widow"] {
 
 .p-tricks .g-btn {
   min-height: 48px;
-  padding: 4px 8px;
-  gap: 6px;
-  font-size: 15px;
+  padding: var(--space-2, 4px) var(--space-4, 8px);
+  gap: var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
 }
 
 .p-trick.on {
@@ -707,9 +707,9 @@ html[data-deck="widow"] {
 .p-mode {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   color: var(--accent);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .p-mode .grow {
@@ -728,36 +728,36 @@ html[data-deck="widow"] {
   overflow: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .p-relic-list,
 .p-log {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .p-log-t {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
 .p-relic {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   text-align: left;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .p-log-i {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -774,14 +774,14 @@ html[data-deck="widow"] {
 .p-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .p-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -812,36 +812,36 @@ html[data-deck="widow"] {
 .p-item-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .p-item-b {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-width: 0;
   text-align: left;
 }
 
 .p-legend {
-  margin-top: 8px;
+  margin-top: var(--space-4, 8px);
 }
 
 .p-curses {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .p-curse {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px 3px 4px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-2, 3px) var(--space-5, 10px) var(--space-2, 3px) var(--space-2, 4px);
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .p-item-h {
@@ -849,20 +849,20 @@ html[data-deck="widow"] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 
 .p-item-t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 
 .p-tag {
-  padding: 2px 8px;
+  padding: var(--space-1, 2px) var(--space-4, 8px);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   white-space: nowrap;
 }
 
@@ -876,15 +876,15 @@ html[data-deck="widow"] {
 
 .p-services .g-btn {
   flex-direction: column;
-  padding: 6px 4px;
-  gap: 4px;
+  padding: var(--space-3, 6px) var(--space-2, 4px);
+  gap: var(--space-2, 4px);
   text-align: center;
 }
 
 .p-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-  gap: 6px;
+  gap: var(--space-3, 6px);
   max-height: 50vh;
   overflow: auto;
 }
@@ -903,8 +903,8 @@ html[data-deck="widow"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 18px 0 8px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-9, 18px) 0 var(--space-4, 8px);
   text-align: center;
 }
 
@@ -916,19 +916,19 @@ html[data-deck="widow"] {
 
 .p-result h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
 }
 
 .p-total .v {
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
   font-weight: 700;
 }
 
 .p-unlock {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--space-4, 8px);
+  margin-top: var(--space-4, 8px);
   color: var(--accent);
   font-weight: 600;
 }
@@ -939,12 +939,12 @@ html[data-deck="widow"] {
 }
 
 .p-rules {
-  margin: 4px 0 0;
-  padding-left: 18px;
+  margin: var(--space-2, 4px) 0 0;
+  padding-left: var(--space-9, 18px);
 }
 
 .p-rules li {
-  margin: 2px 0;
+  margin: var(--space-1, 2px) 0;
 }
 
 /* A button of a row is never narrower than its longest word: a crowded row wraps instead of cutting the text.

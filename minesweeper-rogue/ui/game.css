@@ -11,7 +11,7 @@
   flex-direction: column;
 }
 .mr-game .g-top {
-  padding: 0 10px 8px;
+  padding: 0 var(--space-5, 10px) var(--space-4, 8px);
   max-height: none;
 }
 /* The depth drops under a title that leaves it no room; neither is ever cut. */
@@ -20,13 +20,13 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0 8px;
+  gap: 0 var(--space-4, 8px);
 }
 .mr-title {
   flex: 1 1 50%;
   max-width: 100%;
   margin: 0;
-  font-size: 19px;
+  font-size: var(--text-subtitle, 19px);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -34,16 +34,16 @@
   max-width: 100%;
   margin-left: auto;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   white-space: nowrap;
 }
 .mr-counters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 14px;
+  gap: 0 var(--space-7, 14px);
   min-height: 32px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 .mr-health,
@@ -51,7 +51,7 @@
 .mr-ore {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   max-width: 100%;
   min-height: 32px;
   white-space: nowrap;
@@ -74,11 +74,11 @@
 }
 .mr-caption {
   color: var(--mr-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.35;
 }
 .mr-game .g-field {
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
@@ -88,7 +88,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 14px;
+  gap: var(--space-7, 14px);
   min-height: 100%;
 }
 .mr-board-column {
@@ -124,7 +124,7 @@
   border-radius: 0;
   background: var(--mr-hidden);
   color: #e1e5e9;
-  font: 700 clamp(15px, 5vw, 20px)/1 ui-monospace, monospace;
+  font: 700 clamp(var(--text-small, 15px), 5vw, 20px)/1 ui-monospace, monospace;
   cursor: pointer;
   touch-action: pan-y;
 }
@@ -230,7 +230,7 @@
   position: absolute;
   right: 2px;
   bottom: 1px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 800;
   line-height: 1;
 }
@@ -238,10 +238,10 @@
   display: grid;
   grid-template-rows: repeat(var(--rows), var(--cell));
   gap: 1px;
-  margin: 1px 2px 0 0;
+  margin: 1px var(--space-1, 2px) 0 0;
   width: 24px;
   flex: none;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
   color: #d6cbae;
 }
@@ -251,9 +251,9 @@
   justify-content: center;
 }
 .mr-board-note {
-  margin: 8px 6px 10px;
+  margin: var(--space-4, 8px) var(--space-3, 6px) var(--space-5, 10px);
   color: var(--mr-muted);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 .mr-board-note:empty {
@@ -266,18 +266,18 @@
 .mr-game.g-app[data-layout="wide"] .g-actions {
   max-height: 40vh;
   justify-content: flex-start;
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  padding: var(--space-3, 6px) var(--space-4, 8px) calc(var(--space-4, 8px) + env(safe-area-inset-bottom));
   border: 0;
   border-top: 1px solid var(--line);
-  gap: 6px;
+  gap: var(--space-3, 6px);
   overflow: auto;
 }
 .mr-tool-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 20px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 .mr-tool-head span {
@@ -290,13 +290,13 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 /* Five to a row; a tool whose name is one long word takes the room it needs and the row wraps. */
 .mr-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 .mr-tool {
   position: relative;
@@ -304,16 +304,16 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-2, 3px);
   flex: 0 1 calc((100% - 16px) / 5);
   min-height: 60px;
   min-width: min-content;
   max-width: 100%;
-  padding: 4px 2px;
+  padding: var(--space-2, 4px) var(--space-1, 2px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.1;
 }
 .mr-art {
@@ -333,7 +333,7 @@
 }
 .mr-tool > span:not(.mr-art) {
   max-width: 100%;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   overflow-wrap: break-word;
   text-align: center;
 }
@@ -346,18 +346,18 @@
   position: absolute;
   right: 5px;
   top: 3px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 700;
 }
 .mr-control-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 56px;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mr-control-row .g-btn {
-  padding: 6px;
+  padding: var(--space-3, 6px);
   min-height: 48px;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   white-space: nowrap;
 }
 .mr-control-row .g-btn svg {
@@ -370,7 +370,7 @@
   color: var(--accent);
 }
 .mr-notice {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
   line-height: 1.3;
 }
@@ -382,14 +382,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .mr-event-text {
   flex: 999 1 50%;
   max-width: 100%;
 }
 .mr-event-title {
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 700;
 }
 .mr-event .g-btn {
@@ -398,18 +398,18 @@
   min-width: 110px;
   max-width: 100%;
   min-height: 52px;
-  padding: 6px 12px;
+  padding: var(--space-3, 6px) var(--space-6, 12px);
 }
 .mr-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   width: 100%;
 }
 .mr-panel h3,
 .mr-side h3 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--text-subtitle, 19px);
 }
 .mr-panel p {
   margin: 0;
@@ -417,18 +417,18 @@
 .mr-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 4px;
+  gap: var(--space-3, 6px);
+  padding-bottom: var(--space-2, 4px);
 }
 .mr-tab {
   flex: 0 1 auto;
   max-width: 100%;
   min-height: 44px;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .mr-tab.on {
   background: var(--accent-soft);
@@ -438,7 +438,7 @@
 .mr-panel-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 /* The price or the mark stands on the right while the text keeps a readable column,
    and drops under the text when it does not. */
@@ -446,8 +446,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--space-5, 10px);
+  padding: var(--space-6, 12px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -479,7 +479,7 @@ button.mr-card {
 .mr-sappers {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .mr-card-main {
   flex: 999 1 110px;
@@ -487,22 +487,22 @@ button.mr-card {
 }
 .mr-card-title {
   display: block;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 700;
   line-height: 1.35;
 }
 .mr-card-text {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--space-2, 3px);
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 .mr-card-tag {
   flex: 0 1 auto;
   max-width: 100%;
   margin-left: auto;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 .mr-buy {
@@ -510,37 +510,37 @@ button.mr-card {
   min-height: 44px;
   min-width: 64px;
   max-width: 100%;
-  padding: 8px;
+  padding: var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 .mr-select {
   width: 100%;
   min-height: 48px;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 .mr-empty {
   margin: 0;
-  padding: 12px;
+  padding: var(--space-6, 12px);
   border: 1px dashed var(--line);
   border-radius: 8px;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.5;
 }
 .mr-rule {
-  padding: 10px 12px;
+  padding: var(--space-5, 10px) var(--space-6, 12px);
   border-left: 2px solid #c7b990;
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 .mr-game [hidden] {
@@ -557,7 +557,7 @@ button.mr-card {
 @media (min-width: 690px) {
   .mr-game .g-field {
     overflow: hidden;
-    padding: 0 12px;
+    padding: 0 var(--space-6, 12px);
   }
   .mr-layout {
     grid-template-columns: minmax(0, 1fr) minmax(190px, 30%);
@@ -569,24 +569,24 @@ button.mr-card {
     min-height: 0;
   }
   .mr-board-note {
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
     line-height: 1.25;
   }
   .mr-side {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     height: 100%;
     min-height: 0;
     overflow: auto;
-    padding: 2px 0 10px 10px;
+    padding: var(--space-1, 2px) 0 var(--space-5, 10px) var(--space-5, 10px);
     border-left: 1px solid var(--line);
   }
   .mr-side .mr-card {
-    padding: 9px;
+    padding: var(--space-5, 9px);
   }
   .mr-game .g-top {
-    padding: 0 16px 8px;
+    padding: 0 var(--space-8, 16px) var(--space-4, 8px);
   }
   .mr-game .g-actions,
   .mr-game.g-app[data-layout="wide"] .g-actions {
@@ -594,15 +594,15 @@ button.mr-card {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 40%);
     grid-template-areas: "tools controls" "notice notice";
     align-items: end;
-    padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
-    column-gap: 14px;
+    padding: var(--space-4, 8px) var(--space-8, 16px) calc(var(--space-5, 10px) + env(safe-area-inset-bottom));
+    column-gap: var(--space-7, 14px);
     max-height: 34vh;
   }
   .mr-toolbox {
     grid-area: tools;
   }
   .mr-tool-head {
-    margin-bottom: 4px;
+    margin-bottom: var(--space-2, 4px);
   }
   .mr-controls {
     grid-area: controls;

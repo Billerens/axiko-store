@@ -2,6 +2,10 @@
 
 The harbour railway adds three tracks, oncoming trains, loading ramps, wagon roofs and tunnels. Six route patterns return at higher speeds. This release adds a steady camera, a forward-facing sprint, five equipment branches with five levels each, three depot jobs and two achievements. Existing purchases, runs and replays carry over.
 
+## 0.3.2 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.2.0
 
 The courier now runs on foot, jumps hurdles and slides under sails. Token trails, magnets and boosts lead to four outfits, four boards and six gear upgrades. Surfing and boosted board rides share the course with the footrace. Older saves and replays still work.

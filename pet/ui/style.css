@@ -7,7 +7,7 @@
 .pet-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space-8, 16px);
   align-items: start;
 }
 
@@ -25,21 +25,21 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--space-8, 16px);
   align-items: start;
 }
 
 .col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-8, 16px);
   min-width: 0;
 }
 
 .pc {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   box-shadow: none;
   border: 1px solid var(--line);
 }
@@ -47,13 +47,13 @@
 .pc-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-height: 44px;
 }
 
 .pc-head h3 {
   flex: 1;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   margin: 0;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .hint {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
   line-height: 1.4;
   margin: 0;
@@ -78,7 +78,7 @@
 /* ---- the room ---- */
 
 .room-card {
-  padding: 12px;
+  padding: var(--space-6, 12px);
 }
 
 .room {
@@ -111,26 +111,26 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  padding: 4px 4px 0;
+  gap: var(--space-6, 12px);
+  padding: var(--space-2, 4px) var(--space-2, 4px) 0;
 }
 
 .state-title {
-  font-size: 22px;
+  font-size: var(--text-title, 22px);
   font-weight: 650;
 }
 
 .energy {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 
 .phrase {
   margin: 0;
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   min-height: 1.4em;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   line-height: 1.4;
   color: var(--ink);
 }
@@ -159,11 +159,11 @@
 .quick {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .quick .hint {
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
 }
 
 /* A habit's name is of any length: the button wraps it instead of letting it out of the card. */
@@ -171,10 +171,10 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   max-width: 100%;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: var(--space-3, 6px);
+  padding-bottom: var(--space-3, 6px);
   white-space: normal;
   text-align: left;
   line-height: 1.2;
@@ -191,8 +191,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px 10px;
-  padding: 8px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
+  padding: var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
 }
@@ -215,16 +215,16 @@
 .why-head {
   margin: 0;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 .why-line {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-height: 44px;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .score {
@@ -253,14 +253,14 @@
 .strip {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px 4px;
+  gap: var(--space-4, 8px) var(--space-2, 4px);
 }
 
 .day {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-width: 0;
 }
 
@@ -281,7 +281,7 @@
 }
 
 .dnum {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
@@ -289,15 +289,15 @@
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 13px;
+  gap: var(--space-3, 6px) var(--space-7, 14px);
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .st-none {
@@ -357,15 +357,15 @@
 .stages {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .stage-step {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--space-2, 4px);
+  font-size: var(--text-caption, 11px);
   color: var(--ink-3);
   text-align: center;
   min-width: 0;
@@ -412,11 +412,11 @@
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .fact {
-  padding: 10px;
+  padding: var(--space-5, 10px);
   border-radius: var(--radius-s);
   background: var(--surface-2);
 }
@@ -426,7 +426,7 @@
 }
 
 .fact-v {
-  font-size: 18px;
+  font-size: var(--text-subtitle, 18px);
   font-weight: 600;
 }
 
@@ -434,7 +434,7 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 /* ---- things ---- */
@@ -444,10 +444,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px 12px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
   min-height: 56px;
   border-top: 1px solid var(--line);
-  padding: 6px 0;
+  padding: var(--space-3, 6px) 0;
 }
 
 .item-row:first-child {
@@ -465,10 +465,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px 12px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
   min-height: 52px;
   border-top: 1px solid var(--line);
-  padding: 6px 0;
+  padding: var(--space-3, 6px) 0;
 }
 
 .setting:first-of-type {
@@ -528,7 +528,7 @@ div.setting > .grow {
 }
 
 .unit {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-3);
   min-width: 28px;
 }
@@ -550,19 +550,19 @@ div.setting > .grow {
 .compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .compare figure, .all figure {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-width: 0;
 }
 
 .compare figcaption, .all figcaption {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-2);
   text-align: center;
 }
@@ -583,9 +583,9 @@ div.setting > .grow {
 .all {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 #debug-all {
-  margin-top: 16px;
+  margin-top: var(--space-8, 16px);
 }

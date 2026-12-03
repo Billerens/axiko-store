@@ -1,7 +1,7 @@
 {
   "id": "voice-adventure",
   "kind": "module",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Text Adventure for the Road",
   "summary": "A voice quest for the road: played by voice in headphones, with no network and no screen. The model writes the chapters ahead of time while there is a network",
   "tags": ["voice", "stories", "ai"],

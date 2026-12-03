@@ -495,7 +495,7 @@
     return h('div', { class: 'card accent', id: 'resume' },
       h('b', {}, 'Незаконченная игра'),
       h('p', { class: 'small muted' }, raw(g.players.length + ' игроков · раунд ' + g.round + ' из ' + g.rounds + ' · ходов: ' + g.turns.length)),
-      h('div', { class: 'row', style: 'margin-top:10px' },
+      h('div', { class: 'row', style: 'margin-top:var(--space-5, 10px)' },
         h('button', { class: 'btn primary', id: 'resume-go', onclick: act(resumeGame) }, ui.icon('play'), 'Продолжить'),
         h('button', { class: 'btn', onclick: act(async () => {
           if (!(await ui.confirm('Завершить ту игру и посмотреть итоги?', 'Завершить'))) return;
@@ -1487,7 +1487,7 @@
             });
             return node;
           })),
-          h('button', { class: 'btn primary', style: 'margin-top:10px', onclick: act(async () => {
+          h('button', { class: 'btn primary', style: 'margin-top:var(--space-5, 10px)', onclick: act(async () => {
             S.offline = await call('reviewOffline', Number(key), list.filter((word) => !off.has(word)));
             Object.assign(info, S.offline);
             draw();

@@ -1,5 +1,9 @@
 # Holidays: birthdays and dates: what’s new
 
+## 0.2.1 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.2.0 — 2026-12-03
 
 - The module is now about people's dates. The seasonal decoration is gone: no snow, star, pumpkins, garland, confetti, first-snow question or holiday themes. On update the old decoration layer, the holiday theme and the memory line of the old version are taken off.

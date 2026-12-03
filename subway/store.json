@@ -1,7 +1,7 @@
 {
   "id": "subway",
   "kind": "game",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Underground",
   "summary": "Build a metro: stations make demand, trains carry it, a finished city is handed over for the next one",
   "tags": ["strategy", "transport"],

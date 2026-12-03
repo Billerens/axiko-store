@@ -12,14 +12,14 @@
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: var(--space-10, 20px);
     align-items: start;
   }
 
   .panel {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-10, 20px);
     min-width: 0;
   }
 
@@ -31,7 +31,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-3, 6px);
     text-align: center;
   }
 
@@ -43,14 +43,14 @@
 
   .hero .stage {
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .traits {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
 
   /* The title keeps whole words; the short number beside it is never broken and goes under, to the right, when it does not fit. */
@@ -59,7 +59,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0 10px;
+    gap: 0 var(--space-5, 10px);
   }
 
   .level-line > :first-child {
@@ -76,7 +76,7 @@
 
   .level-line .big {
     flex-basis: auto;
-    font-size: 26px;
+    font-size: var(--text-display, 26px);
     font-weight: 600;
   }
 
@@ -102,15 +102,15 @@
   .entries {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-2, 4px);
   }
 
   .entries > div {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0 12px;
-    font-size: 14px;
+    gap: 0 var(--space-6, 12px);
+    font-size: var(--text-small, 14px);
   }
 
   .entries > div > span {
@@ -127,13 +127,13 @@
   .skill {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 44px;
   }
 
   button.skill {
     width: 100%;
-    padding: 6px 0;
+    padding: var(--space-3, 6px) 0;
     border: 0;
     background: none;
     color: inherit;
@@ -142,11 +142,11 @@
   }
 
   .list > button.skill {
-    padding: 12px 16px;
+    padding: var(--space-6, 12px) var(--space-8, 16px);
   }
 
   .hero-name {
-    font-size: 20px;
+    font-size: var(--text-subtitle, 20px);
     font-weight: 600;
   }
 
@@ -159,12 +159,12 @@
 
   .skill .lvl {
     color: var(--ink-2);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     font-variant-numeric: tabular-nums;
   }
 
   .skill .bar {
-    margin-top: 6px;
+    margin-top: var(--space-3, 6px);
   }
 
   .history svg {
@@ -247,7 +247,7 @@
     z-index: 500;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
 
   .map-tools .icon-btn {
@@ -275,20 +275,20 @@
   .quest {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-5, 10px);
   }
 
   .quest .head {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--space-6, 12px);
   }
 
   .quest .head .i {
     width: 22px;
     height: 22px;
     flex: none;
-    margin-top: 2px;
+    margin-top: var(--space-1, 2px);
     color: var(--ink-2);
   }
 
@@ -303,7 +303,7 @@
 
   .quest .actions {
     display: flex;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .quest .actions .btn {
@@ -312,13 +312,13 @@
   }
 
   .chron-day h3 {
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     color: var(--ink-2);
     font-weight: 500;
   }
 
   .chron-day p {
-    margin: 4px 0 0;
+    margin: var(--space-2, 4px) 0 0;
   }
 
   .week-text {
@@ -328,20 +328,20 @@
   .settings-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 10px;
+    gap: var(--space-5, 10px);
     align-items: end;
   }
 
   .switch-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 44px;
-    padding: 4px 0;
+    padding: var(--space-2, 4px) 0;
   }
 
   .sheet h2 {
-    margin-top: 10px;
+    margin-top: var(--space-5, 10px);
   }
 
   details > summary {

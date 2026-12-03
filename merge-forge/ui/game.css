@@ -13,22 +13,22 @@
 .mf-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   overflow-x: hidden;
   overflow-y: auto;
-  padding-bottom: 4px;
+  padding-bottom: var(--space-2, 4px);
 }
 .mf-toprow {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 .mf-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 15px;
+  gap: var(--space-3, 5px);
+  font-size: var(--text-small, 15px);
   color: var(--mf-ember);
 }
 .mf-chip[hidden] {
@@ -51,12 +51,12 @@
   display: block;
   width: 100%;
   height: 100%;
-  padding: 3px;
+  padding: var(--space-2, 3px);
   box-sizing: border-box;
 }
 .mf-ic > img {
   object-fit: contain;
-  padding: 2px;
+  padding: var(--space-1, 2px);
   -webkit-user-drag: none;
   user-select: none;
 }
@@ -83,11 +83,11 @@
   right: -6px;
   top: -7px;
   min-width: 22px;
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   border-radius: 9px;
   border: 1px solid var(--line);
   background: var(--bg);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 700;
   line-height: 18px;
   text-align: center;
@@ -134,7 +134,7 @@
   top: 6px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   pointer-events: none;
 }
 .mf-gate.tight .mf-gate-head {
@@ -145,8 +145,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
   line-height: 20px;
 }
 .mf-wave {
@@ -165,7 +165,7 @@
 .mf-bars {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 /* A bar grows by a line when its numbers do not fit: nothing is cut. */
 .mf-hp,
@@ -204,8 +204,8 @@
 .mf-hptext {
   position: relative;
   display: block;
-  padding: 0 8px;
-  font-size: 15px;
+  padding: 0 var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   line-height: 18px;
   color: #ffffff;
@@ -216,7 +216,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-height: 44px;
   min-width: 0;
   flex: none;
@@ -224,7 +224,7 @@
 .mf-anvil-tools .mf-info {
   flex: 1 1 0;
   min-width: min-content;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 18px;
   text-align: left;
   justify-content: flex-start;
@@ -233,8 +233,8 @@
   width: auto;
   min-width: 44px;
   min-height: 44px;
-  padding: 5px 8px;
-  font-size: 14px;
+  padding: var(--space-3, 5px) var(--space-4, 8px);
+  font-size: var(--text-small, 14px);
 }
 .mf-anvil-tools > .mf-sort {
   flex: none;
@@ -243,7 +243,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   width: 100%;
   min-width: 0;
 }
@@ -275,7 +275,7 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 20px;
   text-align: center;
   overflow-wrap: break-word;
@@ -291,7 +291,7 @@
   align-items: center;
   justify-content: center;
   gap: 0;
-  padding: 2px 0 9px;
+  padding: var(--space-1, 2px) 0 var(--space-5, 9px);
 }
 /* The hint and «Порядок» (or the buttons of a chosen blade) stand over the anvil, as wide as its plate.
    The plate reaches 7px out of the cells (.mf-anvil::before), so the row keeps 7px + its own gap from
@@ -299,7 +299,7 @@
 .mf-anvil-wrap > .mf-anvil-tools {
   align-self: stretch;
   min-height: 38px;
-  margin: 0 -7px 15px;
+  margin: 0 calc(-1 * var(--space-4, 7px)) var(--space-8, 15px);
   padding: 0;
 }
 .mf-anvil-wrap > .mf-anvil-tools .g-btn {
@@ -311,7 +311,7 @@
   display: grid;
   grid-template-columns: repeat(var(--cols, 4), var(--cell));
   grid-auto-rows: var(--cell);
-  gap: 6px;
+  gap: var(--space-3, 6px);
   touch-action: none;
 }
 .mf-cell.fox-hint {
@@ -396,10 +396,10 @@
   position: absolute;
   right: 2px;
   top: 2px;
-  padding: 0 3px;
+  padding: 0 var(--space-2, 3px);
   border-radius: 7px;
   background: rgba(10, 10, 12, 0.6);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 700;
   line-height: 17px;
   text-align: center;
@@ -448,8 +448,8 @@
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-5, 10px);
   box-sizing: border-box;
   border-radius: 14px;
   border: 1px solid var(--mf-bronze);
@@ -459,31 +459,31 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 8px;
-  font-size: 14px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
+  font-size: var(--text-small, 14px);
 }
 .mf-rp-hint {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   color: var(--ink-2);
 }
 .mf-rp-row {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mf-rp-btn {
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--space-1, 2px);
   min-height: 64px;
-  padding: 4px;
+  padding: var(--space-2, 4px);
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mf-rp-btn.on {
   border-color: var(--mf-gold);
@@ -497,7 +497,7 @@
 }
 .mf-rp-allrow {
   align-items: center;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 .mf-rp-allrow > span {
@@ -507,20 +507,20 @@
   flex: none;
   width: 44px;
   height: 44px;
-  padding: 2px;
+  padding: var(--space-1, 2px);
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--surface-2);
 }
 .mf-rp-auto {
   min-height: 40px;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--ink-2);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   text-align: left;
 }
 .mf-rp-auto.on {
@@ -585,7 +585,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   pointer-events: none;
 }
 .mf-gate-row > * {
@@ -604,8 +604,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
-  padding: 6px 8px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
+  padding: var(--space-3, 6px) var(--space-4, 8px);
   border-radius: 12px;
   border: 1px solid var(--mf-bronze);
   background: rgba(20, 21, 26, 0.88);
@@ -627,15 +627,15 @@
 .mf-event.folded > .mf-ev-fold {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-height: 40px;
-  padding: 2px 12px 2px 4px;
+  padding: var(--space-1, 2px) var(--space-6, 12px) var(--space-1, 2px) var(--space-2, 4px);
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--mf-gold);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mf-ev-fold::before {
   content: "";
@@ -656,8 +656,8 @@
   flex: none;
   width: auto;
   min-height: 38px;
-  padding: 4px 10px;
-  gap: 6px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
+  gap: var(--space-3, 6px);
 }
 .mf-gate-ui .mf-event {
   flex-wrap: nowrap;
@@ -675,16 +675,16 @@
   height: 38px;
 }
 .mf-event .mf-ev-t {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 19px;
 }
 .mf-gate-pill {
   flex: none;
   width: auto;
   min-height: 40px;
-  padding: 4px 12px;
+  padding: var(--space-2, 4px) var(--space-6, 12px);
   border-radius: 999px;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mf-gate-ui .mf-preparation {
   flex: none;
@@ -692,7 +692,7 @@
 }
 .mf-gate-ui .mf-preparation .g-btn {
   min-height: 36px;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
   border-radius: 999px;
   background: rgba(20, 21, 26, 0.85);
   white-space: nowrap;
@@ -705,7 +705,7 @@
   display: flex;
   flex-direction: row-reverse;
   flex-wrap: wrap-reverse;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   max-width: 60%;
 }
 .mf-abilities .mfo-skills {
@@ -764,10 +764,10 @@
   left: 50%;
   bottom: -4px;
   transform: translateX(-50%);
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   border-radius: 6px;
   background: rgba(16, 17, 21, 0.9);
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 15px;
   white-space: nowrap;
 }
@@ -785,7 +785,7 @@
   position: absolute;
   right: -4px;
   top: -4px;
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
 }
 .mf-ab.mfa-quick[hidden],
 .mf-ab[hidden] {
@@ -806,13 +806,13 @@
   bottom: 8px !important;
   left: 8px !important;
   min-height: 36px;
-  padding: 4px 12px;
+  padding: var(--space-2, 4px) var(--space-6, 12px);
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(20, 21, 26, 0.85);
   color: var(--ink-2);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mf-outpost-chip:empty {
   display: none;
@@ -827,7 +827,7 @@
   background: var(--mf-gold);
   color: #1c1d20;
   font-weight: 800;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 22px;
   text-align: center;
 }
@@ -850,7 +850,7 @@
   overflow-wrap: break-word;
 }
 .mf-ev-m {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .mf-ev-pic {
   align-self: flex-start;
@@ -863,11 +863,11 @@
   height: 100%;
 }
 .mf-ev-t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
 }
 .mf-ev-d {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 .mf-ev-left {
@@ -875,7 +875,7 @@
 }
 .mf-event .g-sub,
 .mf-bottom .g-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .mf-context .g-btn {
   min-height: 44px;
@@ -884,17 +884,17 @@
 .mf-up-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   position: sticky;
   top: 0;
   z-index: 2;
-  padding: 6px 0;
+  padding: var(--space-3, 6px) 0;
   background: var(--surface);
 }
 .mf-sheet-content {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-width: 0;
 }
 .mf-sheet-head {
@@ -902,7 +902,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   position: sticky;
   top: 0;
   z-index: 3;
@@ -917,7 +917,7 @@
   max-width: 100%;
   min-width: 44px;
   min-height: 44px;
-  padding: 6px 12px;
+  padding: var(--space-3, 6px) var(--space-6, 12px);
 }
 .mf-sheet-content .mf-up-tabs {
   top: 56px;
@@ -930,7 +930,7 @@
 .mf-amount {
   flex: 1 1 100%;
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mf-amount > button {
   flex: 1 1 0;
@@ -940,7 +940,7 @@
   background: var(--surface-2);
   color: var(--ink-2);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mf-amount > button.on {
   border-color: var(--mf-gold);
@@ -950,8 +950,8 @@
   flex: 1 1 0;
   min-width: min-content;
   min-height: 44px;
-  padding: 6px 8px;
-  font-size: 14px;
+  padding: var(--space-3, 6px) var(--space-4, 8px);
+  font-size: var(--text-small, 14px);
 }
 .mf-up-tabs .selected {
   border-color: var(--accent);
@@ -970,22 +970,22 @@
   outline-offset: -2px;
 }
 .mf-mastered {
-  margin-top: 6px;
+  margin-top: var(--space-3, 6px);
 }
 .mf-mastered-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--space-3, 6px);
+  margin-top: var(--space-3, 6px);
 }
 .mf-mastered-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 10px 2px 2px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-1, 2px) var(--space-5, 10px) var(--space-1, 2px) var(--space-1, 2px);
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 .mf-mastered-item .mf-ic.mf-mastered-ic {
@@ -1003,15 +1003,15 @@
 .mf-milestone {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-top: 8px;
+  gap: var(--space-3, 5px);
+  margin-top: var(--space-4, 8px);
   color: var(--ink-2);
 }
 .mf-milestone-copy {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 7px;
-  font-size: 14px;
+  gap: var(--space-2, 3px) var(--space-4, 7px);
+  font-size: var(--text-small, 14px);
   line-height: 18px;
 }
 .mf-milestone-copy strong {
@@ -1057,16 +1057,16 @@
 .mf-perks {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: var(--space-2, 4px) var(--space-3, 6px);
 }
 .mf-perk {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 1px 7px 1px 2px;
+  gap: var(--space-3, 5px);
+  padding: 1px var(--space-4, 7px) 1px var(--space-1, 2px);
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 18px;
   color: var(--ink-3, var(--ink-2));
   opacity: 0.75;
@@ -1075,10 +1075,10 @@
   flex: none;
   white-space: nowrap;
   min-width: 26px;
-  padding: 0 4px;
+  padding: 0 var(--space-2, 4px);
   border-radius: 999px;
   background: var(--line);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-weight: 600;
   text-align: center;
 }
@@ -1095,7 +1095,7 @@
   .sheet-back.mf-workshop-backdrop {
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: var(--space-11, 24px);
   }
   .sheet.mf-workshop-dialog {
     max-width: 860px;
@@ -1106,7 +1106,7 @@
 .mf-preparation {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mf-preparation[hidden] {
   display: none;
@@ -1115,7 +1115,7 @@
   min-height: 44px;
   flex: 1 1 0;
   min-width: min-content;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 .mf-ev-x {
   flex: none;
@@ -1124,7 +1124,7 @@
 }
 .mf-bottom {
   display: flex;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mf-bottom .g-btn {
   flex: 1 1 0;
@@ -1133,13 +1133,13 @@
   flex-direction: column;
   justify-content: center;
   gap: 1px;
-  padding: 6px 4px;
-  font-size: 14px;
+  padding: var(--space-3, 6px) var(--space-2, 4px);
+  font-size: var(--text-small, 14px);
   min-width: 0;
 }
 .mf-bottom .mf-btn-head {
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 .mf-bottom .mf-btn-t {
   max-width: 100%;
@@ -1147,7 +1147,7 @@
   line-height: 1.15;
 }
 .mf-bottom .g-sub {
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   line-height: 1.2;
 }
 .mf-badge {
@@ -1156,12 +1156,12 @@
   top: 5px;
   min-width: 20px;
   height: 20px;
-  padding: 0 5px;
+  padding: 0 var(--space-3, 5px);
   border-radius: 10px;
   box-sizing: border-box;
   background: var(--mf-gold);
   color: #1c1d20;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-weight: 700;
   line-height: 20px;
   text-align: center;
@@ -1173,7 +1173,7 @@
 .mf-btn-head {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   max-width: 100%;
 }
 .mf-ic.mf-btn-ic {
@@ -1236,18 +1236,18 @@
 .mf-uplist {
   max-height: 52vh;
   overflow-y: auto;
-  padding-top: 6px;
-  padding-right: 4px;
+  padding-top: var(--space-3, 6px);
+  padding-right: var(--space-2, 4px);
 }
 .mf-master {
-  padding-right: 4px;
+  padding-right: var(--space-2, 4px);
 }
 /* The reforge and the star metal: their notes and buttons keep a gap from what is above and below. */
 .mf-master > .g-note {
-  margin: 8px 0 0;
+  margin: var(--space-4, 8px) 0 0;
 }
 .mf-master > .g-btns {
-  margin: 12px 0 4px;
+  margin: var(--space-6, 12px) 0 var(--space-2, 4px);
 }
 /* The text keeps its words whole; the button or the mark stands beside it while the text has
    130px left, otherwise it drops under the text to the right edge. */
@@ -1255,8 +1255,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 9px 0;
+  gap: var(--space-5, 10px);
+  padding: var(--space-5, 9px) 0;
   border-bottom: 1px solid var(--line);
 }
 .mf-row .grow {
@@ -1273,12 +1273,12 @@
   opacity: 1;
 }
 .mf-row-t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
   overflow-wrap: break-word;
 }
 .mf-row-d {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   overflow-wrap: break-word;
   color: var(--ink-2);
 }
@@ -1293,30 +1293,30 @@
   max-width: 100%;
   margin-left: auto;
   min-height: 48px;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
 }
 .mf-buy {
   flex-direction: column;
   gap: 0;
 }
 .mf-buy .g-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .mf-mark {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   min-width: 88px;
   max-width: 100%;
   margin-left: auto;
   min-height: 48px;
   box-sizing: border-box;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
   border-radius: var(--radius);
   border: 1px dashed var(--line);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 .mf-mark.done {
@@ -1333,11 +1333,11 @@
 }
 .mf-event .g-btn.small {
   min-height: 44px;
-  padding: 4px 12px;
+  padding: var(--space-2, 4px) var(--space-6, 12px);
 }
 .mf-sec {
-  margin-top: 12px;
-  font-size: 15px;
+  margin-top: var(--space-6, 12px);
+  font-size: var(--text-small, 15px);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1345,16 +1345,16 @@
 .mf-seg {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .mf-seg > button {
   flex: 1;
   min-height: 44px;
-  padding: 4px 10px;
+  padding: var(--space-2, 4px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   white-space: nowrap;
 }
 .mf-seg > button.on {
@@ -1375,27 +1375,27 @@
 }
 .mf-tabs {
   min-width: 0;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-4, 8px);
 }
 .mf-tabs > button {
   flex: 1 1 0;
   min-width: min-content;
   white-space: normal;
-  padding: 6px;
-  font-size: 14px;
+  padding: var(--space-3, 6px);
+  font-size: var(--text-small, 14px);
 }
 .mf-album {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .mf-alb {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 8px 4px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-4, 8px) var(--space-2, 4px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -1414,10 +1414,10 @@ button.mf-alb {
   position: relative;
   scroll-margin-top: 120px;
   display: flex;
-  gap: 14px;
+  gap: var(--space-7, 14px);
   align-items: flex-start;
-  margin: 10px 0 12px;
-  padding: 14px 14px 14px 12px;
+  margin: var(--space-5, 10px) 0 var(--space-6, 12px);
+  padding: var(--space-7, 14px) var(--space-7, 14px) var(--space-7, 14px) var(--space-6, 12px);
   border-radius: 14px;
   border: 1px solid var(--mf-bronze);
   background: var(--surface-2);
@@ -1440,31 +1440,31 @@ button.mf-alb {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-right: 30px;
+  gap: var(--space-3, 6px);
+  padding-right: var(--space-13, 30px);
 }
 .mf-bc-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 .mf-bc-head h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   line-height: 1.25;
 }
 .mf-bc-lvl {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mf-bc-theme {
   align-self: flex-start;
-  padding: 1px 8px;
+  padding: 1px var(--space-4, 8px);
   border-radius: 999px;
   border: 1px solid var(--line);
   color: var(--mf-gold);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mf-bc-text {
   margin: 0;
@@ -1483,7 +1483,7 @@ button.mf-alb {
   z-index: 90;
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: var(--space-8, 16px);
   background: rgba(8, 9, 12, 0.66);
 }
 .mf-lore {
@@ -1491,7 +1491,7 @@ button.mf-alb {
   width: min(460px, 100%);
   max-height: calc(100% - 16px);
   overflow-y: auto;
-  padding: 14px;
+  padding: var(--space-7, 14px);
   box-sizing: border-box;
   border-radius: 18px;
   border: 1px solid var(--mf-bronze);
@@ -1500,7 +1500,7 @@ button.mf-alb {
 }
 .mf-lore .mf-blade-card {
   margin: 0;
-  padding: 4px 0;
+  padding: var(--space-2, 4px) 0;
   border: 0;
   background: none;
 }
@@ -1538,8 +1538,8 @@ button.mf-alb {
 .mf-lore-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
+  gap: var(--space-5, 10px);
+  margin-top: var(--space-7, 14px);
 }
 .mf-lore-nav {
   flex: 1 1 0;
@@ -1550,7 +1550,7 @@ button.mf-alb {
   min-width: 64px;
   text-align: center;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 .mf-auto-meet.on {
   border-color: var(--mf-gold);
@@ -1561,20 +1561,20 @@ button.mf-alb {
 }
 .mf-gate-ui .mf-preparation.fighting .mf-auto-meet {
   min-height: 30px;
-  padding: 2px 10px;
-  font-size: 12px;
+  padding: var(--space-1, 2px) var(--space-5, 10px);
+  font-size: var(--text-caption, 12px);
 }
 .mf-blade-actions > .mf-lore-btn {
   flex: none;
   min-width: 40px;
-  padding: 0 8px;
+  padding: 0 var(--space-4, 8px);
 }
 .mf-alb .mf-art {
   width: 56px;
   height: 56px;
 }
 .mf-alb-t {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.2;
   overflow-wrap: break-word;
 }
@@ -1598,13 +1598,13 @@ button.mf-alb {
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 9px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-1, 2px) var(--space-5, 9px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(18, 18, 22, 0.86);
   color: var(--text);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 700;
   white-space: nowrap;
   will-change: transform, opacity;
@@ -1625,8 +1625,8 @@ button.mf-alb {
   border-color: rgba(255, 211, 107, 0.7);
 }
 .mf-pop.big {
-  font-size: 19px;
-  padding: 4px 14px;
+  font-size: var(--text-subtitle, 19px);
+  padding: var(--space-2, 4px) var(--space-7, 14px);
 }
 .mf-pop-ic {
   width: 22px;
@@ -1714,8 +1714,8 @@ button.mf-alb {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin: 0 0 8px;
+  gap: var(--space-5, 10px);
+  margin: 0 0 var(--space-4, 8px);
 }
 .mf-skills-head .g-note {
   margin: 0;
@@ -1729,8 +1729,8 @@ button.mf-alb {
 .mf-stand {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 10px 0;
+  gap: var(--space-4, 8px);
+  margin: var(--space-5, 10px) 0;
 }
 .mf-stand-place,
 .mf-mw-tile {
@@ -1738,9 +1738,9 @@ button.mf-alb {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   min-height: 92px;
-  padding: 8px 4px 6px;
+  padding: var(--space-4, 8px) var(--space-2, 4px) var(--space-3, 6px);
   border-radius: 14px;
   border: 1px dashed var(--line);
   background: var(--surface-2);
@@ -1770,7 +1770,7 @@ button.mf-alb {
 .mf-mw-name {
   max-width: 100%;
   overflow: hidden;
-  font-size: 11px;
+  font-size: var(--text-caption, 11px);
   line-height: 14px;
   text-align: center;
   text-overflow: ellipsis;
@@ -1784,30 +1784,30 @@ button.mf-alb {
   position: absolute;
   top: 4px;
   right: 6px;
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
   font-weight: 700;
 }
 .mf-mw-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 8px;
-  margin: 8px 0;
+  gap: var(--space-4, 8px);
+  margin: var(--space-4, 8px) 0;
 }
 .mf-mw-bonus {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 6px 0 10px;
+  gap: var(--space-3, 6px);
+  margin: var(--space-3, 6px) 0 var(--space-5, 10px);
 }
 .mf-mw-bonus span {
-  padding: 3px 9px;
+  padding: var(--space-2, 3px) var(--space-5, 9px);
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 .mf-mw-all {
   width: auto;
-  margin: 4px 0;
+  margin: var(--space-2, 4px) 0;
 }
 .rarity-good {
   border-color: rgba(170, 190, 210, 0.7);
@@ -1836,7 +1836,7 @@ button.mf-alb {
 .mf-mw-hero {
   display: grid;
   place-items: center;
-  margin: 6px auto 8px;
+  margin: var(--space-3, 6px) auto var(--space-4, 8px);
   width: 160px;
   height: 160px;
   border-radius: 20px;
@@ -1845,27 +1845,27 @@ button.mf-alb {
 }
 .mf-mw-kind {
   text-align: center;
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 600;
 }
 .mf-mw-title {
-  margin: 4px 0 6px;
+  margin: var(--space-2, 4px) 0 var(--space-3, 6px);
   text-align: center;
-  font-size: 21px;
+  font-size: var(--text-title, 21px);
   font-weight: 700;
   line-height: 1.25;
   color: var(--text);
 }
 .mf-mw-text {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-4, 8px);
   text-align: center;
   color: var(--muted);
 }
 .mf-mw-stats {
   display: grid;
-  gap: 4px;
-  margin: 8px 0;
-  padding: 8px 10px;
+  gap: var(--space-2, 4px);
+  margin: var(--space-4, 8px) 0;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-radius: 12px;
   background: var(--surface-2);
 }
@@ -1873,11 +1873,11 @@ button.mf-alb {
   font-weight: 700;
 }
 .mf-mw-lore {
-  margin: 8px 0;
+  margin: var(--space-4, 8px) 0;
   line-height: 1.45;
 }
 .mf-mw-motto {
-  margin: 6px 0;
+  margin: var(--space-3, 6px) 0;
   font-style: italic;
   text-align: center;
   color: #ffd36b;

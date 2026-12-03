@@ -1,7 +1,7 @@
 {
   "id": "conveyors",
   "kind": "game",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Conveyors",
   "summary": "Drills, belts, furnaces and assemblers on a grid plot of an alien planet",
   "tags": ["automation", "production", "space"],

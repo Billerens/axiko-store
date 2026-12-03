@@ -4,7 +4,7 @@
 }
 
 .section h2 {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
   font-weight: 600;
 }
@@ -35,7 +35,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .person .name {
@@ -44,24 +44,24 @@
 }
 
 .person .sub {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
+  gap: var(--space-3, 6px);
+  margin-top: var(--space-2, 4px);
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--space-2, 4px);
+  font-size: var(--text-caption, 12px);
   font-weight: 600;
-  padding: 2px 8px;
+  padding: var(--space-1, 2px) var(--space-4, 8px);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-2);
@@ -80,20 +80,20 @@
 .sheet-head {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .sheet-head h3 {
   flex: 1;
   min-width: 0;
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
   overflow-wrap: anywhere;
 }
 
 .sheet-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .sheet-actions .btn {
@@ -103,7 +103,7 @@
 .draft-box {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .draft-box textarea.input {
@@ -114,7 +114,7 @@
 .draft-wait {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-height: 130px;
   color: var(--ink-2);
 }
@@ -122,13 +122,13 @@
 .groups {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-8, 16px);
 }
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 /* The label is never narrower than its longest word: a field that does not fit beside it goes under. */
@@ -136,7 +136,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
   min-height: 48px;
 }
 
@@ -146,7 +146,7 @@
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .setting .input {
@@ -163,7 +163,7 @@
 
 .setting .row {
   flex: none;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   margin-left: auto;
 }
 
@@ -187,14 +187,14 @@
 }
 
 .unit {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   color: var(--ink-2);
 }
 
 .access-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 @media (min-width: 600px) {

@@ -1,7 +1,7 @@
 {
   "id": "spending",
   "kind": "module",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Spending",
   "summary": "Expenses recorded automatically from bank pushes and SMS: categories, monthly budget, “per day” and subscriptions up to the next charge",
   "tags": ["finance", "reports"],

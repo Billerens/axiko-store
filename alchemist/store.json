@@ -1,7 +1,7 @@
 {
   "id": "alchemist",
   "kind": "game",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "title": "Alchemist",
   "summary": "Mix the elements and discover substances, from steam to the subway; while there is network the model extends the recipe tree, and on the road the game takes discoveries from the stock",
   "tags": ["puzzle", "discovery", "ai"],

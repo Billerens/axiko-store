@@ -25,48 +25,48 @@
 }
 .g-top {
   max-height: none;
-  padding: 6px 16px 10px;
+  padding: var(--space-3, 6px) var(--space-8, 16px) var(--space-5, 10px);
 }
 .tw-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 .tw-floor {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-width: 0;
 }
 .tw-floor strong {
   white-space: nowrap;
-  font-size: 34px;
+  font-size: var(--text-display, 34px);
   line-height: 1.1;
   font-weight: 600;
 }
 .tw-eyebrow,
 .tw-muted {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .tw-currency {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   font-variant-numeric: tabular-nums;
 }
 .tw-currency span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
   min-height: 30px;
-  padding: 2px 9px 2px 6px;
+  padding: var(--space-1, 2px) var(--space-5, 9px) var(--space-1, 2px) var(--space-3, 6px);
   border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 /* Pictures: one frame for every drawn thing; the tone of the frame tells rarity and danger. */
@@ -76,7 +76,7 @@
   flex: none;
   width: 46px;
   height: 46px;
-  padding: 5px;
+  padding: var(--space-3, 5px);
   border: 1px solid #33403a;
   border-radius: 11px;
   background: #151c19;
@@ -89,13 +89,13 @@
 .tw-pic.tw-small {
   width: 34px;
   height: 34px;
-  padding: 4px;
+  padding: var(--space-2, 4px);
   border-radius: 9px;
 }
 .tw-pic.tw-big {
   width: clamp(68px, 12vh, 108px);
   height: clamp(68px, 12vh, 108px);
-  padding: 10px;
+  padding: var(--space-5, 10px);
   border-width: 2px;
   border-radius: 20px;
   background: var(--tower-stone);
@@ -134,7 +134,7 @@
   bottom: -6px;
   width: 20px;
   height: 20px;
-  padding: 2px;
+  padding: var(--space-1, 2px);
   border-radius: 50%;
   background: var(--surface);
 }
@@ -157,19 +157,19 @@
 
 /* Progress: ten floors of the flight in a climb, three flights of the best climb at the foot. */
 .tw-progress {
-  margin: 8px 0;
+  margin: var(--space-4, 8px) 0;
 }
 .tw-steps {
   display: grid;
   grid-template-columns: repeat(var(--steps, 10), minmax(0, 1fr));
   align-items: end;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 .tw-step {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: var(--space-2, 3px);
   min-width: 0;
 }
 .tw-step i {
@@ -219,16 +219,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2px 12px;
-  margin-top: 6px;
+  gap: var(--space-1, 2px) var(--space-6, 12px);
+  margin-top: var(--space-3, 6px);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.3;
 }
 .tw-caption span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 .tw-caption .tw-ico {
   width: 15px;
@@ -238,18 +238,18 @@
 .tw-flights {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .tw-flight {
   flex: 1 1 0;
   min-width: min-content;
   display: grid;
-  gap: 4px;
-  padding: 7px 8px;
+  gap: var(--space-2, 4px);
+  padding: var(--space-4, 7px) var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.25;
 }
 .tw-flight-name {
@@ -281,8 +281,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  font-size: 15px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
+  font-size: var(--text-small, 15px);
   font-variant-numeric: tabular-nums;
 }
 .tw-hp {
@@ -292,12 +292,12 @@
 .tw-hp-line {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-3, 5px);
 }
 .tw-track {
   height: 6px;
   overflow: hidden;
-  margin-top: 5px;
+  margin-top: var(--space-3, 5px);
   border-radius: 3px;
   background: var(--line);
 }
@@ -316,12 +316,12 @@
 .tw-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
+  gap: var(--space-2, 4px) var(--space-5, 10px);
 }
 .tw-stat {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   max-width: 100%;
   white-space: nowrap;
 }
@@ -330,7 +330,7 @@
 .tw-field {
   display: flex;
   flex-direction: column;
-  padding-bottom: 4px;
+  padding-bottom: var(--space-2, 4px);
 }
 .tw-scene {
   position: relative;
@@ -344,7 +344,7 @@
   border: 1px solid var(--tower-stone);
   border-radius: 14px;
   background: linear-gradient(180deg, var(--tower-wash) 0%, var(--tower-wash) 55%, #121614 100%);
-  padding: 14px 14px 16px;
+  padding: var(--space-7, 14px) var(--space-7, 14px) var(--space-8, 16px);
   overflow: hidden;
 }
 .tw-scene > * {
@@ -361,16 +361,16 @@
   display: block;
 }
 .tw-scene h1 {
-  margin: 8px 0 6px;
-  font-size: 25px;
+  margin: var(--space-4, 8px) 0 var(--space-3, 6px);
+  font-size: var(--text-display, 25px);
   line-height: 1.15;
   font-weight: 600;
   overflow-wrap: break-word;
 }
 .tw-scene p {
-  margin: 6px 0;
+  margin: var(--space-3, 6px) 0;
   max-width: 35ch;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.45;
   color: var(--ink-2);
 }
@@ -390,62 +390,62 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 44px;
-  margin-bottom: 8px;
-  font-size: 22px;
+  margin-bottom: var(--space-4, 8px);
+  font-size: var(--text-title, 22px);
   font-weight: 600;
 }
 .tw-enemy-hp {
   width: min(100%, 240px);
-  margin: 6px auto;
-  font-size: 15px;
+  margin: var(--space-3, 6px) auto;
+  font-size: var(--text-small, 15px);
 }
 .tw-enemy-hp .tw-hp-line {
   justify-content: center;
 }
 .tw-turn {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 .tw-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
-  margin: 4px 0;
+  gap: var(--space-3, 5px);
+  margin: var(--space-2, 4px) 0;
 }
 .tw-chip {
-  padding: 3px 9px;
+  padding: var(--space-2, 3px) var(--space-5, 9px);
   border: 1px solid var(--tower-stone);
   border-radius: 12px;
   background: #141a18;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink);
 }
 .tw-preview {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 9px 0 0;
-  font-size: 15px;
+  gap: var(--space-3, 6px);
+  margin-top: var(--space-4, 8px);
+  padding: var(--space-5, 9px) 0 0;
+  font-size: var(--text-small, 15px);
   line-height: 1.4;
 }
 
 /* Cards: a picture, a title and its lines, a price on the right. */
 .tw-actions {
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .tw-action-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 .tw-choices {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 /* The text keeps its words whole and takes the rest of the row; a price that would leave it
    less than 120 px drops under it, to the right edge. */
@@ -454,16 +454,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   width: 100%;
   min-height: 58px;
-  padding: 8px 11px 8px 8px;
+  padding: var(--space-4, 8px) var(--space-6, 11px) var(--space-4, 8px) var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: 12px;
   color: var(--ink);
   background: var(--surface-2);
   text-align: left;
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   line-height: 1.25;
 }
 button.tw-card {
@@ -481,8 +481,8 @@ button.tw-card {
 .tw-card small,
 .g-btn .g-sub {
   display: block;
-  margin-top: 3px;
-  font-size: 15px;
+  margin-top: var(--space-2, 3px);
+  font-size: var(--text-small, 15px);
   font-weight: 400;
   line-height: 1.35;
   color: var(--ink-2);
@@ -535,20 +535,20 @@ button.tw-card:hover:not(:disabled) {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2, 4px);
   max-width: 100%;
   margin-left: auto;
   white-space: nowrap;
-  padding: 4px 8px 4px 6px;
+  padding: var(--space-2, 4px) var(--space-4, 8px) var(--space-2, 4px) var(--space-3, 6px);
   border: 1px solid #46564f;
   border-radius: 14px;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
 .tw-price.tw-full {
-  padding: 4px 8px;
+  padding: var(--space-2, 4px) var(--space-4, 8px);
   border-color: transparent;
   color: var(--tower-tint);
   font-weight: 400;
@@ -557,7 +557,7 @@ button.tw-card:hover:not(:disabled) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  gap: var(--space-2, 4px) var(--space-4, 8px);
 }
 .tw-card small.tw-level {
   display: flex;
@@ -565,7 +565,7 @@ button.tw-card:hover:not(:disabled) {
 }
 .tw-pips {
   display: inline-flex;
-  gap: 3px;
+  gap: var(--space-2, 3px);
 }
 .tw-pips i {
   width: 9px;
@@ -582,8 +582,8 @@ button.tw-card:hover:not(:disabled) {
   align-items: center;
   align-self: start;
   justify-self: start;
-  gap: 6px;
-  padding: 5px 12px 5px 8px;
+  gap: var(--space-3, 6px);
+  padding: var(--space-3, 5px) var(--space-6, 12px) var(--space-3, 5px) var(--space-4, 8px);
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface-2);
@@ -601,8 +601,8 @@ button:focus-visible {
 .tw-hand .tw-card {
   flex-wrap: nowrap;
   min-height: 66px;
-  padding: 7px;
-  gap: 7px;
+  padding: var(--space-4, 7px);
+  gap: var(--space-4, 7px);
 }
 .tw-hand .tw-card-text {
   flex-basis: 0;
@@ -610,17 +610,17 @@ button:focus-visible {
 .tw-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 .tw-nav button {
   flex: 1 1 0;
   min-width: min-content;
   min-height: 44px;
-  padding: 5px 2px;
+  padding: var(--space-3, 5px) var(--space-1, 2px);
   border: 0;
   border-radius: 8px;
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   color: var(--ink-2);
 }
 .tw-nav button:hover {
@@ -631,8 +631,8 @@ button:focus-visible {
 }
 .tw-side h2,
 .tw-sheet h2 {
-  margin: 18px 0 10px;
-  font-size: 18px;
+  margin: var(--space-9, 18px) 0 var(--space-5, 10px);
+  font-size: var(--text-subtitle, 18px);
 }
 .tw-side h2:first-child,
 .tw-sheet h2:first-child {
@@ -642,29 +642,29 @@ button:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.5;
   color: var(--ink-2);
 }
 .tw-log li {
   border-bottom: 1px solid var(--line);
-  padding: 8px 0;
+  padding: var(--space-4, 8px) 0;
 }
 .tw-relic-list {
   display: grid;
-  gap: 7px;
+  gap: var(--space-4, 7px);
 }
 .tw-relic {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-5, 9px);
   min-height: 46px;
-  padding: 5px 9px 5px 6px;
+  padding: var(--space-3, 5px) var(--space-5, 9px) var(--space-3, 5px) var(--space-3, 6px);
   background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.25;
   text-align: left;
 }
@@ -675,12 +675,12 @@ button:focus-visible {
 .tw-sheet {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 9px;
-  font-size: 16px;
+  gap: var(--space-5, 9px);
+  font-size: var(--text-body, 16px);
 }
 .tw-sheet p {
-  margin: 4px 0 10px;
-  font-size: 15px;
+  margin: var(--space-2, 4px) 0 var(--space-5, 10px);
+  font-size: var(--text-small, 15px);
   line-height: 1.45;
   color: var(--ink-2);
 }
@@ -688,20 +688,20 @@ button:focus-visible {
 .tw-selects {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .tw-selection {
   flex: 1 1 0;
   min-width: min-content;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-4, 8px);
   min-height: 52px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 7px 8px;
+  padding: var(--space-4, 7px) var(--space-4, 8px);
   background: var(--surface-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   line-height: 1.25;
   text-align: left;
   color: var(--ink);
@@ -712,14 +712,14 @@ button:focus-visible {
 }
 .tw-subtitle {
   display: block;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   color: var(--ink-2);
-  margin-bottom: 2px;
+  margin-bottom: var(--space-1, 2px);
 }
 .tw-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 .tw-sheet .g-btn {
   flex-shrink: 0;
@@ -739,7 +739,7 @@ button:focus-visible {
     display: block;
     grid-area: side;
     overflow: auto;
-    padding: 12px 16px 20px;
+    padding: var(--space-6, 12px) var(--space-8, 16px) var(--space-10, 20px);
     border-left: 1px solid var(--line);
   }
   .tw-doors {
@@ -761,10 +761,10 @@ button:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tw-scene h1 {
-    font-size: 30px;
+    font-size: var(--text-display, 30px);
   }
   .tw-steps {
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
   .tw-step i {
     height: 10px;
@@ -781,11 +781,11 @@ button:focus-visible {
 }
 @media (max-height: 660px) {
   .tw-scene {
-    padding: 8px;
+    padding: var(--space-4, 8px);
   }
   .tw-scene h1 {
-    font-size: 21px;
-    margin: 4px 0;
+    font-size: var(--text-title, 21px);
+    margin: var(--space-2, 4px) 0;
   }
   .tw-art {
     height: 70px;
@@ -793,21 +793,21 @@ button:focus-visible {
   .tw-pic.tw-big {
     width: 64px;
     height: 64px;
-    padding: 7px;
+    padding: var(--space-4, 7px);
   }
   .tw-intent {
     min-height: 36px;
-    margin-bottom: 4px;
-    font-size: 19px;
+    margin-bottom: var(--space-2, 4px);
+    font-size: var(--text-subtitle, 19px);
   }
   .tw-actions {
     max-height: 48vh;
   }
   .tw-progress {
-    margin: 5px 0;
+    margin: var(--space-3, 5px) 0;
   }
   .tw-caption {
-    margin-top: 3px;
+    margin-top: var(--space-2, 3px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -829,7 +829,7 @@ button:focus-visible {
 .tw-has-world .tw-scene {
   min-height: 0;
   flex: none;
-  padding-top: 12px;
+  padding-top: var(--space-6, 12px);
 }
 
 .tw-has-world .tw-scene > .tw-art,

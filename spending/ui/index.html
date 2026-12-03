@@ -12,21 +12,21 @@
   .cols {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-    gap: 16px;
+    gap: var(--space-8, 16px);
     align-items: start;
   }
 
   .col {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-8, 16px);
     min-width: 0;
   }
 
   .month {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-2, 4px);
   }
 
   .month h2 {
@@ -35,7 +35,7 @@
   }
 
   .big {
-    font-size: 26px;
+    font-size: var(--text-display, 26px);
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -64,9 +64,9 @@
   .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: var(--space-2, 4px) var(--space-8, 16px);
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .stats b {
@@ -78,7 +78,7 @@
      that does not fit beside it goes to a second line instead of squeezing the name. */
   .list > * {
     flex-wrap: wrap;
-    gap: 4px 12px;
+    gap: var(--space-2, 4px) var(--space-6, 12px);
   }
 
   .list > * > .grow,
@@ -98,14 +98,14 @@
   .list > * > .acts {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-4, 8px);
     flex: none;
     max-width: 100%;
   }
 
   .budget-top {
     flex-wrap: wrap;
-    gap: 2px 10px;
+    gap: var(--space-1, 2px) var(--space-5, 10px);
   }
 
   .budget-top .big {
@@ -118,14 +118,14 @@
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch !important;
-    gap: 6px !important;
+    gap: var(--space-3, 6px) !important;
   }
 
   .cat .top {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 2px 8px;
+    gap: var(--space-1, 2px) var(--space-4, 8px);
   }
 
   .cat .name {
@@ -141,7 +141,7 @@
 
   .cat .share {
     color: var(--ink-3);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     min-width: 36px;
     text-align: right;
     white-space: nowrap;
@@ -183,27 +183,27 @@
 
   .chart text {
     fill: var(--ink-3);
-    font-size: 11px;
+    font-size: var(--text-caption, 11px);
   }
 
   .tip {
     position: absolute;
     top: 0;
     transform: translate(-50%, -110%);
-    padding: 6px 10px;
+    padding: var(--space-3, 6px) var(--space-5, 10px);
     border-radius: var(--radius-s);
     background: var(--surface-2);
     border: 1px solid var(--line);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     white-space: nowrap;
     pointer-events: none;
   }
 
   .legend {
     display: flex;
-    gap: 16px;
+    gap: var(--space-8, 16px);
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   .legend .dash {
@@ -211,22 +211,22 @@
     width: 16px;
     border-top: 1.5px dashed var(--ink-3);
     vertical-align: middle;
-    margin-right: 6px;
+    margin-right: var(--space-3, 6px);
   }
 
   .op .what {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: var(--space-2, 3px);
   }
 
   .op .meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: var(--space-2, 4px) var(--space-4, 8px);
     color: var(--ink-2);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   .op .sum {
@@ -255,19 +255,19 @@
 
   .tag {
     display: inline-block;
-    padding: 1px 8px;
+    padding: 1px var(--space-4, 8px);
     border-radius: 999px;
     background: var(--surface-2);
     color: var(--ink-2);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   .day-head {
     display: flex;
     justify-content: space-between;
     color: var(--ink-2);
-    font-size: 13px;
-    padding: 0 4px;
+    font-size: var(--text-small, 13px);
+    padding: 0 var(--space-2, 4px);
   }
 
   .search {
@@ -291,11 +291,11 @@
 
   .scroll-chips {
     display: flex;
-    gap: 8px;
+    gap: var(--space-4, 8px);
     overflow-x: auto;
     scrollbar-width: none;
-    margin: 0 -16px;
-    padding: 0 16px;
+    margin: 0 calc(-1 * var(--space-8, 16px));
+    padding: 0 var(--space-8, 16px);
   }
 
   .scroll-chips::-webkit-scrollbar {
@@ -309,15 +309,15 @@
   .pair {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .raw-text {
-    padding: 10px 12px;
+    padding: var(--space-5, 10px) var(--space-6, 12px);
     border-radius: var(--radius-s);
     background: var(--surface-2);
     color: var(--ink-2);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     line-height: 1.4;
     word-break: break-word;
   }
@@ -325,13 +325,13 @@
   .settings-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 12px 16px;
+    gap: var(--space-6, 12px) var(--space-8, 16px);
   }
 
   .toggle {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 44px;
   }
 
@@ -350,27 +350,27 @@
   .lines {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-3, 6px);
     margin: 0;
-    padding-left: 18px;
+    padding-left: var(--space-9, 18px);
   }
 
   .sheet h3 {
-    margin-bottom: 4px;
+    margin-bottom: var(--space-2, 4px);
   }
 
   .sheet .field + .field, .sheet .field + .toggle, .sheet .toggle + .field {
-    margin-top: 10px;
+    margin-top: var(--space-5, 10px);
   }
 
   .note {
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   @media (max-width: 360px) {
     .big {
-      font-size: 22px;
+      font-size: var(--text-title, 22px);
     }
   }
 </style>
@@ -622,8 +622,8 @@
     return h('div', { class: 'section' },
       h('h2', {}, 'Разбор: ' + review.label.toLowerCase()),
       card('', h('ul', { class: 'lines', 'data-raw': '' }, ...review.lines.map(line => h('li', {}, line))),
-        review.sleep && h('p', { class: 'small muted', style: 'margin-top: 10px', 'data-raw': '' }, review.sleep),
-        h('p', { class: 'note', style: 'margin-top: 8px' }, review.via === 'code' ? 'Посчитано кодом, без модели. Это наблюдения, а не советы.' : 'Цифры посчитаны кодом, слова — моделью. Это наблюдения, а не советы.')));
+        review.sleep && h('p', { class: 'small muted', style: 'margin-top: var(--space-5, 10px)', 'data-raw': '' }, review.sleep),
+        h('p', { class: 'note', style: 'margin-top: var(--space-4, 8px)' }, review.via === 'code' ? 'Посчитано кодом, без модели. Это наблюдения, а не советы.' : 'Цифры посчитаны кодом, слова — моделью. Это наблюдения, а не советы.')));
   }
 
   function importCard(o) {
@@ -673,7 +673,7 @@
     close = ui.sheet([
       h('h3', {}, 'Бюджет: ' + o.period.label.toLowerCase()),
       h('label', { class: 'field' }, h('span', {}, 'Сумма на месяц'), total),
-      h('p', { class: 'small muted', style: 'margin-top: 8px' }, 'Сохранится как бюджет каждого месяца. Лимиты категорий, пороги предупреждений и день начала месяца — во вкладке «Настройки».'),
+      h('p', { class: 'small muted', style: 'margin-top: var(--space-4, 8px)' }, 'Сохранится как бюджет каждого месяца. Лимиты категорий, пороги предупреждений и день начала месяца — во вкладке «Настройки».'),
       h('div', { class: 'actions' },
         h('button', { class: 'btn', onclick: async () => {
           try {
@@ -784,18 +784,18 @@
     const amount = h('input', { class: 'input', inputMode: 'decimal', value: String(tx.amount).replace('.', ',') });
     const counts = ['purchase', 'hold', 'fee', 'refund', 'transfer_out'].indexOf(tx.type) >= 0;
     close = ui.sheet([...head,
-      counts && h('label', { class: 'field', style: 'margin-top: 12px' }, h('span', {}, 'Категория'), category),
+      counts && h('label', { class: 'field', style: 'margin-top: var(--space-6, 12px)' }, h('span', {}, 'Категория'), category),
       counts && tx.merchantKey && h('label', { class: 'toggle' }, h('span', { class: 'small' }, 'И для всех покупок в этом магазине' + (tx.sameShop > 1 ? ' (' + tx.sameShop + ')' : '')), forAll),
       h('label', { class: 'field' }, h('span', {}, 'Сумма, ' + (SIGNS[tx.currency] || tx.currency)), amount),
-      tx.repeats.length ? h('div', { class: 'section', style: 'margin-top: 12px' },
+      tx.repeats.length ? h('div', { class: 'section', style: 'margin-top: var(--space-6, 12px)' },
         h('div', { class: 'small muted' }, 'Склеено как одна операция — пришло ещё из:'),
         h('div', { class: 'list' }, ...tx.repeats.map(rep => h('div', {},
           h('span', { class: 'src', 'data-icon': SOURCE_ICON[rep.source] || 'bell' }),
           h('span', { class: 'grow small', 'data-raw': '' }, (rep.sender || '') + ' · ' + clock(rep.at)),
           h('button', { class: 'btn small', onclick: async () => { await call('split', rep.id).catch(fail); done(); } }, 'Это отдельная покупка'))))) : null,
       tx.repeatOf && h('p', { class: 'small muted' }, 'Это повтор операции «' + tx.repeatOf.name + '» — в суммах не участвует.',
-        h('button', { class: 'btn small', style: 'margin-left: 8px', onclick: async () => { await call('split', tx.id).catch(fail); done(); } }, 'Разделить')),
-      h('div', { class: 'pair', style: 'margin-top: 12px' },
+        h('button', { class: 'btn small', style: 'margin-left: var(--space-4, 8px)', onclick: async () => { await call('split', tx.id).catch(fail); done(); } }, 'Разделить')),
+      h('div', { class: 'pair', style: 'margin-top: var(--space-6, 12px)' },
         counts && h('button', { class: 'btn soft small', onclick: async () => { await call('setExcluded', tx.id, !tx.excluded).catch(fail); done(); } },
           tx.excluded ? 'Это трата' : 'Это не трата'),
         h('button', { class: 'btn soft small', onclick: async () => { await call('setInternal', tx.id, !tx.internal).catch(fail); done(); } },
@@ -869,7 +869,7 @@
       h('p', { class: 'small muted' }, PERIOD_ONCE[sub.period] + (sub.next ? ' · следующее списание ' + dateText(sub.next) : '') + ' · в год ' + money(sub.yearly, sub.currency, false)),
       h('label', { class: 'toggle' }, h('span', {}, 'Напоминать за ' + (state.remindDays || 2) + ' ' + plural(state.remindDays || 2, 'день', 'дня', 'дней')), remind),
       h('label', { class: 'field' }, h('span', {}, 'Как отменить'), how),
-      h('button', { class: 'btn small soft', style: 'margin-top: 8px', onclick: async () => {
+      h('button', { class: 'btn small soft', style: 'margin-top: var(--space-4, 8px)', onclick: async () => {
         close();
         await axiko.native('agent.newThread', 'axiko');
         await axiko.native('ui.chat', true, 'axiko');
@@ -877,7 +877,7 @@
           '), и запиши короткий способ (ссылку или шаги) инструментом spending, action cancel_how, id ' + sub.id + '.');
       } }, 'Найти, как отменить'),
       h('label', { class: 'field' }, h('span', {}, 'Приложение (пакет) — чтобы в напоминании было, сколько раз вы его открывали'), pkg),
-      h('div', { class: 'pair', style: 'margin-top: 12px' },
+      h('div', { class: 'pair', style: 'margin-top: var(--space-6, 12px)' },
         h('button', { class: 'btn small', onclick: async () => {
           if (!(await ui.confirm('Отметить, что подписка «' + sub.merchant + '» отменена?', 'Отменена'))) return;
           await call('cancelSub', sub.id).catch(fail);

@@ -1,12 +1,12 @@
 /* The field of «Сад»; the frame (bar, sheets, buttons) is engine/game.css. No shadows. */
 .gd-sub {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .gd-banner {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .gd-banner:empty {
@@ -16,13 +16,13 @@
 .gd-ban {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-height: 44px;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .gd-ban.pollen {
@@ -37,7 +37,7 @@
 /* A banner with a button: the text is never narrower than its longest word, the button goes under it when both do not fit. */
 .gd-ban:has(> .grow) {
   flex-wrap: wrap;
-  gap: 6px 10px;
+  gap: var(--space-3, 6px) var(--space-5, 10px);
 }
 
 .gd-ban .grow {
@@ -62,22 +62,22 @@
 .gd-orders {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   width: 100%;
   min-height: 48px;
-  margin: 10px 0;
-  padding: 10px 14px;
+  margin: var(--space-5, 10px) 0;
+  padding: var(--space-5, 10px) var(--space-7, 14px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: left;
 }
 
 .gd-orders-h {
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -86,13 +86,13 @@
 .gd-orders-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: var(--space-3, 6px) var(--space-7, 14px);
 }
 
 .gd-order-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-width: 0;
   line-height: 1.2;
 }
@@ -109,18 +109,18 @@
 .gd-orderlist {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .gd-orderrow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
+  gap: var(--space-6, 12px);
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .gd-orderrow.wait {
@@ -144,7 +144,7 @@
   flex: none;
   width: 46px;
   height: 46px;
-  padding: 3px;
+  padding: var(--space-2, 3px);
   border-radius: 10px;
   border: 1px solid var(--line);
   background: #141414;
@@ -194,8 +194,8 @@
 .gd-beds {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding-bottom: 12px;
+  gap: var(--space-4, 8px);
+  padding-bottom: var(--space-6, 12px);
 }
 
 .gd-bed {
@@ -205,7 +205,7 @@
   align-items: center;
   justify-content: flex-start;
   min-height: 132px;
-  padding: 6px 4px 8px;
+  padding: var(--space-3, 6px) var(--space-2, 4px) var(--space-4, 8px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -270,8 +270,8 @@
 }
 
 .gd-label {
-  margin-top: 4px;
-  font-size: 15px;
+  margin-top: var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   line-height: 1.2;
   text-align: center;
   pointer-events: none;
@@ -280,7 +280,7 @@
 .gd-marks {
   min-height: 16px;
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   line-height: 1.2;
   text-align: center;
   pointer-events: none;
@@ -308,7 +308,7 @@
 .gd-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .g-app[data-layout="mid"] .gd-nav {
@@ -319,10 +319,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   min-height: 48px;
-  padding: 6px 4px;
-  font-size: 15px;
+  padding: var(--space-3, 6px) var(--space-2, 4px);
+  font-size: var(--text-small, 15px);
   line-height: 1.15;
 }
 
@@ -330,15 +330,15 @@
 .gd-up {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   width: 100%;
   min-height: 56px;
-  padding: 8px 12px;
+  padding: var(--space-4, 8px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   text-align: left;
 }
 
@@ -370,7 +370,7 @@
 /* An upgrade: the price stays whole and goes under the text when the text would turn into a narrow column. */
 .gd-up {
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: var(--space-3, 6px) var(--space-6, 12px);
 }
 
 .gd-up .grow {
@@ -382,24 +382,24 @@
 .gd-sheetart {
   display: flex;
   justify-content: center;
-  margin: 4px 0 8px;
+  margin: var(--space-2, 4px) 0 var(--space-4, 8px);
 }
 
 .gd-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--space-3, 6px);
+  margin-bottom: var(--space-5, 10px);
 }
 
 .gd-tab {
   min-height: 44px;
-  padding: 6px 12px;
+  padding: var(--space-3, 6px) var(--space-6, 12px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .gd-tab.on {
@@ -408,15 +408,15 @@
 }
 
 .gd-group {
-  margin: 12px 0 6px;
-  font-size: 15px;
+  margin: var(--space-6, 12px) 0 var(--space-3, 6px);
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
 .gd-cells {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .gd-cell {
@@ -435,7 +435,7 @@
 
 .gd-q {
   color: var(--ink-3);
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
 }
 
 .gd-q.big {
@@ -444,9 +444,9 @@
 
 .gd-famline {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  margin-top: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
 }
 
 .gd-famline .grow {
@@ -456,18 +456,18 @@
 .gd-trows {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .gd-trow {
-  padding: 8px 10px;
+  padding: var(--space-4, 8px) var(--space-5, 10px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
 }
 
 .gd-tt {
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
@@ -476,7 +476,7 @@
   width:100%;
   min-width:0;
   flex:none;
-  margin-bottom:12px;
+  margin-bottom:var(--space-6, 12px);
 }
 
 .gd-world .g-scene {
@@ -487,8 +487,8 @@
 }
 
 .gd-world-note {
-  padding:9px 4px 2px;
+  padding:var(--space-5, 9px) var(--space-2, 4px) var(--space-1, 2px);
   color:var(--muted,#b4b5ac);
-  font-size:12px;
+  font-size:var(--text-caption, 12px);
   line-height:1.45;
 }

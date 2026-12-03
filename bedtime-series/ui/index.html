@@ -19,27 +19,27 @@
   }
 
   h2 {
-    font-size: 17px;
+    font-size: var(--text-body, 17px);
     margin: 0;
   }
 
   .season-title {
-    font-size: 24px;
+    font-size: var(--text-title, 24px);
     font-weight: 600;
     line-height: 1.2;
   }
 
   .episode-line {
-    font-size: 18px;
+    font-size: var(--text-subtitle, 18px);
     color: var(--ink-2);
-    margin-top: 6px;
+    margin-top: var(--space-3, 6px);
     line-height: 1.35;
   }
 
   .sub-line {
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     color: var(--ink-3);
-    margin-top: 6px;
+    margin-top: var(--space-3, 6px);
   }
 
   .episode-art {
@@ -47,7 +47,7 @@
     width: 100%;
     max-width: 220px;
     aspect-ratio: 1;
-    margin-top: 12px;
+    margin-top: var(--space-6, 12px);
     border: 1px solid var(--line);
     border-radius: 12px;
   }
@@ -62,8 +62,8 @@
 
   .actions {
     display: grid;
-    gap: 8px;
-    margin-top: 16px;
+    gap: var(--space-4, 8px);
+    margin-top: var(--space-8, 16px);
   }
 
   .actions .btn {
@@ -72,10 +72,10 @@
 
   .note {
     display: flex;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     align-items: flex-start;
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     line-height: 1.35;
   }
 
@@ -87,16 +87,16 @@
   }
 
   .note .btn {
-    margin-top: 8px;
+    margin-top: var(--space-4, 8px);
   }
 
   .writing {
     display: flex;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     align-items: center;
     color: var(--ink-2);
-    font-size: 14px;
-    margin-top: 12px;
+    font-size: var(--text-small, 14px);
+    margin-top: var(--space-6, 12px);
   }
 
   /* The title keeps whole words; the two buttons stay together and go under it when they do not fit beside. */
@@ -114,14 +114,14 @@
   .season-row .acts {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     flex: none;
   }
 
   .form-label {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-3);
-    margin: 14px 0 6px;
+    margin: var(--space-7, 14px) 0 var(--space-3, 6px);
   }
 
   /* The night light: an almost black screen, one dim line, dim buttons. */
@@ -137,15 +137,15 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--space-11, 24px);
     min-height: calc(100vh - 120px);
-    padding: 8px 0 24px;
+    padding: var(--space-4, 8px) 0 var(--space-11, 24px);
   }
 
   .night-line {
     color: var(--ink-3);
     opacity: .7;
-    font-size: 17px;
+    font-size: var(--text-body, 17px);
     line-height: 1.45;
     text-align: center;
     margin-top: 18vh;
@@ -155,14 +155,14 @@
   .night-phase {
     color: var(--ink-3);
     opacity: .55;
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     text-align: center;
-    margin-top: 10px;
+    margin-top: var(--space-5, 10px);
   }
 
   .level {
     height: 3px;
-    margin: 14px auto 0;
+    margin: var(--space-7, 14px) auto 0;
     width: 60%;
     border-radius: 2px;
     background: rgba(255, 255, 255, .06);
@@ -180,7 +180,7 @@
   .night-buttons {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: var(--space-5, 10px);
     opacity: .5;
   }
 
@@ -194,24 +194,24 @@
   .night-buttons .talk {
     grid-column: 1 / -1;
     min-height: 88px;
-    font-size: 18px;
+    font-size: var(--text-subtitle, 18px);
   }
 
   .set-group {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-3);
-    margin-top: 14px;
+    margin-top: var(--space-7, 14px);
   }
 
   .set-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 52px;
   }
 
   .set-row .grow {
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     line-height: 1.3;
   }
 
@@ -228,20 +228,20 @@
 
   .set-stack {
     display: grid;
-    gap: 6px;
-    padding: 8px 0;
+    gap: var(--space-3, 6px);
+    padding: var(--space-4, 8px) 0;
   }
 
   .set-stack > span {
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .check-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     min-height: 44px;
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .sheet-scroll {
@@ -250,7 +250,7 @@
   }
 
   .recap {
-    padding: 10px 0;
+    padding: var(--space-5, 10px) 0;
     border-top: 1px solid var(--line);
   }
 
@@ -260,22 +260,22 @@
 
   .recap-text {
     color: var(--ink-2);
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
     line-height: 1.45;
-    margin-top: 4px;
+    margin-top: var(--space-2, 4px);
     white-space: pre-line;
   }
 
   .detail-row {
-    padding: 8px 0;
+    padding: var(--space-4, 8px) 0;
     border-top: 1px solid var(--line);
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
   }
 
   .log-row {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-2);
-    padding: 6px 0;
+    padding: var(--space-3, 6px) 0;
     border-top: 1px solid var(--line);
   }
 
@@ -295,7 +295,7 @@
     .night-buttons .talk {
       grid-column: auto;
       min-height: 64px;
-      font-size: 16px;
+      font-size: var(--text-body, 16px);
     }
   }
 </style>

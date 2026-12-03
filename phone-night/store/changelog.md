@@ -1,5 +1,9 @@
 # The Secret Life of the Phone: what’s new
 
+## 0.2.1 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.2.0 — 2026-12-03
 
 - The report now works on any Android phone. The module samples the battery level and charging itself during the night window (every 30 minutes by default, a setting) and reads Android’s usage journal for screen switches, apps in front and foreground services; Shizuku data stays as a richer extra.

@@ -21,35 +21,35 @@
   #genres .chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
 
   h2 {
-    font-size: 17px;
+    font-size: var(--text-body, 17px);
     margin: 0;
   }
 
   .plot-title {
-    font-size: 20px;
+    font-size: var(--text-subtitle, 20px);
     font-weight: 600;
     line-height: 1.25;
   }
 
   .plot-line {
     color: var(--ink-2);
-    margin-top: 4px;
+    margin-top: var(--space-2, 4px);
   }
 
   .card .btn.wide {
-    margin-top: 14px;
+    margin-top: var(--space-7, 14px);
   }
 
   .note {
     display: flex;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     align-items: flex-start;
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     line-height: 1.35;
   }
 
@@ -61,11 +61,11 @@
 
   .writing {
     display: flex;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     align-items: center;
     color: var(--ink-2);
-    font-size: 14px;
-    margin-top: 10px;
+    font-size: var(--text-small, 14px);
+    margin-top: var(--space-5, 10px);
   }
 
   .plot-row {
@@ -87,7 +87,7 @@
   .plot-row .acts {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     flex: none;
   }
 
@@ -95,19 +95,19 @@
   .play {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-8, 16px);
     min-height: calc(100vh - 140px);
   }
 
   .chapter-line {
     color: var(--ink-3);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
   }
 
   .narrator {
     flex: 1;
     margin: 0;
-    font-size: clamp(20px, 5.4vw, 28px);
+    font-size: clamp(var(--text-subtitle, 20px), 5.4vw, var(--text-display, 28px));
     line-height: 1.4;
     color: var(--ink);
     overflow-wrap: anywhere;
@@ -115,16 +115,16 @@
 
   .heard {
     color: var(--ink-2);
-    font-size: 15px;
+    font-size: var(--text-small, 15px);
     min-height: 20px;
   }
 
   .status {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .level {
@@ -146,14 +146,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: var(--space-6, 12px);
     width: 100%;
     min-height: 112px;
     border: 0;
     border-radius: var(--radius);
     background: var(--accent);
     color: var(--accent-ink);
-    font-size: 22px;
+    font-size: var(--text-title, 22px);
     font-weight: 600;
     touch-action: none;
     user-select: none;
@@ -178,14 +178,14 @@
   .controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .controls .btn {
     flex: 1 1 calc((100% - 16px) / 3);
     max-width: 100%;
     min-height: 52px;
-    padding: 0 8px;
+    padding: 0 var(--space-4, 8px);
   }
 
   .typed .icon-btn {
@@ -195,14 +195,14 @@
 
   .info {
     color: var(--ink-3);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     line-height: 1.4;
   }
 
   .set-group {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-3);
-    margin-top: 12px;
+    margin-top: var(--space-6, 12px);
   }
 
   /* The label keeps whole words; a field that does not fit beside it goes under, to the right. */
@@ -211,7 +211,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px 12px;
+    gap: var(--space-3, 6px) var(--space-6, 12px);
     min-height: 52px;
   }
 
@@ -219,7 +219,7 @@
     flex: 1 1 8em;
     min-width: auto;
     max-width: 100%;
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
     line-height: 1.3;
   }
 
@@ -235,9 +235,9 @@
   }
 
   .log-row {
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     color: var(--ink-2);
-    padding: 6px 0;
+    padding: var(--space-3, 6px) 0;
     border-top: 1px solid var(--line);
   }
 

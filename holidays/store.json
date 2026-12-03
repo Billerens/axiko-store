@@ -1,7 +1,7 @@
 {
   "id": "holidays",
   "kind": "module",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "title": "Holidays: birthdays and dates",
   "summary": "Birthdays and anniversaries from your contacts plus dates you add yourself: a reminder ahead of time, a greeting draft from the model in your tone, and the message app opened with the text ready for you to send",
   "tags": [

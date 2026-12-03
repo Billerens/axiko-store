@@ -1,7 +1,7 @@
 .notes-agent-dialog {
   width: min(calc(100% - 24px), 480px);
   max-height: calc(100dvh - 24px);
-  padding: 20px;
+  padding: var(--space-10, 20px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -14,13 +14,13 @@
 
 .notes-agent-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-8, 16px);
 }
 
 .notes-agent-field {
   display: grid;
   min-width: 0;
-  gap: 6px;
+  gap: var(--space-3, 6px);
   color: var(--ink-2);
 }
 
@@ -45,5 +45,5 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }

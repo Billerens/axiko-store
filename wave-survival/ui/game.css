@@ -16,14 +16,14 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 .ws-top {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1, 2px);
 }
 
 .ws-shards {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 8px;
+  gap: 0 var(--space-4, 8px);
 }
 
 .ws-shards svg {
@@ -34,7 +34,7 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 
 .ws-unit {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--text-small, 15px);
 }
 
 .ws-controls {
@@ -44,7 +44,7 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 
 .ws-sub {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 /* The tabs share the row; a tab is never narrower than its word, the row wraps instead. */
@@ -54,8 +54,8 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 0;
+  gap: var(--space-3, 6px);
+  padding: var(--space-4, 8px) 0;
   background: var(--bg);
 }
 
@@ -63,13 +63,13 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
   flex: 1 1 0;
   min-width: min-content;
   min-height: 44px;
-  padding: 6px 4px;
+  padding: var(--space-3, 6px) var(--space-2, 4px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 600;
   line-height: 1.15;
 }
@@ -83,34 +83,34 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 .ws-body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding-bottom: 16px;
+  gap: var(--space-9, 18px);
+  padding-bottom: var(--space-8, 16px);
 }
 
 .ws-sec {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ws-h {
   margin: 0;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 600;
   letter-spacing: .02em;
   text-transform: uppercase;
 }
 
 .ws-t {
-  font-size: 16px;
+  font-size: var(--text-body, 16px);
   font-weight: 600;
   line-height: 1.25;
 }
 
 .ws-s {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   font-weight: 400;
   line-height: 1.3;
 }
@@ -158,14 +158,14 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 .ws-last-h {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
 }
 
 .ws-last {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px;
+  gap: var(--space-4, 8px);
+  padding: var(--space-7, 14px);
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -178,19 +178,19 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 .ws-unlock {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .ws-storm {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .ws-step {
   flex: none;
   width: 56px;
-  font-size: 24px;
+  font-size: var(--text-title, 24px);
 }
 
 .ws-storm-n {
@@ -198,7 +198,7 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
 }
 
 .ws-storm-t {
@@ -207,13 +207,13 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 
 .ws-rules {
   margin: 0;
-  padding-left: 22px;
+  padding-left: var(--space-11, 22px);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 .ws-rules li {
-  padding: 2px 0;
+  padding: var(--space-1, 2px) 0;
 }
 
 .ws-rules li.new {
@@ -223,7 +223,7 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 .ws-shops {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 /* The text keeps its words whole; a price that would leave it less than 140 px drops under it. */
@@ -231,9 +231,9 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   min-height: 64px;
-  padding: 8px;
+  padding: var(--space-4, 8px);
   border-radius: var(--radius-s);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -258,7 +258,7 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 /* the level of an upgrade as a thin bar under its text */
 .ws-pips {
   height: 4px;
-  margin-top: 6px;
+  margin-top: var(--space-3, 6px);
   border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
@@ -282,19 +282,19 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
   min-width: 76px;
   max-width: 100%;
   margin-left: auto;
-  padding: 6px 12px;
+  padding: var(--space-3, 6px) var(--space-6, 12px);
 }
 
 .ws-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-3, 6px);
 }
 
 .ws-li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   min-height: 40px;
 }
 
@@ -325,7 +325,7 @@ Dark base, neutral gray, no shadows; surfaces are told apart by colour and a one
 .ws-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 /* A button of a row is never narrower than its longest word (the engine's buttons cut what
@@ -375,8 +375,8 @@ body.ws-running {
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: calc(6px + env(safe-area-inset-top)) 12px 0;
+  gap: var(--space-2, 4px);
+  padding: calc(var(--space-3, 6px) + env(safe-area-inset-top)) var(--space-6, 12px) 0;
   pointer-events: none;
 }
 
@@ -398,13 +398,13 @@ body.ws-running {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 15px;
+  gap: var(--space-4, 8px);
+  font-size: var(--text-small, 15px);
   font-weight: 600;
 }
 
 .ws-clock {
-  font-size: 20px;
+  font-size: var(--text-subtitle, 20px);
   font-weight: 700;
 }
 
@@ -421,8 +421,8 @@ body.ws-running {
 .ws-boss {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin: 4px auto 0;
+  gap: var(--space-1, 2px);
+  margin: var(--space-2, 4px) auto 0;
   width: min(100%, 420px);
   text-align: center;
 }
@@ -432,7 +432,7 @@ body.ws-running {
 }
 
 .ws-boss-name {
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
   font-weight: 600;
 }
 
@@ -452,11 +452,11 @@ body.ws-running {
 
 .ws-fps {
   align-self: flex-start;
-  padding: 2px 6px;
+  padding: var(--space-1, 2px) var(--space-3, 6px);
   border-radius: 6px;
   background: rgba(0, 0, 0, .5);
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: var(--text-caption, 12px);
 }
 
 .ws-fps[hidden] {
@@ -500,7 +500,7 @@ body.ws-running .g-flash {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  padding: calc(var(--space-6, 12px) + env(safe-area-inset-top)) var(--space-8, 16px) calc(var(--space-8, 16px) + env(safe-area-inset-bottom));
   background: var(--ws-veil);
   overflow: auto;
 }
@@ -525,7 +525,7 @@ body.ws-running .g-flash {
 .ws-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-5, 10px);
   width: 100%;
   max-width: 520px;
 }
@@ -533,7 +533,7 @@ body.ws-running .g-flash {
 .ws-panel {
   max-height: 100%;
   overflow: auto;
-  padding: 16px;
+  padding: var(--space-8, 16px);
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -544,13 +544,13 @@ body.ws-running .g-flash {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--space-2, 4px) var(--space-6, 12px);
 }
 
 .ws-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 .ws-card {
@@ -558,10 +558,10 @@ body.ws-running .g-flash {
   overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-6, 12px);
   width: 100%;
   min-height: 88px;
-  padding: 10px 14px 10px 20px;
+  padding: var(--space-5, 10px) var(--space-7, 14px) var(--space-5, 10px) var(--space-10, 20px);
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -625,13 +625,13 @@ body.ws-running .g-flash {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0 8px;
+  gap: 0 var(--space-4, 8px);
 }
 
 .ws-card-name {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 17px;
+  font-size: var(--text-body, 17px);
   font-weight: 700;
   overflow-wrap: break-word;
 }
@@ -639,7 +639,7 @@ body.ws-running .g-flash {
 .ws-card-r {
   flex: none;
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: var(--text-small, 13px);
 }
 
 .ws-card.r1 .ws-card-r {
@@ -656,18 +656,18 @@ body.ws-running .g-flash {
 
 .ws-card-lvl {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
 }
 
 .ws-card-fx {
-  font-size: 14px;
+  font-size: var(--text-small, 14px);
   line-height: 1.3;
 }
 
 .ws-choice-btns .g-btn {
-  padding: 4px;
-  gap: 6px;
-  font-size: 13px;
+  padding: var(--space-2, 4px);
+  gap: var(--space-3, 6px);
+  font-size: var(--text-small, 13px);
 }
 
 /* On the narrow outer screen the three buttons under the cards go without icons. */
@@ -691,7 +691,7 @@ body.ws-running .g-flash {
 .ws-hp {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2, 4px);
 }
 
 .ws-hp .g-progress > i {
@@ -704,7 +704,7 @@ body.ws-running .g-flash {
 }
 
 .ws-result {
-  font-size: 28px;
+  font-size: var(--text-display, 28px);
   font-weight: 800;
 }
 
@@ -719,7 +719,7 @@ body.ws-running .g-flash {
 .ws-col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4, 8px);
 }
 
 /* Wide screens (the inner screen of the Fold): the cards in a row, the panel wider. */

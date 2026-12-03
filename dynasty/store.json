@@ -1,7 +1,7 @@
 {
   "id": "dynasty",
   "kind": "game",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "title": "Dynasty",
   "summary": "A ruler lives, grows rich and ages; his death is a change of generation, and the family tree gains a name",
   "tags": ["idle", "strategy"],

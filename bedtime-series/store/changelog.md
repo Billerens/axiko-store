@@ -1,5 +1,9 @@
 # Bedtime Series: what’s new
 
+## 0.1.6 — 2026-12-03
+
+- Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.
+
 ## 0.1.5 — 2026-12-03
 
 - Voice Adventure is now a required dependency: the Store installs it together with the series, because the series is told by its story engine.

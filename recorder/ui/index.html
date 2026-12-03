@@ -21,7 +21,7 @@
   .rec-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-8, 16px);
     align-items: start;
   }
 
@@ -33,15 +33,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
-    padding: 20px 16px;
+    gap: var(--space-9, 18px);
+    padding: var(--space-10, 20px) var(--space-8, 16px);
   }
 
   .rec-top {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: var(--space-7, 14px);
     width: 100%;
   }
 
@@ -52,7 +52,7 @@
   .modes .chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-3, 6px);
   }
 
   .timer {
@@ -94,7 +94,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    gap: var(--space-11, 22px);
     width: 100%;
   }
 
@@ -102,11 +102,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-3, 6px);
     border: 0;
     background: none;
     color: var(--ink);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     padding: 0;
   }
 
@@ -118,7 +118,7 @@
     place-items: center;
     background: var(--surface-2);
     color: var(--ink);
-    font-size: 26px;
+    font-size: var(--text-display, 26px);
   }
 
   .round.main .disc {
@@ -151,7 +151,7 @@
   .live-text {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     color: var(--ink-2);
     line-height: 1.5;
   }
@@ -159,26 +159,26 @@
   .para {
     display: grid;
     grid-template-columns: 48px 1fr;
-    gap: 8px;
+    gap: var(--space-4, 8px);
   }
 
   .para .at {
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
     font-variant-numeric: tabular-nums;
-    padding-top: 2px;
+    padding-top: var(--space-1, 2px);
   }
 
   .search {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-4, 8px);
     flex: 1;
     min-width: 0;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
-    padding: 0 12px;
+    padding: 0 var(--space-6, 12px);
   }
 
   .search input {
@@ -190,7 +190,7 @@
 
   .scroll-chips {
     display: flex;
-    gap: 8px;
+    gap: var(--space-4, 8px);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -207,7 +207,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
+    gap: var(--space-2, 4px);
     text-decoration: none;
     color: inherit;
   }
@@ -215,12 +215,12 @@
   .item .head {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-5, 10px);
   }
 
   .item .kind {
     color: var(--ink-2);
-    font-size: 18px;
+    font-size: var(--text-subtitle, 18px);
     flex: none;
   }
 
@@ -232,34 +232,34 @@
 
   .item .meta {
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   .item .first {
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .item .hit {
     color: var(--ink-2);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
     border-left: 2px solid var(--accent);
-    padding-left: 8px;
+    padding-left: var(--space-4, 8px);
   }
 
   .tasks-in {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding-top: 4px;
+    gap: var(--space-1, 2px);
+    padding-top: var(--space-2, 4px);
   }
 
   .task {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     min-height: 44px;
-    padding: 6px 0;
+    padding: var(--space-3, 6px) 0;
   }
 
   .task input {
@@ -272,40 +272,40 @@
 
   .task .who {
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   .state-line {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-4, 8px);
     color: var(--ink-2);
-    font-size: 13px;
+    font-size: var(--text-small, 13px);
   }
 
   .warn {
     display: flex;
-    gap: 10px;
+    gap: var(--space-5, 10px);
     align-items: flex-start;
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .warn [data-icon] {
     flex: none;
-    font-size: 18px;
+    font-size: var(--text-subtitle, 18px);
     color: var(--ink-3);
   }
 
   .set-group {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-1, 2px);
   }
 
   .set-group h3 {
-    margin: 8px 0 4px;
-    font-size: 15px;
+    margin: var(--space-4, 8px) 0 var(--space-2, 4px);
+    font-size: var(--text-small, 15px);
   }
 
   /* Rows of the lists and of the settings: the text keeps its longest word,
@@ -313,7 +313,7 @@
   .list > * {
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 6px 12px;
+    gap: var(--space-3, 6px) var(--space-6, 12px);
   }
 
   .list > * > .grow {
@@ -325,7 +325,7 @@
   .list > .item {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 4px;
+    gap: var(--space-2, 4px);
   }
 
   .set {
@@ -333,9 +333,9 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px 12px;
+    gap: var(--space-3, 6px) var(--space-6, 12px);
     min-height: 52px;
-    padding: 6px 0;
+    padding: var(--space-3, 6px) 0;
     border-top: 1px solid var(--line);
   }
 
@@ -352,7 +352,7 @@
   .set .hint {
     display: block;
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--text-caption, 12px);
   }
 
   .set .input {
@@ -387,10 +387,10 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0 12px;
+    gap: 0 var(--space-6, 12px);
     min-height: 32px;
     align-items: center;
-    font-size: 14px;
+    font-size: var(--text-small, 14px);
   }
 
   .stat span:first-child {
@@ -465,7 +465,7 @@
       flex-wrap: nowrap;
       justify-content: flex-start;
       align-items: stretch;
-      gap: 6px;
+      gap: var(--space-3, 6px);
     }
 
     .set.choice .label {
@@ -484,7 +484,7 @@
     }
 
     .controls {
-      gap: 14px;
+      gap: var(--space-7, 14px);
     }
   }
 </style>
