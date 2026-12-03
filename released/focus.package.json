@@ -98,8 +98,8 @@
     },
     {
       "path": "code/ui/focus.css",
-      "sha256": "603d1950f98bbaaae9d8f078e1cc3e51c3f559ce27a70b31aeff9ad026abb6a1",
-      "size": 8550
+      "sha256": "3f3cd1e3b4b09b6b11a1f0b1ff6d850c15d9848cc40c5667de76dad5298e761b",
+      "size": 9481
     },
     {
       "path": "code/ui/focus.js",
@@ -121,7 +121,7 @@
   "optionalDependencies": [
     {
       "id": "inbox",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "publisher": "billerens",
@@ -130,5 +130,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

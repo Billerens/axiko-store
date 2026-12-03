@@ -58,8 +58,8 @@
     },
     {
       "path": "code/ui/agent.css",
-      "sha256": "f4e7d34242f92cbd9f3ac7414d3698bd525b845cafb588f95c0ba004e451ced3",
-      "size": 794
+      "sha256": "f98bb4a151ccb4e36259fbdd6bb5aee43db86d00ebdb039c4926e8518cca98c1",
+      "size": 859
     },
     {
       "path": "code/ui/agent.js",
@@ -88,8 +88,8 @@
     },
     {
       "path": "code/ui/style.css",
-      "sha256": "62c5f43d0edb81f329beb2da14d789be7e702b7b5e9df951d5a278002ced7ce3",
-      "size": 18297
+      "sha256": "0b8e7cae24c9f22304469a72bd733cf85744453492c53e1926d2438824329a65",
+      "size": 20004
     },
     {
       "path": "code/ui/vendor/Mermaid-NOTICES.txt",
@@ -692,5 +692,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "1.1.0"
+  "version": "1.1.1"
 }

@@ -133,8 +133,8 @@
     },
     {
       "path": "code/ui/wallpapers.css",
-      "sha256": "93c26abb62aa240bd11a45cb31c499cdc3960ecdfca816e8d65f48e17d6ecf49",
-      "size": 6399
+      "sha256": "0b96a7f72ffc2857d8711f819fb3d5845bfcc55b9c20e9770e3b021466aee13f",
+      "size": 7151
     },
     {
       "path": "code/ui/wallpapers.js",
@@ -170,5 +170,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.5"
+  "version": "0.1.6"
 }

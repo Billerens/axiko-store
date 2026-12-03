@@ -1278,8 +1278,8 @@
     },
     {
       "path": "code/ui/play.html",
-      "sha256": "9481a1102d1395b12073b76e94c28ad7aca6821530c16370dea34c8985b1c444",
-      "size": 29918
+      "sha256": "3343683b27251c2f087c0a98976a8f18a9cfa375f88f1e4e7ac5a74c207a882a",
+      "size": 32905
     },
     {
       "path": "code/vendor/three-0.160.0/LICENSE",
@@ -1356,5 +1356,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

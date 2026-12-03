@@ -103,8 +103,8 @@
     },
     {
       "path": "code/ui/card.html",
-      "sha256": "2184c6064cbf968aef4ced6a4a0229f7b005d2db394a85be0dca97a545fd055b",
-      "size": 4810
+      "sha256": "aa1003306774043864bb4d37ab8e75e4180e89e758fc02f0e563a141a3c0b7e5",
+      "size": 5013
     },
     {
       "path": "code/ui/index.html",
@@ -113,8 +113,8 @@
     },
     {
       "path": "code/ui/style.css",
-      "sha256": "f38091636acc3e6bab866871828cd22f9323fba83cf0c5062f6489828cc1ef0f",
-      "size": 9260
+      "sha256": "4e6ee85b5bfd64a56a6cdc5a515db28083a9583cfe58ecb0fc8844445ab9454d",
+      "size": 10154
     }
   ],
   "id": "pet",
@@ -126,7 +126,7 @@
   "optionalDependencies": [
     {
       "id": "health",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "publisher": "billerens",
@@ -135,5 +135,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.5"
+  "version": "0.1.6"
 }

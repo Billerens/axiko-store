@@ -78,13 +78,13 @@
     },
     {
       "path": "code/ui/hat.css",
-      "sha256": "a090daa6c905926a1b1072392f5621468e6c7735a538b58c5c8ad5f188943e39",
-      "size": 10919
+      "sha256": "a5e5917115eb5dbafc71851200b53a7f13111fef626de462c4761e616704c111",
+      "size": 12314
     },
     {
       "path": "code/ui/hat.js",
-      "sha256": "b03fbbb70b40a185d239560d3729694f369601b0113c849a68f0d5df87bf4556",
-      "size": 70356
+      "sha256": "ccb0acea5b93cbbf342b222a414025c91c994f4d0620a9e55617112aaab87543",
+      "size": 70388
     },
     {
       "path": "code/ui/index.html",
@@ -108,5 +108,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

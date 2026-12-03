@@ -83,8 +83,8 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "f9841c07827b24a3aad9b767a2f70211cdcabe52e8acade40f7190414748c226",
-      "size": 34971
+      "sha256": "b4fd9d53aac5ce527c69eb72b2626c231c2834b7ac7cfe21b78ae2f714757d47",
+      "size": 35444
     },
     {
       "path": "code/ui/map.js",
@@ -108,19 +108,19 @@
   "optionalDependencies": [
     {
       "id": "achievements",
-      "version": ">=0.1.4"
+      "version": ">=0.1.6"
     },
     {
       "id": "health",
-      "version": ">=0.1.4"
-    },
-    {
-      "id": "pet",
       "version": ">=0.1.5"
     },
     {
+      "id": "pet",
+      "version": ">=0.1.6"
+    },
+    {
       "id": "spending",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "publisher": "billerens",
@@ -129,5 +129,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

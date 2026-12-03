@@ -143,8 +143,8 @@
     },
     {
       "path": "code/ui/style.css",
-      "sha256": "2581c1846ada2d4e2b57e833758e7a7fa54476df285a5049ff77bab73e287cd3",
-      "size": 9286
+      "sha256": "c2c4e3567ecdbe986e63a70fb1d550198ec4463c074430d9d5430dbc2d2acd5b",
+      "size": 10176
     }
   ],
   "id": "health",
@@ -160,5 +160,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

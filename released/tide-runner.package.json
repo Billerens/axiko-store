@@ -63,8 +63,8 @@
     },
     {
       "path": "code/ui/game.css",
-      "sha256": "11349973389623175d49fab191403ec24924b254d0254edfa0d7cf4d6aa57718",
-      "size": 7782
+      "sha256": "8af5eb9f1bee03abad6c28078bec3614b83ad2390141b548f4b0cf32caa4e9ea",
+      "size": 8819
     },
     {
       "path": "code/ui/index.html",
@@ -153,8 +153,8 @@
     },
     {
       "path": "code/ui/wardrobe.css",
-      "sha256": "bc26e5ac96a099c64510f8088f719b47ff6e4b6b6be73046685128c9a5318782",
-      "size": 5470
+      "sha256": "f2c1952efb4e563ae517c9d6e7343d7a3263058c85a6d8f25708f9575a29b21f",
+      "size": 6502
     },
     {
       "path": "code/ui/wardrobe.js",
@@ -191,5 +191,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

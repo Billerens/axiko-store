@@ -3,18 +3,18 @@
     {
       "archive": {
         "fileCount": 18,
-        "sha256": "538029fed56aec7aaf325233efe9ba96cc5c6f49c67417259b903a46259b33d3",
-        "size": 77160,
-        "unpackedSize": 236681,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.5/achievements-0.1.5.zip"
+        "sha256": "7d7c97c61afcd84ed0b1652d3609ed8c0aacf20bbd5c39a0f0287976f3b1db01",
+        "size": 77292,
+        "unpackedSize": 237800,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.6/achievements-0.1.6.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/achievements.json",
-        "sha256": "15fe8418fddda45a067ab7e0ca28457a74ab083e25c0e1499b1cbe1fe611b07b",
-        "size": 2081
+        "sha256": "30559c2d899f30f291135b34b7a931a781aa6c9a00280e1a38211bcb04206158",
+        "size": 2627
       },
       "icon": {
         "path": "achievements/icon.svg",
@@ -35,19 +35,19 @@
           "title": "Ачивки за жизнь"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.5/achievements-0.1.5.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/achievements-v0.1.6/achievements-0.1.6.package.json",
       "optionalDependencies": [
         {
           "id": "health",
-          "version": ">=0.1.4"
-        },
-        {
-          "id": "pet",
           "version": ">=0.1.5"
         },
         {
+          "id": "pet",
+          "version": ">=0.1.6"
+        },
+        {
           "id": "spending",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -58,15 +58,15 @@
       ],
       "title": "Life Achievements",
       "updated": "2026-12-03",
-      "version": "0.1.5"
+      "version": "0.1.6"
     },
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "c3361a7dede013986d394b1c015d8b04fda3f50f439a04583ccfeaa2e4808f04",
-        "size": 158006,
-        "unpackedSize": 577706,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.2.0/alchemist-0.2.0.zip"
+        "sha256": "f00ef53469c13ea74e2cccc37d52e46c089b00c835bdbe79599dd5a2e91b3989",
+        "size": 158119,
+        "unpackedSize": 579064,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.2.1/alchemist-0.2.1.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -74,8 +74,8 @@
       },
       "details": {
         "path": "catalog/details/alchemist.json",
-        "sha256": "30492e25f059bbdddc1db09127e0e1e47862c73d8c56fd090356516efb3d9a61",
-        "size": 3147
+        "sha256": "afecea9b0688bce7c33ab2611d4d41608b7a1dd3180249482932d188a2375314",
+        "size": 3693
       },
       "icon": {
         "path": "alchemist/icon.svg",
@@ -97,7 +97,7 @@
           "title": "Алхимик"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.2.0/alchemist-0.2.0.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/alchemist-v0.2.1/alchemist-0.2.1.package.json",
       "publisher": "billerens",
       "summary": "Mix the elements and discover substances, from steam to the subway; while there is network the model extends the recipe tree, and on the road the game takes discoveries from the stock",
       "tags": [
@@ -107,15 +107,15 @@
       ],
       "title": "Alchemist",
       "updated": "2026-12-03",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "archive": {
         "fileCount": 25,
-        "sha256": "76bdab5f918cd1987779df334abda24feea3a117a9c7e2638fb73b588896aa8b",
-        "size": 119936,
-        "unpackedSize": 401470,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/asteroid-colony-v0.1.4/asteroid-colony-0.1.4.zip"
+        "sha256": "d7d490cec417dd8de24992f20e1318ef42ab96f0f9bfd4ac84f2e8d3cb4e74db",
+        "size": 120076,
+        "unpackedSize": 403149,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/asteroid-colony-v0.1.5/asteroid-colony-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -123,8 +123,8 @@
       },
       "details": {
         "path": "catalog/details/asteroid-colony.json",
-        "sha256": "c35547294d4173815a186f86c03fc3298b7d7779cede5d322c066008cafbaabd",
-        "size": 1667
+        "sha256": "f94bc9e64ed27f4df688e95a7f9cf19599bd59d29812e550a493a734c3c6e333",
+        "size": 2213
       },
       "icon": {
         "path": "asteroid-colony/icon.svg",
@@ -146,7 +146,7 @@
           "title": "Колония на астероиде"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/asteroid-colony-v0.1.4/asteroid-colony-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/asteroid-colony-v0.1.5/asteroid-colony-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Drones mine an asteroid, research opens production chains, and the colony jumps to a new star when ready",
       "tags": [
@@ -155,15 +155,16 @@
         "production"
       ],
       "title": "Asteroid Colony",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 19,
-        "sha256": "f2bf5b0832b1fc265bff71b0e9815079e164736cd83b8c3791f64c7f62b34a95",
-        "size": 81935,
-        "unpackedSize": 241941,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.5/bedtime-series-0.1.5.zip"
+        "sha256": "1c010d8ef0312e1cf29ff5b9b621a323eeb8f9ff19d8c65d8d6b197cc4c2d049",
+        "size": 82002,
+        "unpackedSize": 242720,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.6/bedtime-series-0.1.6.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
@@ -171,13 +172,13 @@
       "dependencies": [
         {
           "id": "voice-adventure",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "details": {
         "path": "catalog/details/bedtime-series.json",
-        "sha256": "e6b259fcc52bb9ab37a653c968649db86e2647c48a70ef8bd5e3e2dc6f96113d",
-        "size": 2177
+        "sha256": "37caa921ab0704223f85a19634cdbe9b75cf9f620b95ad44b965b070774f50c5",
+        "size": 2723
       },
       "icon": {
         "path": "bedtime-series/icon.svg",
@@ -199,7 +200,7 @@
           "title": "Сериал на ночь"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.5/bedtime-series-0.1.5.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/bedtime-series-v0.1.6/bedtime-series-0.1.6.package.json",
       "publisher": "billerens",
       "summary": "Every evening a new episode of an interactive story by voice: you are the hero, the plot has details of your day, you choose at the forks by voice, and you can fall asleep mid-episode",
       "tags": [
@@ -209,15 +210,15 @@
       ],
       "title": "Bedtime Series",
       "updated": "2026-12-03",
-      "version": "0.1.5"
+      "version": "0.1.6"
     },
     {
       "archive": {
         "fileCount": 30,
-        "sha256": "68513d9d4453ca95f59dfbc97afa0528c76361547ffbdd2a37040dd48583afee",
-        "size": 97732,
-        "unpackedSize": 342281,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/blocks-v0.1.4/blocks-0.1.4.zip"
+        "sha256": "f93021ca00a9e1af643886eb91b228d0b1a7cb23eac72413f12ef3488f0becb9",
+        "size": 97897,
+        "unpackedSize": 344540,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/blocks-v0.1.5/blocks-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -225,8 +226,8 @@
       },
       "details": {
         "path": "catalog/details/blocks.json",
-        "sha256": "c323f8b982531ea17c034bf9a24bf7b0ef104a12857de2fc107868ac369161ba",
-        "size": 1649
+        "sha256": "6da5d12f492dcb3eaa08c10a6acc344bc53c63fd0ab61a363d1e533a69b9f364",
+        "size": 2195
       },
       "icon": {
         "path": "blocks/icon.svg",
@@ -247,7 +248,7 @@
           "title": "Блоки"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/blocks-v0.1.4/blocks-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/blocks-v0.1.5/blocks-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Complete lines, keep your streak and rescue the board with tools",
       "tags": [
@@ -255,15 +256,16 @@
         "arcade"
       ],
       "title": "Blocks",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 18,
-        "sha256": "0c119d64b21b9c6cb4f6c828a309b7b5e91b4cfd08bb69a92a4856cc9dc9e6d3",
-        "size": 80895,
-        "unpackedSize": 271254,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/conveyors-v0.1.4/conveyors-0.1.4.zip"
+        "sha256": "f5feaa6885e4039c06aa68bf7c4cf9ff08766e20dea1d94b24678d3c0d9a0443",
+        "size": 80962,
+        "unpackedSize": 272154,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/conveyors-v0.1.5/conveyors-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -271,8 +273,8 @@
       },
       "details": {
         "path": "catalog/details/conveyors.json",
-        "sha256": "bad5e2944a63e63fddcaeeb7b0497dfbef7c0b6337ffcfaa8d3d5d635b748aa9",
-        "size": 1655
+        "sha256": "5d4aa0ddd8e2e524950fd998dd140a91a7a203d87ea0b144276fa6c10d7fece7",
+        "size": 2201
       },
       "icon": {
         "path": "conveyors/icon.svg",
@@ -294,7 +296,7 @@
           "title": "Конвейеры"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/conveyors-v0.1.4/conveyors-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/conveyors-v0.1.5/conveyors-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Drills, belts, furnaces and assemblers on a grid plot of an alien planet",
       "tags": [
@@ -303,15 +305,16 @@
         "space"
       ],
       "title": "Conveyors",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "c53835cf809c5fa85b55b16bc6ed4777debcfcf605ba2d11def88bbe387b9969",
-        "size": 95984,
-        "unpackedSize": 315418,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/deep-mine-v0.1.4/deep-mine-0.1.4.zip"
+        "sha256": "8ae960ba778c842f41f8dc043e3abc912dffddc7df44a39a62b953a78c5ed017",
+        "size": 96058,
+        "unpackedSize": 316439,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/deep-mine-v0.1.5/deep-mine-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -319,8 +322,8 @@
       },
       "details": {
         "path": "catalog/details/deep-mine.json",
-        "sha256": "5d0b9b0b98c6b1899cad083b3e02b3088746075df59c275c7b59ae3c225a3d9c",
-        "size": 1545
+        "sha256": "01837ee10aaab573623cdb8bdcea8ebbf310beb063b0a52c7d8ea7a9fbc4fc6d",
+        "size": 2091
       },
       "icon": {
         "path": "deep-mine/icon.svg",
@@ -341,7 +344,7 @@
           "title": "Шахта вглубь"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deep-mine-v0.1.4/deep-mine-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deep-mine-v0.1.5/deep-mine-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "The drill goes down through layers of rock: deeper means harder but richer, and every thousand metres brings a new plague",
       "tags": [
@@ -349,15 +352,16 @@
         "mining"
       ],
       "title": "Deep Mine",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 19,
-        "sha256": "09fec52e52e4019fa6ff195b8b4c9ad675d7bda1336d7e29ca20e1af3e370f3e",
-        "size": 102238,
-        "unpackedSize": 327985,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/dragon-hoard-v0.1.4/dragon-hoard-0.1.4.zip"
+        "sha256": "6bc2c9b8e0dbc14c0bdcfc7e033dd440ec9fe23a45216327e032a1a32c3f9da1",
+        "size": 102341,
+        "unpackedSize": 329307,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/dragon-hoard-v0.1.5/dragon-hoard-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -365,8 +369,8 @@
       },
       "details": {
         "path": "catalog/details/dragon-hoard.json",
-        "sha256": "aaff3aef61c263f68f1a3e4d4a22cb4b0fa236cb42d82eb1ae490be9edd40e03",
-        "size": 1661
+        "sha256": "c2ccd149ca473b8d9b6f8c236d2df422c1992ff667f9477bd4b411a71ab372bb",
+        "size": 2207
       },
       "icon": {
         "path": "dragon-hoard/icon.svg",
@@ -387,7 +391,7 @@
           "title": "Сокровищница дракона"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/dragon-hoard-v0.1.4/dragon-hoard-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/dragon-hoard-v0.1.5/dragon-hoard-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "A dragon hoards gold, knights come for the pile, a sleep for an age makes it older",
       "tags": [
@@ -395,15 +399,16 @@
         "fantasy"
       ],
       "title": "Dragon's Hoard",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "ca43af56c0c71e4a3c49f5d8984395b07eb4f3617b3901e8acdd9a7e7ebde770",
-        "size": 102624,
-        "unpackedSize": 329307,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/dynasty-v0.1.4/dynasty-0.1.4.zip"
+        "sha256": "2bcdd52ccda0476ae5d2563465f00589a48d66488fc15fe2afe334f16f36ca57",
+        "size": 102741,
+        "unpackedSize": 330739,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/dynasty-v0.1.5/dynasty-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -411,8 +416,8 @@
       },
       "details": {
         "path": "catalog/details/dynasty.json",
-        "sha256": "141c58aa39451b3936b179ebf1030392533d7db8a20efc7ccf86ef755b5c4caa",
-        "size": 1397
+        "sha256": "a4a9026823a242a26377352c52a28306fc538efdb3bc2e67149a6d4d0bbc24f8",
+        "size": 1943
       },
       "icon": {
         "path": "dynasty/icon.svg",
@@ -433,7 +438,7 @@
           "title": "Династия"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/dynasty-v0.1.4/dynasty-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/dynasty-v0.1.5/dynasty-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "A ruler lives, grows rich and ages; his death is a change of generation, and the family tree gains a name",
       "tags": [
@@ -441,15 +446,16 @@
         "strategy"
       ],
       "title": "Dynasty",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "5876a0533731f05d6d015840d76360eea58e08fbc94e2bd616110e35b5f319ac",
-        "size": 123637,
-        "unpackedSize": 408805,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/evolution-v0.1.4/evolution-0.1.4.zip"
+        "sha256": "17ac0fb4bfb2fe6401a1545b6238c13b6d04233c134f10e7b9a0f298944a4742",
+        "size": 123728,
+        "unpackedSize": 410171,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/evolution-v0.1.5/evolution-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -457,8 +463,8 @@
       },
       "details": {
         "path": "catalog/details/evolution.json",
-        "sha256": "5cf5a69caf91759cce7525d22f28668d5334605a8ee1593ba27d7f9a7eedcf18",
-        "size": 1655
+        "sha256": "7d784fa51cd3053dcc45920d6ce95db3a70677916513f559e1e69d6525fb9756",
+        "size": 2201
       },
       "icon": {
         "path": "evolution/icon.svg",
@@ -479,7 +485,7 @@
           "title": "Эволюция"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/evolution-v0.1.4/evolution-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/evolution-v0.1.5/evolution-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "From a drop of primordial soup to stellar colonies: eight stages of life and new universes with different laws.",
       "tags": [
@@ -487,15 +493,16 @@
         "space"
       ],
       "title": "Evolution",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 23,
-        "sha256": "526b7f5d401938afd6279f2ae1ef29c8c61ded0b638316a0ec9733dc2d3d7515",
-        "size": 108162,
-        "unpackedSize": 361523,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/fishing-v0.1.4/fishing-0.1.4.zip"
+        "sha256": "447f86e8dfbba6493d2ef3b2a7233fc6b3186f691b6c0d847914a3b111209386",
+        "size": 108261,
+        "unpackedSize": 362718,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/fishing-v0.1.5/fishing-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -503,8 +510,8 @@
       },
       "details": {
         "path": "catalog/details/fishing.json",
-        "sha256": "bb4496556562ef9ffd1b486e785fb9a87470129a4718cb276d3653cdb4eb0d89",
-        "size": 1651
+        "sha256": "59571ca79e23ae921acb20028d5981ae7b522c921bee67b5282b02d8299fc639",
+        "size": 2197
       },
       "icon": {
         "path": "fishing/icon.svg",
@@ -525,7 +532,7 @@
           "title": "Рыбалка"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/fishing-v0.1.4/fishing-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/fishing-v0.1.5/fishing-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Cast, hook, reel in — and an aquarium that earns while the phone is in your pocket",
       "tags": [
@@ -533,23 +540,24 @@
         "relaxing"
       ],
       "title": "Fishing",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "b6a65fe7cc407d6af8d111ed1d2741eba483f3b64cb64a81adbf881c16f11d97",
-        "size": 75667,
-        "unpackedSize": 230905,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/focus-v0.1.4/focus-0.1.4.zip"
+        "sha256": "e618ddff52ca79a91bca7ad04d49b2df13ad113abac1310be442af97ec7193a5",
+        "size": 75768,
+        "unpackedSize": 231836,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/focus-v0.1.5/focus-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/focus.json",
-        "sha256": "bcef8ee0f81e92c581cbce6b4960db405fddd51390ba3cde8c2f6711eddf7a5b",
-        "size": 1647
+        "sha256": "400729ed18c8159dc182d3b9ba75205b7e40e4c95be39921d5cdc6eac2fd077d",
+        "size": 2193
       },
       "icon": {
         "path": "focus/icon.svg",
@@ -570,11 +578,11 @@
           "title": "Фокус"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/focus-v0.1.4/focus-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/focus-v0.1.5/focus-0.1.5.package.json",
       "optionalDependencies": [
         {
           "id": "inbox",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -584,15 +592,16 @@
         "timer"
       ],
       "title": "Focus",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 18,
-        "sha256": "f288de0886fd5cad64ff3baef56a3f3d75ff74aaae1afcca9b0c80b8350547bd",
-        "size": 103526,
-        "unpackedSize": 470052,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/garden-v0.1.4/garden-0.1.4.zip"
+        "sha256": "25fd2fcca2d20a86202d113c669d601a5806613bf21bf2c6cfb7ac3384dfa804",
+        "size": 103610,
+        "unpackedSize": 471154,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/garden-v0.1.5/garden-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -600,8 +609,8 @@
       },
       "details": {
         "path": "catalog/details/garden.json",
-        "sha256": "6dba83cbdfcfd7ec43ff27aee7f11c782d79ca8c2c7786ac99a3324a2705e9c2",
-        "size": 1396
+        "sha256": "cd84f1f2566c704a0f9af4d1b83d7369856f6cf6e6adc0b8e6111c7aedad5bf4",
+        "size": 1942
       },
       "icon": {
         "path": "garden/icon.svg",
@@ -623,7 +632,7 @@
           "title": "Сад"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/garden-v0.1.4/garden-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/garden-v0.1.5/garden-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Plants grow by the real clock; cross them by exact rules of inheritance to breed new varieties and fill an album of 258 entries",
       "tags": [
@@ -632,23 +641,24 @@
         "real time"
       ],
       "title": "Garden",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 19,
-        "sha256": "689f09c8c4bdada825034897d960f7936717a3a436a4757826a9c59177523592",
-        "size": 82748,
-        "unpackedSize": 266135,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/hat-v0.1.4/hat-0.1.4.zip"
+        "sha256": "729d76606cc77a8303dfb383dbbeb58daf73cfd2d097f03912b7481a8bd49d9b",
+        "size": 82883,
+        "unpackedSize": 267562,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/hat-v0.1.5/hat-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/hat.json",
-        "sha256": "f116dc460ed1c1b327bb9727f851a9642e11aba8325f61d73c095f480227c2be",
-        "size": 1643
+        "sha256": "584cf9411f8fcce6016d0ceefc515acf96a6836f948fcdd2f3587689bdfac003",
+        "size": 2189
       },
       "icon": {
         "path": "hat/icon.svg",
@@ -670,7 +680,7 @@
           "title": "Шляпа"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/hat-v0.1.4/hat-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/hat-v0.1.5/hat-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "A party game: you explain a word without saying it, and the phone itself hears when it’s guessed",
       "tags": [
@@ -679,23 +689,24 @@
         "words"
       ],
       "title": "Hat",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 29,
-        "sha256": "929fba853664e3e559d366eb0359d6508eefc101981618eec7be2b6f09976505",
-        "size": 102028,
-        "unpackedSize": 306263,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/health-v0.1.4/health-0.1.4.zip"
+        "sha256": "a6c933a7800077a7d10feabd18a08446161fce6fb1d291a06537665e5c94e91d",
+        "size": 102117,
+        "unpackedSize": 307154,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/health-v0.1.5/health-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/health.json",
-        "sha256": "30cbe264fe8d24d269163b0f7c2b3a12e42668429e552c05731a639ffd0da9bb",
-        "size": 1649
+        "sha256": "34e7a88c899be9b11cb9a069a8ae8565a3f8167f90887f5f47cf3ccb6482873f",
+        "size": 2195
       },
       "icon": {
         "path": "health/icon.svg",
@@ -716,7 +727,7 @@
           "title": "Здоровье и привычки"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/health-v0.1.4/health-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/health-v0.1.5/health-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Sleep, steps, water, scheduled medications and habits with streaks; a weekly sleep review and a daily summary for Pet, Achievements, Life RPG and Horoscope",
       "tags": [
@@ -724,23 +735,24 @@
         "habits"
       ],
       "title": "Health and Habits",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 16,
-        "sha256": "5c8fd7fda16106bfeda53e299cef4f368931e6e135e71bad0cef7d3e42e4831e",
-        "size": 42655,
-        "unpackedSize": 121743,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.2.0/holidays-0.2.0.zip"
+        "sha256": "18e133fa321793a034e7ffb5d7f60be5a73cd4d0a9b9e70bed8148be024e77ad",
+        "size": 42714,
+        "unpackedSize": 122115,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.2.1/holidays-0.2.1.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/holidays.json",
-        "sha256": "0adb4dd6b150d882233a20d6a64f3b657fa3b8010f6578c86d2bf3c8e53fb79a",
-        "size": 5107
+        "sha256": "4512ec0429bd9f4f963e16e7c9dccf1039867ee1504caaa5277356435b4f1c51",
+        "size": 5653
       },
       "icon": {
         "path": "holidays/icon.svg",
@@ -762,7 +774,7 @@
           "title": "Праздники: дни рождения и даты"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.2.0/holidays-0.2.0.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/holidays-v0.2.1/holidays-0.2.1.package.json",
       "publisher": "billerens",
       "summary": "Birthdays and anniversaries from your contacts plus dates you add yourself: a reminder ahead of time, a greeting draft from the model in your tone, and the message app opened with the text ready for you to send",
       "tags": [
@@ -772,23 +784,23 @@
       ],
       "title": "Holidays: birthdays and dates",
       "updated": "2026-12-03",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "archive": {
         "fileCount": 18,
-        "sha256": "2e851f6ea39253123414559f1f60cca9b59e521430ed8e38bd94790cf608952b",
-        "size": 64801,
-        "unpackedSize": 197530,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/horoscope-v0.1.4/horoscope-0.1.4.zip"
+        "sha256": "5fa954996e8deb242ced45832983fb9a8b5a03fb75274d5a6c5b9bc2cb94b449",
+        "size": 64867,
+        "unpackedSize": 197852,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/horoscope-v0.1.5/horoscope-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/horoscope.json",
-        "sha256": "9a965652b8b19bca73649628cbad82d86c474b54dc1956a94e4ffba732637fe7",
-        "size": 1655
+        "sha256": "5538cd88aa28c40215c8568247d140489b4cc55b632eb9753a2067244f255517",
+        "size": 2201
       },
       "icon": {
         "path": "horoscope/icon.svg",
@@ -809,23 +821,23 @@
           "title": "Гороскоп по данным"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/horoscope-v0.1.4/horoscope-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/horoscope-v0.1.5/horoscope-0.1.5.package.json",
       "optionalDependencies": [
         {
           "id": "achievements",
-          "version": ">=0.1.4"
+          "version": ">=0.1.6"
         },
         {
           "id": "health",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         },
         {
           "id": "rpg",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         },
         {
           "id": "spending",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -835,23 +847,24 @@
         "humor"
       ],
       "title": "Data Horoscope",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 23,
-        "sha256": "7883e1b8cfbedafbb8bdcf60529ef20046e54424d746c1ea81e10ae728ac4c3e",
-        "size": 82259,
-        "unpackedSize": 247804,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/inbox-v0.1.4/inbox-0.1.4.zip"
+        "sha256": "d8987f0e980336a55872485b8c13fe86634dd47699b050440a0ab92e46c2f740",
+        "size": 82346,
+        "unpackedSize": 248632,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/inbox-v0.1.5/inbox-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/inbox.json",
-        "sha256": "4bccefbb162a42cf3f7a313d0e2c843c901d25cf4697f312b434ac796a24457e",
-        "size": 1901
+        "sha256": "732ffe6ce93edb81630ec6711b9bc4b066795299b588fe013166a246065624c7",
+        "size": 2447
       },
       "icon": {
         "path": "inbox/icon.svg",
@@ -872,7 +885,7 @@
           "title": "Входящие"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/inbox-v0.1.4/inbox-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/inbox-v0.1.5/inbox-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "One feed of messages from all messengers: important, later, noise; digests of chatty groups and replies right from the feed",
       "tags": [
@@ -880,15 +893,16 @@
         "productivity"
       ],
       "title": "Inbox",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "16654bee36ba29f715064cb3350e4d7483d305d8fd395d6c6adb16852fd8b6af",
-        "size": 71448,
-        "unpackedSize": 233400,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/infinity-layers-v0.1.4/infinity-layers-0.1.4.zip"
+        "sha256": "3ca3305c5285b4a085d185c760c7ae5e8181bd8eb251a33abe3d42ab1a65c0fc",
+        "size": 71579,
+        "unpackedSize": 235088,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/infinity-layers-v0.1.5/infinity-layers-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -896,8 +910,8 @@
       },
       "details": {
         "path": "catalog/details/infinity-layers.json",
-        "sha256": "991cdd962a433e5254b8672eed7873f324094b332fd4798bbc6ceea4b06ad286",
-        "size": 1667
+        "sha256": "55edeb9eb56e68e92cb954327020f0263021b2909559bed268d0959aace9ddc1",
+        "size": 2213
       },
       "icon": {
         "path": "infinity-layers/icon.svg",
@@ -918,7 +932,7 @@
           "title": "Слои бесконечности"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/infinity-layers-v0.1.4/infinity-layers-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/infinity-layers-v0.1.5/infinity-layers-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Stages grow stages. Compress the limit into a new layer and change the rules of growth.",
       "tags": [
@@ -926,15 +940,16 @@
         "numbers"
       ],
       "title": "Infinity Layers",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 23,
-        "sha256": "eee89dc88dc9421632252e452b15f3884f4f7d879e22ff087b5faf28272e9cb3",
-        "size": 86974,
-        "unpackedSize": 296074,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/menagerie-v0.1.4/menagerie-0.1.4.zip"
+        "sha256": "b87a66a4ebad2a45292437e68e0ecdae270d8ff24273a8401dea461078d67441",
+        "size": 87120,
+        "unpackedSize": 298439,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/menagerie-v0.1.5/menagerie-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -942,8 +957,8 @@
       },
       "details": {
         "path": "catalog/details/menagerie.json",
-        "sha256": "7ba363518e3201ed155e4eb08e2738bbcebffbaf161b2235c495b544ef7e63a1",
-        "size": 1655
+        "sha256": "3e9a0460e32fd449d9fddebc3f0c7c42858863a4e226041bd8fcdae96b4b0e24",
+        "size": 2201
       },
       "icon": {
         "path": "menagerie/icon.svg",
@@ -964,7 +979,7 @@
           "title": "Зверинец"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/menagerie-v0.1.4/menagerie-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/menagerie-v0.1.5/menagerie-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Breed remarkable beasts, improve your bloodline and win tournaments.",
       "tags": [
@@ -972,15 +987,16 @@
         "breeding"
       ],
       "title": "Menagerie",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 233,
-        "sha256": "ed6a7ebf1b5cb9c88893b9edb910fdc56ba9fc6998c3e7b33e9fdfea7206d2c9",
-        "size": 3746981,
-        "unpackedSize": 4617125,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/merge-forge-v0.8.0/merge-forge-0.8.0.zip"
+        "sha256": "ddce14efd911c86c759bc72567e491a31d5ae130693a960739d492771d0fdb34",
+        "size": 3747483,
+        "unpackedSize": 4624221,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/merge-forge-v0.8.1/merge-forge-0.8.1.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -988,8 +1004,8 @@
       },
       "details": {
         "path": "catalog/details/merge-forge.json",
-        "sha256": "1d9670f7b592f00878a88b43b99eab55f1b2f2b1fa4e02b4441306af70b1ca96",
-        "size": 38281
+        "sha256": "f093c7d3de9fc70718e39de99728489572667db90a90e2ed0c3416ca31c1a1c1",
+        "size": 38827
       },
       "icon": {
         "path": "merge-forge/icon.svg",
@@ -1011,7 +1027,7 @@
           "title": "Кузница слияний"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/merge-forge-v0.8.0/merge-forge-0.8.0.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/merge-forge-v0.8.1/merge-forge-0.8.1.package.json",
       "publisher": "billerens",
       "summary": "The forge makes blades, two alike merge into a stronger one, and the blades cut down the monsters at the gate",
       "tags": [
@@ -1020,16 +1036,16 @@
         "fantasy"
       ],
       "title": "Merge Forge",
-      "updated": "2026-11-21",
-      "version": "0.8.0"
+      "updated": "2026-12-03",
+      "version": "0.8.1"
     },
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "4119e67e8bbbaebcc461b21bf96353850c0486aa1bf8f41bd864b0478b635ae5",
-        "size": 86064,
-        "unpackedSize": 280057,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/minesweeper-rogue-v0.1.4/minesweeper-rogue-0.1.4.zip"
+        "sha256": "7112388871bb8c065de00594c323f0733a164b24e63e8a9a9d4c10298019242c",
+        "size": 86150,
+        "unpackedSize": 281415,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/minesweeper-rogue-v0.1.5/minesweeper-rogue-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1037,8 +1053,8 @@
       },
       "details": {
         "path": "catalog/details/minesweeper-rogue.json",
-        "sha256": "6c4b6d179c96107d1df3fabcfea461e2765067e0885da5df2cf96b45b99cb614",
-        "size": 1671
+        "sha256": "7e758c919f6c39d512a8da2ef19d9605df139539fbe42f8184d7504cf271de8c",
+        "size": 2217
       },
       "icon": {
         "path": "minesweeper-rogue/icon.svg",
@@ -1059,7 +1075,7 @@
           "title": "Сапёр-рогалик"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/minesweeper-rogue-v0.1.4/minesweeper-rogue-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/minesweeper-rogue-v0.1.5/minesweeper-rogue-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Seven fields without guessing: find caches, collect tools and unlock new depths",
       "tags": [
@@ -1067,23 +1083,24 @@
         "puzzle"
       ],
       "title": "Minesweeper Rogue",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 132,
-        "sha256": "c94e7f80a705c26ad6709d5fc6608a1f0eb82bdf87aff4dca2fcfdf6dd56faae",
-        "size": 1751845,
-        "unpackedSize": 8676234,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.1.0/notes-studio-1.1.0.zip"
+        "sha256": "ac11895972e88054a942d5915edb5dbada1a2884f40a2a9ea0e9166b163ce649",
+        "size": 1752006,
+        "unpackedSize": 8678006,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.1.1/notes-studio-1.1.1.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/notes-studio.json",
-        "sha256": "9fac2e850bdf5d55670e709be9bc3ea971b2323d72353e2dadffeb147ac1ad73",
-        "size": 4990
+        "sha256": "c7e58eabfc62fbf7b485808ec24ff2482bbab2b461e59fb8a1a88279b669a837",
+        "size": 5536
       },
       "icon": {
         "path": "notes-studio/icon.svg",
@@ -1105,7 +1122,7 @@
           "title": "Заметки и документы"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.1.0/notes-studio-1.1.0.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/notes-studio-v1.1.1/notes-studio-1.1.1.package.json",
       "publisher": "billerens",
       "summary": "Write Markdown documents with images and Mermaid diagrams. Ask your Axiko agent for a draft, then read or edit it.",
       "tags": [
@@ -1114,16 +1131,16 @@
         "notes"
       ],
       "title": "Notes",
-      "updated": "2026-12-01",
-      "version": "1.1.0"
+      "updated": "2026-12-03",
+      "version": "1.1.1"
     },
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "fa5d4eb328b28ecbbd9b4f05be09f684aabd77ffd59cbb9b27049e345a2f5a0b",
-        "size": 93968,
-        "unpackedSize": 322660,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/one-cell-dungeon-v0.1.4/one-cell-dungeon-0.1.4.zip"
+        "sha256": "85876d0396e3814a9ef66277ea98070aa604f4907655e3d8e0a4461f73ce5fa6",
+        "size": 94089,
+        "unpackedSize": 324309,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/one-cell-dungeon-v0.1.5/one-cell-dungeon-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1131,8 +1148,8 @@
       },
       "details": {
         "path": "catalog/details/one-cell-dungeon.json",
-        "sha256": "5116db56c9419baf6a7b62f70cd5fc7f5390806d5557cd9ae284cf1cce0877df",
-        "size": 1669
+        "sha256": "c139c83adad65493009036ee8855443fe6094b7841bab9599753fd206c246f71",
+        "size": 2215
       },
       "icon": {
         "path": "one-cell-dungeon/icon.svg",
@@ -1153,7 +1170,7 @@
           "title": "Подземелье в одну клетку"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/one-cell-dungeon-v0.1.4/one-cell-dungeon-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/one-cell-dungeon-v0.1.5/one-cell-dungeon-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "A descent on a 3×3 grid: a step eats the neighbouring card, and the next one is laid down behind you",
       "tags": [
@@ -1161,23 +1178,24 @@
         "cards"
       ],
       "title": "One-Cell Dungeon",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 23,
-        "sha256": "7afaf5b8fc3d03b4d0fd33755b86d3f67157a6c6b8d69680d6960c34a56eaa76",
-        "size": 89456,
-        "unpackedSize": 260097,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/pet-v0.1.5/pet-0.1.5.zip"
+        "sha256": "086a529718737676697e5ff5ba7e58f63eb524d404eeb757b0ac247ed4e7333b",
+        "size": 89570,
+        "unpackedSize": 261195,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/pet-v0.1.6/pet-0.1.6.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/pet.json",
-        "sha256": "a4c1397eaea97195f1bc6345e6ebc2bd734e08d01d41f0c784026de2bb03aa67",
-        "size": 2491
+        "sha256": "e8ff8381a852a5200b1b5edcf736a0c950058ad980353c13b1defdb751adaf29",
+        "size": 3037
       },
       "icon": {
         "path": "pet/icon.svg",
@@ -1198,11 +1216,11 @@
           "title": "Питомец"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/pet-v0.1.5/pet-0.1.5.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/pet-v0.1.6/pet-0.1.6.package.json",
       "optionalDependencies": [
         {
           "id": "health",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -1212,23 +1230,24 @@
         "widget"
       ],
       "title": "Pet",
-      "version": "0.1.5"
+      "updated": "2026-12-03",
+      "version": "0.1.6"
     },
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "130358fc0605c83cb88a09eac2920b0b730637de6ec53635d4d2572983766e8d",
-        "size": 110733,
-        "unpackedSize": 362244,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.2.0/phone-night-0.2.0.zip"
+        "sha256": "76a84928499d38afefef7264a8cff1054fb20d6d72fe44e1ac75efcb772f8f6f",
+        "size": 110807,
+        "unpackedSize": 363174,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.2.1/phone-night-0.2.1.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/phone-night.json",
-        "sha256": "a527063a35fb43ca39c6ac0b3e2008f143d084d605557c70cb9a988b40c68c15",
-        "size": 4755
+        "sha256": "777e957f4006336352b4617ef0162fda167407177ebf9de2beaacd3bc52c9227",
+        "size": 5301
       },
       "icon": {
         "path": "phone-night/icon.svg",
@@ -1249,7 +1268,7 @@
           "title": "Тайная жизнь телефона"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.2.0/phone-night-0.2.0.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/phone-night-v0.2.1/phone-night-0.2.1.package.json",
       "publisher": "billerens",
       "summary": "A morning report on what the phone did at night: who woke it, what drained the battery, and a tap to rein that app in — with a smile, but every number is real",
       "tags": [
@@ -1258,23 +1277,23 @@
       ],
       "title": "The Secret Life of the Phone",
       "updated": "2026-12-03",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "archive": {
         "fileCount": 20,
-        "sha256": "9802ec88c8c449513e303be79e06410826a6a4086a2a712741ce22f5c196a828",
-        "size": 106358,
-        "unpackedSize": 326604,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/recorder-v0.1.4/recorder-0.1.4.zip"
+        "sha256": "34210df2dcda2597817573e3c6f7c276da09c8c64270ce8af34757aa6ae41028",
+        "size": 106506,
+        "unpackedSize": 328227,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/recorder-v0.1.5/recorder-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/recorder.json",
-        "sha256": "9179a9d9b965d5a7b8f843d9f009c6aca7239fc3397191399d293b88005048e0",
-        "size": 1653
+        "sha256": "d7c8643e030bd00357cb127df3a8111af12a925c36c4ec6e92ab93cd5b37e560",
+        "size": 2199
       },
       "icon": {
         "path": "recorder/icon.svg",
@@ -1296,15 +1315,15 @@
           "title": "Диктофон"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/recorder-v0.1.4/recorder-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/recorder-v0.1.5/recorder-0.1.5.package.json",
       "optionalDependencies": [
         {
           "id": "inbox",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         },
         {
           "id": "spending",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -1315,23 +1334,24 @@
         "productivity"
       ],
       "title": "Recorder",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 19,
-        "sha256": "bc73086d1e519644afd3cb1b576aaa04a1f4a6fb454f3e945358473d3046db18",
-        "size": 69144,
-        "unpackedSize": 198924,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/rpg-v0.1.4/rpg-0.1.4.zip"
+        "sha256": "d5ea781c7592f587006db6b220372362d31bd1915664a3f66634feba5e8ee977",
+        "size": 69201,
+        "unpackedSize": 199397,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/rpg-v0.1.5/rpg-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/rpg.json",
-        "sha256": "0b11e4ba6a67bec2c9d57f23698e52a9e6cd6a991a32df1fc26308dcc2cf5b3b",
-        "size": 1648
+        "sha256": "e24b7db55462772a010380ea79266971a397b397a2825b2aeeecd2406830748a",
+        "size": 2194
       },
       "icon": {
         "path": "life-rpg/icon.svg",
@@ -1353,23 +1373,23 @@
           "title": "Жизнь-RPG"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/rpg-v0.1.4/rpg-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/rpg-v0.1.5/rpg-0.1.5.package.json",
       "optionalDependencies": [
         {
           "id": "achievements",
-          "version": ">=0.1.4"
+          "version": ">=0.1.6"
         },
         {
           "id": "health",
-          "version": ">=0.1.4"
-        },
-        {
-          "id": "pet",
           "version": ">=0.1.5"
         },
         {
+          "id": "pet",
+          "version": ">=0.1.6"
+        },
+        {
           "id": "spending",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -1380,15 +1400,16 @@
         "habits"
       ],
       "title": "Life RPG",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 268,
-        "sha256": "dc1287e898a683f55fbfbb39e8843a3c9768841d0074eb27d0d8171540f20cb7",
-        "size": 4297040,
-        "unpackedSize": 5732164,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/snake-wanderer-v0.1.1/snake-wanderer-0.1.1.zip"
+        "sha256": "24ecf5445f1aaf618230adef6254224c23a955cb6368b6f60dc83cf39da14286",
+        "size": 4297262,
+        "unpackedSize": 5735151,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/snake-wanderer-v0.1.2/snake-wanderer-0.1.2.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1396,8 +1417,8 @@
       },
       "details": {
         "path": "catalog/details/snake-wanderer.json",
-        "sha256": "1282a9b6a7115c5cb2dcedd5e8d0132441f4abb4d489e2960daaa4b484f9c51b",
-        "size": 3595
+        "sha256": "54a2e65dd2a296d39edc91aa538fb7f1b415c51407c2a6a7a6a8fde5523a4d17",
+        "size": 4141
       },
       "icon": {
         "path": "snake-wanderer/icon.svg",
@@ -1419,7 +1440,7 @@
           "title": "Змейка-странник"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/snake-wanderer-v0.1.1/snake-wanderer-0.1.1.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/snake-wanderer-v0.1.2/snake-wanderer-0.1.2.package.json",
       "publisher": "billerens",
       "summary": "A snake crawls an endless 3D archipelago: challenges by choice, relics that grow into builds and upgrades that stay",
       "tags": [
@@ -1428,15 +1449,16 @@
         "arcade"
       ],
       "title": "Snake Wanderer",
-      "version": "0.1.1"
+      "updated": "2026-12-03",
+      "version": "0.1.2"
     },
     {
       "archive": {
         "fileCount": 25,
-        "sha256": "16ac9da76c33ecb9eec0946527f3b8ad84a944ccaab6f790fcbbfe5900f6f486",
-        "size": 90811,
-        "unpackedSize": 298825,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/solitaire-rogue-v0.1.4/solitaire-rogue-0.1.4.zip"
+        "sha256": "18d715d0c74597101d8c2645c6cfb18d28b32d94915ecd527a03367246cb4df7",
+        "size": 90959,
+        "unpackedSize": 300755,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/solitaire-rogue-v0.1.5/solitaire-rogue-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1444,8 +1466,8 @@
       },
       "details": {
         "path": "catalog/details/solitaire-rogue.json",
-        "sha256": "cb75456d9c02697ca6c545d3ea445cba8e73809873cc09fbe91b2dee688d76d8",
-        "size": 1667
+        "sha256": "05ea654639de7aed4efeaa9dcaede9f18a12f1135617403471c008704b4acd22",
+        "size": 2213
       },
       "icon": {
         "path": "solitaire-rogue/icon.svg",
@@ -1466,7 +1488,7 @@
           "title": "Пасьянс-рогалик"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/solitaire-rogue-v0.1.4/solitaire-rogue-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/solitaire-rogue-v0.1.5/solitaire-rogue-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Chain solitaire, half a minute a deal: cards left on the table put out candles, relics rewrite the rules",
       "tags": [
@@ -1474,23 +1496,24 @@
         "cards"
       ],
       "title": "Solitaire Rogue",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "a3ccb0ad544da9f312b21667868f82dc0df84c1361d10aa4e1c9234c21791cf8",
-        "size": 116109,
-        "unpackedSize": 360561,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/spending-v0.1.4/spending-0.1.4.zip"
+        "sha256": "7b94d550c7d866e64778dc3c5c35eae683b603b9b9263b4344370cdc9e2817e3",
+        "size": 116198,
+        "unpackedSize": 361515,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/spending-v0.1.5/spending-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/spending.json",
-        "sha256": "33749b4213ca36c2b63cd44c50a6b476f4aa73d4e96f5851217d1f3323f53bfb",
-        "size": 1653
+        "sha256": "701c31fa631adabea17c4ac4bfa8293e1ad3ec9beefb4eb7e6e9358c33c1f0e4",
+        "size": 2199
       },
       "icon": {
         "path": "spending/icon.svg",
@@ -1511,11 +1534,11 @@
           "title": "Траты"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/spending-v0.1.4/spending-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/spending-v0.1.5/spending-0.1.5.package.json",
       "optionalDependencies": [
         {
           "id": "health",
-          "version": ">=0.1.4"
+          "version": ">=0.1.5"
         }
       ],
       "publisher": "billerens",
@@ -1525,7 +1548,8 @@
         "reports"
       ],
       "title": "Spending",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
@@ -1576,10 +1600,10 @@
     {
       "archive": {
         "fileCount": 24,
-        "sha256": "5cc2f4931212244227ad363781ce949a1099048f69ecb855a5359fc53dda2460",
-        "size": 108137,
-        "unpackedSize": 344357,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/subway-v0.1.4/subway-0.1.4.zip"
+        "sha256": "70c0a2c13a6bcd95e8fe9046a7ff07695d801992d88b0c48b9a0a3c2d5e35876",
+        "size": 108246,
+        "unpackedSize": 345724,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/subway-v0.1.5/subway-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1587,8 +1611,8 @@
       },
       "details": {
         "path": "catalog/details/subway.json",
-        "sha256": "692cc60d34585e3dccb6108bdcd3244d73fa17ff05779d90c47462ffb9615a0e",
-        "size": 1396
+        "sha256": "9a3bbf97b47672687d05a0e1368dc271b04db78d58b2fc2af3f4c7bd5f27c55f",
+        "size": 1942
       },
       "icon": {
         "path": "subway/icon.svg",
@@ -1609,7 +1633,7 @@
           "title": "Подземка"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/subway-v0.1.4/subway-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/subway-v0.1.5/subway-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Build a metro: stations make demand, trains carry it, a finished city is handed over for the next one",
       "tags": [
@@ -1617,15 +1641,16 @@
         "transport"
       ],
       "title": "Underground",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 35,
-        "sha256": "8e396067ae986aa60640c17380606265885e09b5381ade4394f4aa9a83e3f5f1",
-        "size": 356668,
-        "unpackedSize": 1526431,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/tide-runner-v0.3.1/tide-runner-0.3.1.zip"
+        "sha256": "a39ef830aa7bce284952e5137e3781c104465b4db79c015b99ff70534dd8793c",
+        "size": 356924,
+        "unpackedSize": 1528500,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/tide-runner-v0.3.2/tide-runner-0.3.2.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1633,8 +1658,8 @@
       },
       "details": {
         "path": "catalog/details/tide-runner.json",
-        "sha256": "6550104f1d5e2833727fb31641776f6eb25de95f4059c0dc36ca78bb3f4476d6",
-        "size": 5713
+        "sha256": "a80f6d489e83405279858a2a26baafcbe8f0166609136df1b1290073f2da9f67",
+        "size": 6259
       },
       "icon": {
         "path": "tide-runner/icon.svg",
@@ -1656,7 +1681,7 @@
           "title": "Гребень"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/tide-runner-v0.3.1/tide-runner-0.3.1.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/tide-runner-v0.3.2/tide-runner-0.3.2.package.json",
       "publisher": "billerens",
       "summary": "Dodge oncoming trains, jump between freight cars and slide through harbour tunnels. Learn each pattern as the railway picks up speed.",
       "tags": [
@@ -1665,15 +1690,16 @@
         "arcade"
       ],
       "title": "Crestline",
-      "version": "0.3.1"
+      "updated": "2026-12-03",
+      "version": "0.3.2"
     },
     {
       "archive": {
         "fileCount": 21,
-        "sha256": "99eac824f3f0578b80a308780d6483b59d3e7a2b2acd7c2791947d89a0c0ba9f",
-        "size": 104204,
-        "unpackedSize": 365772,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/tower-v0.1.4/tower-0.1.4.zip"
+        "sha256": "6841fb4a85b9e8d5f22018ca4a27792831c97b3d6b9ca45cca2df0bbefab95a2",
+        "size": 104358,
+        "unpackedSize": 368043,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/tower-v0.1.5/tower-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1681,8 +1707,8 @@
       },
       "details": {
         "path": "catalog/details/tower.json",
-        "sha256": "e6286d7d6341e4a2a6fcaf6136b88f6360d36c7451180d635d9b72bd7d2541b8",
-        "size": 1395
+        "sha256": "c5e457b96adda7e4875614bcefcd5e93627651d38f125619e24c594ce9bc7dbe",
+        "size": 1941
       },
       "icon": {
         "path": "tower/icon.svg",
@@ -1703,7 +1729,7 @@
           "title": "Башня"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/tower-v0.1.4/tower-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/tower-v0.1.5/tower-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Choose doors, read enemy intents, and combine moves with relics. Every climb leaves shards for the next attempt.",
       "tags": [
@@ -1711,15 +1737,16 @@
         "tactics"
       ],
       "title": "Tower",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 34,
-        "sha256": "45164d610b817020c2dcb03699268282d720d5f4ffcda63705c91f431d4a33ce",
-        "size": 122860,
-        "unpackedSize": 495827,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/train-switches-v0.1.4/train-switches-0.1.4.zip"
+        "sha256": "fd110ee9ea00808f867f3bd0ea52e0d1105eab46fb96b874252d04118c38e38f",
+        "size": 122959,
+        "unpackedSize": 497384,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/train-switches-v0.1.5/train-switches-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1727,8 +1754,8 @@
       },
       "details": {
         "path": "catalog/details/train-switches.json",
-        "sha256": "3f8d5f1834393f79dd6a5b36b92a1a81bcefcaef1af3d3c92e937ebf9a4a948f",
-        "size": 1665
+        "sha256": "b560dfbfa4da32d11ce0d3138dd9b84bb4a782935cb87cfc2504f96b28c5c1aa",
+        "size": 2211
       },
       "icon": {
         "path": "train-switches/icon.svg",
@@ -1749,7 +1776,7 @@
           "title": "Ветки поездов"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/train-switches-v0.1.4/train-switches-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/train-switches-v0.1.5/train-switches-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Set the switches: every train to the station of its colour, no crashes",
       "tags": [
@@ -1757,23 +1784,24 @@
         "transport"
       ],
       "title": "Train Switches",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 28,
-        "sha256": "fd626f0589316d0ee31be05dc5c8b8ffab7ce292315ea2330152c7d367061aec",
-        "size": 91636,
-        "unpackedSize": 261815,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/voice-adventure-v0.1.4/voice-adventure-0.1.4.zip"
+        "sha256": "f1fe59e10cc60ce3f07edb9f950342e8f4a623185d2e338d5206d73535f45bfe",
+        "size": 91687,
+        "unpackedSize": 262344,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/voice-adventure-v0.1.5/voice-adventure-0.1.5.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/voice-adventure.json",
-        "sha256": "e9d036b511b0fc489261bdde0690f5eacdcc712dc23432d8ba42359a4fe47b77",
-        "size": 1667
+        "sha256": "60a70c9d138cb2fd11bd3a228a9e9d70deef9cd1033cbe556be91e704a0e3f63",
+        "size": 2213
       },
       "icon": {
         "path": "voice-adventure/icon.svg",
@@ -1795,7 +1823,7 @@
           "title": "Текстовое приключение для дороги"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/voice-adventure-v0.1.4/voice-adventure-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/voice-adventure-v0.1.5/voice-adventure-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "A voice quest for the road: played by voice in headphones, with no network and no screen. The model writes the chapters ahead of time while there is a network",
       "tags": [
@@ -1804,23 +1832,24 @@
         "ai"
       ],
       "title": "Text Adventure for the Road",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 28,
-        "sha256": "3426e30434084a488fdbfa379c9150cbed6c0005a3f4e73ba2d0f510e8924c2f",
-        "size": 108112,
-        "unpackedSize": 337562,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/wallpapers-v0.1.5/wallpapers-0.1.5.zip"
+        "sha256": "a26dd8f77369e3a122acadc62e17a670e2787aca5ac7e959a10f04fb210f4d49",
+        "size": 108182,
+        "unpackedSize": 338314,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/wallpapers-v0.1.6/wallpapers-0.1.6.zip"
       },
       "compatibility": {
         "minAxikoApi": 1
       },
       "details": {
         "path": "catalog/details/wallpapers.json",
-        "sha256": "84d9373e2b4d9b3107809b78636511a9a18f8f6634a791d5e25d4625e149eaf0",
-        "size": 2207
+        "sha256": "54991e02273c5a9ae8fb8f0717e2352c9e8c0e1635c1b503a53ff8dabe197c38",
+        "size": 2753
       },
       "icon": {
         "path": "wallpapers/icon.svg",
@@ -1841,7 +1870,7 @@
           "title": "Обои дня"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/wallpapers-v0.1.5/wallpapers-0.1.5.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/wallpapers-v0.1.6/wallpapers-0.1.6.package.json",
       "publisher": "billerens",
       "summary": "Every morning a photo from open sources to match the weather, the season and your taste — for the outer and inner Fold screens and the lock screen, with the author and license",
       "tags": [
@@ -1849,15 +1878,16 @@
         "widget"
       ],
       "title": "Wallpaper of the Day",
-      "version": "0.1.5"
+      "updated": "2026-12-03",
+      "version": "0.1.6"
     },
     {
       "archive": {
         "fileCount": 22,
-        "sha256": "84fcd83e9cf7020602c51263fafc7c6ec5a790f0bc6c67e339fa4a6e0528509b",
-        "size": 140863,
-        "unpackedSize": 523322,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/wave-survival-v0.1.4/wave-survival-0.1.4.zip"
+        "sha256": "e5dda37988fe18fbc20ef7f40b9bad6f1f73275abc9121171e929d83d3edfe1c",
+        "size": 140976,
+        "unpackedSize": 524503,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/wave-survival-v0.1.5/wave-survival-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1865,8 +1895,8 @@
       },
       "details": {
         "path": "catalog/details/wave-survival.json",
-        "sha256": "4a26e3cb61c81dd2a31c8b8228b772e04966cb852404fc979bc7744e983bd634",
-        "size": 1663
+        "sha256": "8558f380025c6bbb998440749a900253591371cf3224a080fd85367f136f0a5a",
+        "size": 2209
       },
       "icon": {
         "path": "wave-survival/icon.svg",
@@ -1887,7 +1917,7 @@
           "title": "Последний рубеж"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/wave-survival-v0.1.4/wave-survival-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/wave-survival-v0.1.5/wave-survival-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "The hero fires on their own; you steer with a finger or the keyboard and pick upgrades; five minutes of chaos",
       "tags": [
@@ -1895,15 +1925,16 @@
         "roguelike"
       ],
       "title": "Last Bastion",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     },
     {
       "archive": {
         "fileCount": 32,
-        "sha256": "c47de13e653e719e922f18fe605babc4f7a49e8c23657579c3a7631b47af34f4",
-        "size": 285732,
-        "unpackedSize": 1013733,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/word-weaver-v0.1.4/word-weaver-0.1.4.zip"
+        "sha256": "03dcc13cfb1ad4fae3925be393256f636ca32ed93d8de759a181294a6dfcbe9d",
+        "size": 285814,
+        "unpackedSize": 1014693,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/word-weaver-v0.1.5/word-weaver-0.1.5.zip"
       },
       "compatibility": {
         "gamesEngine": 1,
@@ -1911,8 +1942,8 @@
       },
       "details": {
         "path": "catalog/details/word-weaver.json",
-        "sha256": "5da86669e9e75e097effd01ec9ae8258e729a8e713c94bb2a11c2d180446d160",
-        "size": 1659
+        "sha256": "fd3a5b16560f3786988fbb21f5cac37fd0a8d7f33ff163d1bb3b5b5ec64e845e",
+        "size": 2205
       },
       "icon": {
         "path": "word-weaver/icon.svg",
@@ -1933,7 +1964,7 @@
           "title": "Словоплёт"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/word-weaver-v0.1.4/word-weaver-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/word-weaver-v0.1.5/word-weaver-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Weave Russian words from a wheel of letters: words are the bricks of your own town",
       "tags": [
@@ -1941,7 +1972,8 @@
         "puzzle"
       ],
       "title": "Word Weaver",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     }
   ],
   "schemaVersion": 1

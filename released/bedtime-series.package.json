@@ -6,7 +6,7 @@
   "dependencies": [
     {
       "id": "voice-adventure",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "entry": "code/ui/index.html",
@@ -98,8 +98,8 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "c51e82b430b5885e489f2658bef916d954eac8a0b4fc48d97df0eb4f5c39969e",
-      "size": 29182
+      "sha256": "a6feef3a20dedaed645bd94ffb8e838b7d47c83a63aa675e3f803c6cf95d7ca4",
+      "size": 29961
     }
   ],
   "id": "bedtime-series",
@@ -115,5 +115,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.5"
+  "version": "0.1.6"
 }

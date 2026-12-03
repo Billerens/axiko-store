@@ -88,8 +88,8 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "9c66fe45d85a56d778fb96c29d5872f96419bbec8fe36a690afb82f78b8e5245",
-      "size": 20456
+      "sha256": "3efb1bc330e692803a5c5c7b3d4e53b974f242b4d3d80278e5931537f4293381",
+      "size": 20778
     }
   ],
   "id": "horoscope",
@@ -99,19 +99,19 @@
   "optionalDependencies": [
     {
       "id": "achievements",
-      "version": ">=0.1.4"
+      "version": ">=0.1.6"
     },
     {
       "id": "health",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     },
     {
       "id": "rpg",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     },
     {
       "id": "spending",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "publisher": "billerens",
@@ -120,5 +120,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

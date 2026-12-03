@@ -93,13 +93,13 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "351a9b2bb099aa034ce563535fd4cb261b7322c700bd2aec6062951602ec87ed",
-      "size": 39995
+      "sha256": "8c4c1b5a87e9deb67574e486b3a7ae91da975d1d9757ca5e8c16b9beed8d523e",
+      "size": 40839
     },
     {
       "path": "code/ui/item.html",
-      "sha256": "e42ff445e094044aad510f091ffb579b7470529510d4d53a8b91a846358b7262",
-      "size": 32465
+      "sha256": "1b2e370ac6e62a722ec04f3f636318e6de0f2b424f99512ae5dfc8f6c2fb0ca1",
+      "size": 33244
     }
   ],
   "id": "recorder",
@@ -109,11 +109,11 @@
   "optionalDependencies": [
     {
       "id": "inbox",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     },
     {
       "id": "spending",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "publisher": "billerens",
@@ -122,5 +122,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

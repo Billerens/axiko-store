@@ -103,8 +103,8 @@
     },
     {
       "path": "code/ui/inbox.css",
-      "sha256": "028a9dae51aa53aa4952c0ca32e63837ff807e9b4ce87e7a8c2b076e7f00144e",
-      "size": 7324
+      "sha256": "9e3d8f955b38d730fcf5d90614e7b42e94d618ab3b45ed260107fcd0ada80a12",
+      "size": 8152
     },
     {
       "path": "code/ui/inbox.js",
@@ -128,5 +128,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

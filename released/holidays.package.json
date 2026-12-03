@@ -68,8 +68,8 @@
     },
     {
       "path": "code/ui/holidays.css",
-      "sha256": "9cd628f2d215937d67d6b1be30e124504a68428e98502bf87fc111c988c295cb",
-      "size": 2828
+      "sha256": "8652f481a0988d4b6f930cadb66be34c35b0481503b5c1b60453261c78dd30c3",
+      "size": 3200
     },
     {
       "path": "code/ui/holidays.js",
@@ -93,5 +93,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

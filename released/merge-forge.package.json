@@ -1108,8 +1108,8 @@
     },
     {
       "path": "code/ui/adventures.css",
-      "sha256": "d93c690281975c795116344330d2f4f80001d505d2c65d9f22d7a15132bc91d8",
-      "size": 3432
+      "sha256": "adbaf5dad3314b1adcb679c13a620e330e93648cd5159a6a761149ac08c3baaa",
+      "size": 3923
     },
     {
       "path": "code/ui/adventures.js",
@@ -1123,8 +1123,8 @@
     },
     {
       "path": "code/ui/artifacts.css",
-      "sha256": "50fbd861cd37c97e245513e3e2d04e509a31c6ec02820da39cec83a53cdbaf0f",
-      "size": 5833
+      "sha256": "8ea1a30648c2499734aad915258d99917c6e07130ec9f59b903d4af0fbaade7e",
+      "size": 6906
     },
     {
       "path": "code/ui/artifacts.js",
@@ -1133,8 +1133,8 @@
     },
     {
       "path": "code/ui/game.css",
-      "sha256": "3288d1435ae7f57598ee0f4b405c0f548b62178b88749e10a98f9c7e55839a39",
-      "size": 35130
+      "sha256": "0423e6274c52d084325094d6eb365232b124bcd4eb8b06ba9ea21d67f9b99338",
+      "size": 38812
     },
     {
       "path": "code/ui/game.js",
@@ -1153,8 +1153,8 @@
     },
     {
       "path": "code/ui/outpost.css",
-      "sha256": "8a5af528116f1c6895abbc58a061b112f841e9ffa50cac65bc2f68c564942988",
-      "size": 15218
+      "sha256": "46e99a966734cac1755981d2d90aa68b3cb02779faa6e6c22d08f7fd93782a07",
+      "size": 17068
     },
     {
       "path": "code/ui/outpost.js",
@@ -1181,5 +1181,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.8.0"
+  "version": "0.8.1"
 }

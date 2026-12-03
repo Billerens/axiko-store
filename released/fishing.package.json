@@ -98,8 +98,8 @@
     },
     {
       "path": "code/ui/game.css",
-      "sha256": "ddcf127ea152a790a30a2b03acabf896b8ee2f6c32e0bcd93bd198a57374a4d1",
-      "size": 11175
+      "sha256": "f096bb8c69cf7852d7f00da8824f84138a35b23a5d4e62b81c253cc0c10c58a5",
+      "size": 12370
     },
     {
       "path": "code/ui/game.js",
@@ -131,5 +131,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

@@ -138,8 +138,8 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "99b3a1a0719c7d59c0ba161c82dc047a2070d4cc8fabc4df7bc6e73f204ebd11",
-      "size": 21095
+      "sha256": "2714ab6098d4ae8d6aef410cce66056a0219901d15ccd181c0cc93ad9f87d2d8",
+      "size": 21624
     }
   ],
   "id": "voice-adventure",
@@ -153,5 +153,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

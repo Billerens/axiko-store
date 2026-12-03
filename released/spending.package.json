@@ -118,8 +118,8 @@
     },
     {
       "path": "code/ui/index.html",
-      "sha256": "48da3d3713e1c1473d107fda982bb2a26aafd9407b492f370c6cc7fef90f0d06",
-      "size": 69535
+      "sha256": "fc4aa9ad4d0ee530ad41f14659a0f14afe88968f64b5dc5e568f11d1b1e5a204",
+      "size": 70489
     }
   ],
   "id": "spending",
@@ -132,7 +132,7 @@
   "optionalDependencies": [
     {
       "id": "health",
-      "version": ">=0.1.4"
+      "version": ">=0.1.5"
     }
   ],
   "publisher": "billerens",
@@ -141,5 +141,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }
