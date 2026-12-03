@@ -135,6 +135,10 @@ def deterministic_zip(payload: dict[str, bytes]) -> bytes:
     return output.getvalue()
 
 
+# Licenses under which a mod of a package may be published through an Axiko catalog without asking.
+MOD_FRIENDLY_LICENSES = {'LicenseRef-Axiko-Store-1.0'}
+
+
 def collect_payload(folder: Path, license_raw: bytes):
     payload, excluded, audit = {}, [], []
     if not (folder / 'README.md').is_file():
@@ -440,7 +444,9 @@ def package(folder: Path, output: Path, args, license_raw: bytes, ids: dict[str,
         entry['extends'] = mod['extends']
         listing_notes.extend(mod['notes'])
         listed_target = published.get(mod['extends'])
-        if listed_target is not None and (listed_target.get('publisher') != args.publisher or listed_target.get('license') != args.license_id):
+        # The Axiko Store License lets anyone publish a mod of the package through an Axiko catalog.
+        mod_allowed = listed_target is not None and listed_target.get('license') in MOD_FRIENDLY_LICENSES
+        if listed_target is not None and not mod_allowed and (listed_target.get('publisher') != args.publisher or listed_target.get('license') != args.license_id):
             listing_notes.append('the target is published by someone else or under another license: check that it allows derived works')
     if details is not None:
         # What is read when the package is opened goes to a file of its own, pinned from the card.

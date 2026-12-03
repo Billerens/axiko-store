@@ -1,7 +1,7 @@
 {
   "id": "health",
   "kind": "module",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "title": "Health and Habits",
   "summary": "Sleep, steps, water, scheduled medications and habits with streaks; a weekly sleep review and a daily summary for Pet, Achievements, Life RPG and Horoscope",
   "tags": ["health", "habits"],

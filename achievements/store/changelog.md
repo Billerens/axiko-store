@@ -1,5 +1,9 @@
 # Life Achievements: what’s new
 
+## 0.1.7 — 2026-12-03
+
+- The package is now distributed under the Axiko Store License 1.0: you may use and change it in Axiko and share your changes as mods through Axiko catalogs, but not copy it out of Axiko or pass it off as your own. Earlier versions stay under Apache-2.0.
+
 ## 0.1.6 — 2026-12-03
 
 - Font sizes and spacing now come from Axiko’s theme tokens, so a theme or the Stylizer changes them here too. Older Axiko builds keep the previous sizes.

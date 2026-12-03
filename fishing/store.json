@@ -1,7 +1,7 @@
 {
   "id": "fishing",
   "kind": "game",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "title": "Fishing",
   "summary": "Cast, hook, reel in — and an aquarium that earns while the phone is in your pocket",
   "tags": ["simulation", "relaxing"],

@@ -1,7 +1,7 @@
 {
   "id": "focus",
   "kind": "module",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "title": "Focus",
   "summary": "A work timer: the phone goes into Do Not Disturb, messages pile up in Inbox, distracting apps won’t open, and at the end you get a summary of what you missed",
   "tags": ["productivity", "timer"],

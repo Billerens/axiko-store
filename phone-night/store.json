@@ -1,7 +1,7 @@
 {
   "id": "phone-night",
   "kind": "module",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "title": "The Secret Life of the Phone",
   "summary": "A morning report on what the phone did at night: who woke it, what drained the battery, and a tap to rein that app in — with a smile, but every number is real",
   "tags": ["phone", "reports"],

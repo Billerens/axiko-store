@@ -1,7 +1,7 @@
 {
   "id": "garden",
   "kind": "game",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "title": "Garden",
   "summary": "Plants grow by the real clock; cross them by exact rules of inheritance to breed new varieties and fill an album of 258 entries",
   "tags": ["simulation", "relaxing", "real time"],

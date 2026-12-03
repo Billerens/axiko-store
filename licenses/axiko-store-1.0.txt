@@ -1,0 +1,128 @@
+Axiko Store License 1.0
+
+Copyright (c) 2026 Billerens
+
+The English text below is the license. The Russian text after it is a translation
+for convenience; where they differ, the English text applies.
+
+1. Terms
+
+"The package" is the software, art, sound, text, game design and other material in
+this package, in this and later versions published under this license.
+"Axiko" is the Axiko application. "An Axiko catalog" is a catalog of packages that
+Axiko reads in the format of the Axiko Store repository.
+"A mod" is a package of kind "mod" in an Axiko catalog that names the package as
+the one it extends.
+
+2. What you may do
+
+a) Install the package in Axiko and use it on your devices for any purpose,
+   personal or at work.
+b) Change the package on your own devices, by hand or with an agent, and keep
+   your changes through updates.
+c) Publish your changes as a mod of the package through an Axiko catalog. The mod
+   may contain the package's files only as far as the mod format needs them (its
+   base and reference files), must be applied over the package installed from its
+   publisher, and must carry this license and the package's notices.
+d) Copy the package as part of backups of your own Axiko workspace.
+
+3. What you may not do
+
+Except as section 2 allows, you may not:
+a) distribute, publish, sell, rent or sublicense the package or any part of it,
+   changed or not;
+b) use the package or any part of it — its code, art, sound, text or game
+   design as written — in other software, products or services, or make works
+   from it that run outside Axiko;
+c) present the package or your changes to it as your own work, or remove the
+   author's name or the notices;
+d) use the package's name, the name Axiko or their logos for your own work,
+   except to say that a mod is made for the package.
+
+4. Other parts
+
+Parts of the package made by others (libraries, fonts, sounds and the like) keep
+their own licenses, named in the package's notices. This license does not change
+them.
+
+5. Ending
+
+If you break this license, your permissions under it end. If you stop within 30
+days after the licensor tells you, your permissions come back.
+
+6. Earlier versions
+
+Versions of the package published earlier under another license stay under that
+license.
+
+7. No warranty
+
+The package is provided as is, without any warranty. The licensor is not liable
+for any damage that comes from it or from its use, to the extent the law allows.
+
+
+------------------------------------------------------------------------------
+
+Лицензия Axiko Store 1.0 (перевод)
+
+© 2026 Billerens
+
+Это перевод для удобства. Если он расходится с английским текстом выше,
+действует английский текст.
+
+1. Понятия
+
+«Пакет» — программы, рисунки, звуки, тексты, игровой замысел и другие материалы
+этого пакета, в этой и следующих версиях, выпущенных под этой лицензией.
+«Axiko» — приложение Axiko. «Каталог Axiko» — каталог пакетов, который Axiko
+читает в формате репозитория Axiko Store.
+«Мод» — пакет вида «mod» в каталоге Axiko, который называет этот пакет тем,
+который он дополняет.
+
+2. Что можно
+
+а) Устанавливать пакет в Axiko и пользоваться им на своих устройствах для любых
+   целей, личных и рабочих.
+б) Менять пакет на своих устройствах, вручную или с помощью агента, и сохранять
+   свои правки при обновлениях.
+в) Публиковать свои правки как мод пакета через каталог Axiko. Мод может
+   содержать файлы пакета только в той мере, в какой их требует формат мода
+   (исходные и изменённые файлы), должен ставиться поверх пакета, установленного
+   от его издателя, и должен содержать эту лицензию и уведомления пакета.
+г) Копировать пакет в составе резервных копий своей рабочей папки Axiko.
+
+3. Чего нельзя
+
+Кроме того, что разрешает раздел 2, нельзя:
+а) распространять, публиковать, продавать, сдавать в аренду или передавать права
+   на пакет или любую его часть, изменённую или нет;
+б) использовать пакет или любую его часть — код, рисунки, звуки, тексты или
+   игровой замысел в том виде, в каком он записан, — в других программах,
+   продуктах или сервисах, или делать на его основе работы, которые работают
+   вне Axiko;
+в) выдавать пакет или свои правки к нему за свою работу, удалять имя автора или
+   уведомления;
+г) называть свою работу именем пакета, именем Axiko или использовать их логотипы,
+   кроме указания, что мод сделан для этого пакета.
+
+4. Чужие части
+
+Части пакета, сделанные другими (библиотеки, шрифты, звуки и подобное),
+остаются под своими лицензиями, указанными в уведомлениях пакета. Эта лицензия
+их не меняет.
+
+5. Прекращение
+
+Если вы нарушите эту лицензию, ваши права по ней прекращаются. Если вы прекратите
+нарушение в течение 30 дней после того, как правообладатель вам об этом сообщит,
+права возвращаются.
+
+6. Прежние версии
+
+Версии пакета, выпущенные раньше под другой лицензией, остаются под ней.
+
+7. Без гарантий
+
+Пакет предоставляется как есть, без каких-либо гарантий. Правообладатель не
+отвечает за ущерб от пакета или его использования в той мере, в какой это
+допускает закон.

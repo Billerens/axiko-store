@@ -1,7 +1,7 @@
 {
   "id": "stylizer",
   "kind": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Stylizer",
   "summary": "Change Axiko's design tokens — colors, fonts, font sizes, spacing, corners — with the screen itself as the preview, and save the result as a theme",
   "tags": ["appearance", "themes"],

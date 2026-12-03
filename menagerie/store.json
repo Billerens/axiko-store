@@ -1,7 +1,7 @@
 {
   "id": "menagerie",
   "kind": "game",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "title": "Menagerie",
   "summary": "Breed remarkable beasts, improve your bloodline and win tournaments.",
   "tags": ["simulation", "breeding"],

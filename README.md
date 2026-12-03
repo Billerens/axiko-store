@@ -87,7 +87,7 @@ ZIP имеет структуру `package.json`, `README.md`, `LICENSE`, `code/
 Правило проверяется, а не держится на памяти. В `released/<id>.package.json` лежит манифест выпуска, который опубликован сейчас, с хешем каждого файла. Проверка и сборщик сравнивают с ним исходники и останавливаются, если файлы изменились, а версия осталась прежней:
 
 ```powershell
-python tools/store/versions.py check --store . --licensefile LICENSE --exclude sparks-ring
+python tools/store/versions.py check --store . --licensefile licenses/axiko-store-1.0.txt --exclude sparks-ring
 ```
 
 Тот же вопрос задают тесты (`tools/store/tests/test_repository_versions.py`): в коммите не должно остаться пакета, чьи файлы отличаются от опубликованного выпуска при той же версии. Изменили пакет — поднимите `version` в его `store.json` в том же коммите, затем соберите, опубликуйте и запишите выпуск (ниже). Пакет, который не менялся, не пересобирается и сохраняет свой архив.
@@ -108,8 +108,8 @@ python tools/store/build_catalog.py `
   --out ../axiko-store-dist `
   --download-url-template 'https://github.com/Billerens/axiko-store/releases/download/{id}-v{version}' `
   --publisher billerens `
-  --licensefile LICENSE `
-  --license-id Apache-2.0 `
+  --licensefile licenses/axiko-store-1.0.txt `
+  --license-id LicenseRef-Axiko-Store-1.0 `
   --exclude sparks-ring
 python tools/store/validate_metadata.py --index ../axiko-store-dist/index.json
 ```
@@ -128,6 +128,8 @@ python tools/store/versions.py record --store . --built ../axiko-store-dist
 
 ## Лицензия
 
-Собственный код Axiko Store, включая официальные модули и игры, распространяется по [Apache License 2.0](LICENSE). Новые выпуски указывают идентификатор `Apache-2.0` в манифесте и включают текст лицензии в корень ZIP.
+Пакеты Axiko Store — модули и игры — распространяются по [лицензии Axiko Store 1.0](licenses/axiko-store-1.0.txt): их можно ставить и использовать в Axiko, менять на своих устройствах (в том числе агентом) и публиковать свои правки модами через каталоги Axiko; распространять пакеты или их части отдельно, переносить в другие продукты и выдавать за своё нельзя. Выпуски указывают в манифесте идентификатор `LicenseRef-Axiko-Store-1.0` и включают текст лицензии в корень ZIP. Версии, выпущенные раньше под Apache-2.0, остаются под ней.
 
-У сторонних материалов действуют собственные условия. Например, Three.js распространяется по MIT, а словарь «Словоплёта» — по CC BY-SA 4.0. Их лицензии и сведения об авторах входят в соответствующие ZIP. [Лицензия Three.js](freeboard/vendor/three-0.160.0/LICENSE) · [Условия словаря](word-weaver/_data/assets/LICENSE.txt)
+Инструменты, схемы и документация формата (`tools/`, `docs/`) распространяются по [Apache License 2.0](LICENSE), чтобы любой мог собрать свой каталог.
+
+У сторонних материалов действуют собственные условия. Например, Three.js распространяется по MIT, а словарь «Словоплёта» — по CC BY-SA 4.0. Их лицензии и сведения об авторах входят в соответствующие ZIP. [Лицензия Three.js](snake-wanderer/vendor/three-0.160.0/LICENSE) · [Условия словаря](word-weaver/_data/assets/LICENSE.txt)

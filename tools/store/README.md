@@ -21,8 +21,8 @@ python tools/store/build_catalog.py `
   --out ../axiko-store-dist `
   --download-url-template 'https://github.com/Billerens/axiko-store/releases/download/{id}-v{version}' `
   --publisher billerens `
-  --licensefile LICENSE `
-  --license-id Apache-2.0 `
+  --licensefile licenses/axiko-store-1.0.txt `
+  --license-id LicenseRef-Axiko-Store-1.0 `
   --exclude sparks-ring
 ```
 
@@ -69,11 +69,11 @@ python tools/store/language.py --store . --json            # полный отч
 Сравниваются хеши файлов, а не байты ZIP, поэтому результат не зависит от версии Python и zlib на машине сборки. Ту же проверку без сборки делает `versions.py check`; она же входит в тесты. После публикации `versions.py record --built <папка сборки>` переносит манифесты новых выпусков в `released/`.
 
 ```powershell
-python tools/store/versions.py check --store . --licensefile LICENSE --exclude sparks-ring
+python tools/store/versions.py check --store . --licensefile licenses/axiko-store-1.0.txt --exclude sparks-ring
 python tools/store/versions.py record --store . --built ../axiko-store-dist
 ```
 
-Официальный магазин передаёт `--license-id Apache-2.0` и свой файл `LICENSE`. Для своего магазина передайте идентификатор выбранной лицензии и соответствующий файл через `--licensefile`. Сборщик копирует этот файл в корень каждого ZIP под именем `LICENSE` и записывает идентификатор в каталог и манифест. Если опустить `--license-id`, в метаданные попадёт `UNLICENSED`. Сохраняйте лицензии сторонних ресурсов рядом с самими ресурсами.
+Официальный магазин передаёт `--license-id LicenseRef-Axiko-Store-1.0` и файл `licenses/axiko-store-1.0.txt`. Для своего магазина передайте идентификатор выбранной лицензии и соответствующий файл через `--licensefile`. Сборщик копирует этот файл в корень каждого ZIP под именем `LICENSE` и записывает идентификатор в каталог и манифест. Если опустить `--license-id`, в метаданные попадёт `UNLICENSED`. Сохраняйте лицензии сторонних ресурсов рядом с самими ресурсами.
 
 В папке пакета нужны `store.json`, `README.md`, описатель своего вида и файлы реализации. `store.json.id` определяет ID, а не имя папки. Вид пакета (`kind`) — `module` с описателем `module.json` либо вид из `kinds.json` магазина: там для каждого вида названы модуль-хозяин, файл-описатель и, если у хозяина есть версии правил, их имя и версия (`{"game": {"host": "games", "descriptor": "game.json", "engine": "gamesEngine", "version": 1}}`). Сборщик своего списка видов не держит. `target` должен быть `modules/<id>` для модуля либо `modules/<хозяин>/<id>` для пакета другого вида. Сборщик отказывается переименовывать старые ID и пути сохранений. Отсутствующий `module.json.id` добавляется только в упакованную копию с записью преобразования в отчёт.
 
