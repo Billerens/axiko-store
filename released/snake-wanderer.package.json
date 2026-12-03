@@ -8,8 +8,8 @@
   "files": [
     {
       "path": "LICENSE",
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "size": 11358
+      "sha256": "e5f45ba341dc3d087ae3dbf03072994780355156019148a19b29322909cf65a2",
+      "size": 6869
     },
     {
       "path": "README.md",
@@ -1344,7 +1344,7 @@
   ],
   "id": "snake-wanderer",
   "kind": "game",
-  "license": "Apache-2.0",
+  "license": "LicenseRef-Axiko-Store-1.0",
   "networkDomains": [
     "www.w3.org"
   ],
@@ -1356,5 +1356,5 @@
   },
   "schemaVersion": 1,
   "sourceFormat": "readable",
-  "version": "0.1.2"
+  "version": "0.1.3"
 }

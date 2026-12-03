@@ -3,10 +3,10 @@
     {
       "archive": {
         "fileCount": 2229,
-        "sha256": "5d5a42d4cb578bf886cf3ee6b9e3c78b118edb1c0e13933194df4580313f41dd",
-        "size": 85120842,
-        "unpackedSize": 97527184,
-        "url": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.4/deepcore-0.1.4.zip"
+        "sha256": "3b59b459df2962e01bdde13801c7bdb919603392df848e379a3c8811852a55fc",
+        "size": 85123379,
+        "unpackedSize": 97533810,
+        "url": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.5/deepcore-0.1.5.zip"
       },
       "archiveProfile": "large",
       "compatibility": {
@@ -14,8 +14,8 @@
       },
       "details": {
         "path": "catalog/details/deepcore.json",
-        "sha256": "92297199c9ebdd33f6c894ee0614e10e6bb78eac50daf678bb365ed57f54e9ed",
-        "size": 4579
+        "sha256": "415d67bca2d4c7b5a0a45047e06fd496e7e49a2a4d7d42bc5c59d8fb3f70b200",
+        "size": 5329
       },
       "icon": {
         "path": "catalog/media/deepcore/icon.webp",
@@ -25,7 +25,7 @@
       },
       "id": "deepcore",
       "kind": "module",
-      "license": "UNLICENSED",
+      "license": "LicenseRef-Axiko-Store-1.0",
       "locales": {
         "ru": {
           "summary": "Сшейте мир из лоскутов в офлайн-инкрементальной RPG. Сражайтесь с чудищами, усиливайте Иглу и напарников и собирайте талисманы для следующих забегов.",
@@ -37,7 +37,7 @@
           "title": "Лоскутный мир"
         }
       },
-      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.4/deepcore-0.1.4.package.json",
+      "manifestUrl": "https://github.com/Billerens/axiko-store/releases/download/deepcore-v0.1.5/deepcore-0.1.5.package.json",
       "publisher": "billerens",
       "summary": "Mend a world stitched from scraps in an offline incremental RPG. Battle monsters, upgrade your Needle and companions, and collect Talismans for your next run.",
       "tags": [
@@ -46,8 +46,8 @@
         "offline"
       ],
       "title": "Patchwork World",
-      "updated": "2026-11-30",
-      "version": "0.1.4"
+      "updated": "2026-12-03",
+      "version": "0.1.5"
     }
   ],
   "schemaVersion": 1

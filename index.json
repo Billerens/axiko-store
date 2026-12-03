@@ -4,14 +4,14 @@
     {
       "count": 40,
       "path": "catalog/p-0.json",
-      "sha256": "3af9c41bf0f2faec55dfe30de646b2d92c36160bd1ba84171fcdf223a6a69d36",
-      "size": 72630
+      "sha256": "a5cf96834ea28e02ac3401b285c211273ea124c3e3c5b02664b5f9105e773098",
+      "size": 73271
     },
     {
       "count": 1,
       "path": "catalog/deepcore.json",
-      "sha256": "1b3cf046db58248313405e98020999f13f18e29aa830dad89f42b8be8b49d42c",
-      "size": 1972
+      "sha256": "86b0c7bca7c4eaddf2c5892b62774f9fe4b5f233a8bf3b943457a6099b597e09",
+      "size": 1988
     }
   ],
   "repository": {

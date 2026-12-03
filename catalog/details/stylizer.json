@@ -2,6 +2,11 @@
   "changes": [
     {
       "date": "2026-12-03",
+      "notes": "- The package is now distributed under the Axiko Store License 1.0: you may use and change it in Axiko and share your changes as mods through Axiko catalogs, but not copy it out of Axiko or pass it off as your own. Version 0.1.0 stays under Apache-2.0.",
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-03",
       "notes": "- First release: every design token of Axiko’s kit on one screen, edited by kind, worn at once and saved as a theme.",
       "version": "0.1.0"
     }
@@ -10,7 +15,8 @@
   "locales": {
     "ru": {
       "changes": {
-        "0.1.0": "- Первый выпуск: все токены оформления набора Axiko на одном экране, редактор по виду значения, правки видны сразу и сохраняются темой."
+        "0.1.0": "- Первый выпуск: все токены оформления набора Axiko на одном экране, редактор по виду значения, правки видны сразу и сохраняются темой.",
+        "0.1.1": "- Пакет теперь распространяется по лицензии Axiko Store 1.0: его можно использовать и менять в Axiko и делиться правками модами через каталоги Axiko, но нельзя выносить из Axiko и выдавать за своё. Версия 0.1.0 остаётся под Apache-2.0."
       }
     }
   },
@@ -25,5 +31,5 @@
       "width": 720
     }
   ],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
